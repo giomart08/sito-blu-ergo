@@ -26,9 +26,9 @@
     window.matchMedia('(min-width:961px)').addEventListener('change',function(m){if(m.matches)chiudiMenu();});
   }
 
-  /* lingua: si resta sulla stessa pagina e nello stesso punto */
+  /* lingua: si apre la home nella lingua scelta, dall'inizio */
   document.querySelectorAll('[data-lingua]').forEach(function(a){
-    a.addEventListener('click',function(){if(location.hash)a.href=a.href.split('#')[0]+location.hash;});
+    a.addEventListener('click',function(){a.href=a.href.split('#')[0];});
   });
 
   /* ---------- Finestra pop-up ---------- */

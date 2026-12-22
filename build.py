@@ -50,7 +50,7 @@ def testata(lang, pagina, t):
         f'<li style="--i:{i}"><a href="{u}"{" aria-current=\"page\"" if (u == "catalogo.html" and not home) else ""}>{n}</a></li>'
         for i, (u, n) in enumerate(voci))
     lingue = "".join(
-        f'<a href="{percorso(lang, l, pagina)}" lang="{l}" hreflang="{l}" title="{NOMI_LINGUE[l]}" data-lingua{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>'
+        f'<a href="{percorso(lang, l, "index.html")}" lang="{l}" hreflang="{l}" title="{NOMI_LINGUE[l]}" data-lingua{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>'
         for l in LINGUE)
     return f'''<a class="salta" href="#contenuto">{t["salta"]}</a>
 <header class="testata">
