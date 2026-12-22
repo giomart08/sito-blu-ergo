@@ -10,6 +10,8 @@ from dati_tr import TR
 from testi import T as TESTI, LINGUE, NOMI_LINGUE, LEGALI
 
 IMG = "https://bluergo.it/wp-content/uploads/"
+import time
+V = time.strftime("%Y%m%d%H%M")  # versione, evita che i browser usino file vecchi
 E = html.escape
 
 
@@ -123,7 +125,7 @@ def scrivi(lang, pagina, titolo, descrizione, corpo, t, extra=""):
 {alternate}
 <link rel="icon" href="{IMG}2015/10/BLUERG_log.png">
 <link rel="preload" href="{r}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}style.css">
+<link rel="stylesheet" href="{r}style.css?v={V}">
 </head>
 <body>
 {testata(lang, pagina, t)}
@@ -132,7 +134,7 @@ def scrivi(lang, pagina, titolo, descrizione, corpo, t, extra=""):
 </main>
 {piede(lang, t)}
 <script>window.T={js};</script>
-{extra}<script src="{r}sito.js"></script>
+{extra}<script src="{r}sito.js?v={V}"></script>
 </body>
 </html>
 ''')
