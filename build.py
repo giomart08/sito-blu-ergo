@@ -130,22 +130,40 @@ documenti_html = "".join(f'''
           <span class="info">{(l + ". ") if l else ""}{i}</span>
         </button></li>''' for n, l, i, f in DOCUMENTI)
 
-HOME = f'''<section class="apertura" aria-labelledby="titolo">
-    <div class="apertura-testo">
-      <h1 id="titolo">Componenti elettromagnetici, dal filo di rame al pezzo finito</h1>
-      <p class="intro">Bluergo progetta e produce da oltre trent'anni avvolgimenti, bobine e trasformatori per elettrodomestici, automotive e domotica, in Veneto e in Slovacchia.</p>
-      <div class="azioni">
-        <a class="bottone" href="catalogo.html">Apri il catalogo prodotti</a>
-        <a class="bottone secondario" href="#chi-siamo">Chi siamo</a>
-      </div>
-      <div class="certificato">
-        <span class="sigillo" aria-hidden="true">IATF<br>16949</span>
-        <span><strong>Azienda certificata IATF</strong>Progettazione, prototipazione e produzione di bobine co-stampate per l'Automotive.</span>
+SEZIONI = [
+    ("#chi-siamo", "Chi siamo", "2017/09/ECP_5815.jpg"),
+    ("#prodotti", "Prodotti", "2017/09/p.36-III-cop.jpg"),
+    ("catalogo.html#home-appliance", "Home Appliance", "2015/10/HOME-APPLIANCE-1.jpg"),
+    ("catalogo.html#automotive", "Automotive", "2015/10/AUTOMOTIVE-1.jpg"),
+    ("catalogo.html#home-automation", "Home Automation", "2015/10/DOMOTICA-1.jpg"),
+    ("#stabilimenti", "Stabilimenti", "2015/10/p.2-C.jpg"),
+    ("#certificazioni", "Certificazioni", "2015/10/p.4-A.jpg"),
+    ("#contatti", "Contatti", "2015/10/BLUERGO.jpg"),
+]
+sezioni_html = "".join(f'''
+          <li><a class="sezione-voce" href="{u}"><span class="sezione-foto"><img src="{IMG}{f}" alt="" loading="eager"></span><span class="sezione-nome">{n}</span></a></li>''' for u, n, f in SEZIONI)
+
+HOME = f'''<section class="vetrina" aria-labelledby="titolo">
+    <div class="contenitore vetrina-centro">
+      <img class="marchio" src="{IMG}2017/09/BLUERGO.png" width="311" height="100" alt="Bluergo, Electromagnetic Engineering">
+      <div class="didascalia-finestra">
+        <div class="didascalia">
+          <h1 id="titolo">Progettazione e produzione di componenti elettronici ed elettromagnetici su misura.</h1>
+          <p>Diamo energia all'innovazione industriale con soluzioni tecnologiche affidabili, dall'idea alla produzione su larga scala in Europa.</p>
+        </div>
       </div>
     </div>
-    <figure class="apertura-foto" style="margin:0">
-      <img src="{IMG}2017/09/p.36-III-cop.jpg" width="1920" height="1321" alt="Primo piano di filo di rame smaltato" fetchpriority="high">
-    </figure>
+    <nav class="sezioni" aria-label="Sezioni della pagina">
+      <div class="sezioni-barra contenitore">
+        <p>Esplora</p>
+        <div class="sezioni-frecce">
+          <button type="button" class="freccia" data-dir="-1" aria-label="Sezioni precedenti">‹</button>
+          <button type="button" class="freccia" data-dir="1" aria-label="Sezioni successive">›</button>
+        </div>
+      </div>
+      <ul class="sezioni-scorri" id="sezioni-scorri">{sezioni_html}
+      </ul>
+    </nav>
   </section>
 
   <section class="cifre" id="chi-siamo" aria-labelledby="titolo-chi">
@@ -186,7 +204,7 @@ HOME = f'''<section class="apertura" aria-labelledby="titolo">
     </div>
   </section>
 
-  <section class="chi" aria-labelledby="titolo-produzione">
+  <section class="chi" id="stabilimenti" aria-labelledby="titolo-produzione">
     <img src="{IMG}2015/10/p.2-C.jpg" width="1024" height="1050" alt="Linea di produzione automatizzata Bluergo" loading="lazy">
     <div class="chi-testo">
       <h2 id="titolo-produzione">Due stabilimenti, vicini ai clienti</h2>

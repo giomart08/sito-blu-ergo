@@ -23,22 +23,35 @@
   </div>
 </header>
 <main id="contenuto">
-<section class="apertura" aria-labelledby="titolo">
-    <div class="apertura-testo">
-      <h1 id="titolo">Componenti elettromagnetici, dal filo di rame al pezzo finito</h1>
-      <p class="intro">Bluergo progetta e produce da oltre trent'anni avvolgimenti, bobine e trasformatori per elettrodomestici, automotive e domotica, in Veneto e in Slovacchia.</p>
-      <div class="azioni">
-        <a class="bottone" href="catalogo.html">Apri il catalogo prodotti</a>
-        <a class="bottone secondario" href="#chi-siamo">Chi siamo</a>
-      </div>
-      <div class="certificato">
-        <span class="sigillo" aria-hidden="true">IATF<br>16949</span>
-        <span><strong>Azienda certificata IATF</strong>Progettazione, prototipazione e produzione di bobine co-stampate per l'Automotive.</span>
+<section class="vetrina" aria-labelledby="titolo">
+    <div class="contenitore vetrina-centro">
+      <img class="marchio" src="https://bluergo.it/wp-content/uploads/2017/09/BLUERGO.png" width="311" height="100" alt="Bluergo, Electromagnetic Engineering">
+      <div class="didascalia-finestra">
+        <div class="didascalia">
+          <h1 id="titolo">Progettazione e produzione di componenti elettronici ed elettromagnetici su misura.</h1>
+          <p>Diamo energia all'innovazione industriale con soluzioni tecnologiche affidabili, dall'idea alla produzione su larga scala in Europa.</p>
+        </div>
       </div>
     </div>
-    <figure class="apertura-foto" style="margin:0">
-      <img src="https://bluergo.it/wp-content/uploads/2017/09/p.36-III-cop.jpg" width="1920" height="1321" alt="Primo piano di filo di rame smaltato" fetchpriority="high">
-    </figure>
+    <nav class="sezioni" aria-label="Sezioni della pagina">
+      <div class="sezioni-barra contenitore">
+        <p>Esplora</p>
+        <div class="sezioni-frecce">
+          <button type="button" class="freccia" data-dir="-1" aria-label="Sezioni precedenti">‹</button>
+          <button type="button" class="freccia" data-dir="1" aria-label="Sezioni successive">›</button>
+        </div>
+      </div>
+      <ul class="sezioni-scorri" id="sezioni-scorri">
+          <li><a class="sezione-voce" href="#chi-siamo"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/ECP_5815.jpg" alt="" loading="eager"></span><span class="sezione-nome">Chi siamo</span></a></li>
+          <li><a class="sezione-voce" href="#prodotti"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/p.36-III-cop.jpg" alt="" loading="eager"></span><span class="sezione-nome">Prodotti</span></a></li>
+          <li><a class="sezione-voce" href="catalogo.html#home-appliance"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/HOME-APPLIANCE-1.jpg" alt="" loading="eager"></span><span class="sezione-nome">Home Appliance</span></a></li>
+          <li><a class="sezione-voce" href="catalogo.html#automotive"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/AUTOMOTIVE-1.jpg" alt="" loading="eager"></span><span class="sezione-nome">Automotive</span></a></li>
+          <li><a class="sezione-voce" href="catalogo.html#home-automation"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/DOMOTICA-1.jpg" alt="" loading="eager"></span><span class="sezione-nome">Home Automation</span></a></li>
+          <li><a class="sezione-voce" href="#stabilimenti"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/p.2-C.jpg" alt="" loading="eager"></span><span class="sezione-nome">Stabilimenti</span></a></li>
+          <li><a class="sezione-voce" href="#certificazioni"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/p.4-A.jpg" alt="" loading="eager"></span><span class="sezione-nome">Certificazioni</span></a></li>
+          <li><a class="sezione-voce" href="#contatti"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/BLUERGO.jpg" alt="" loading="eager"></span><span class="sezione-nome">Contatti</span></a></li>
+      </ul>
+    </nav>
   </section>
 
   <section class="cifre" id="chi-siamo" aria-labelledby="titolo-chi">
@@ -106,7 +119,7 @@
     </div>
   </section>
 
-  <section class="chi" aria-labelledby="titolo-produzione">
+  <section class="chi" id="stabilimenti" aria-labelledby="titolo-produzione">
     <img src="https://bluergo.it/wp-content/uploads/2015/10/p.2-C.jpg" width="1024" height="1050" alt="Linea di produzione automatizzata Bluergo" loading="lazy">
     <div class="chi-testo">
       <h2 id="titolo-produzione">Due stabilimenti, vicini ai clienti</h2>

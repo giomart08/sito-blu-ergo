@@ -62,6 +62,24 @@
       '<p class="azioni"><a class="bottone" href="'+url+'" target="_blank" rel="noopener">Apri a schermo intero</a></p>',!touch);
   });
 
+  /* ---------- Striscia sezioni ---------- */
+  var striscia=document.getElementById('sezioni-scorri');
+  if(striscia){
+    document.querySelectorAll('.freccia').forEach(function(b){
+      b.addEventListener('click',function(){
+        striscia.scrollBy({left:Number(b.getAttribute('data-dir'))*striscia.clientWidth*0.8,behavior:'smooth'});
+      });
+    });
+    striscia.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        var voci=[].slice.call(striscia.querySelectorAll('a')),i=voci.indexOf(document.activeElement);
+        if(i<0)return;e.preventDefault();
+        var n=voci[Math.max(0,Math.min(voci.length-1,i+(e.key==='ArrowRight'?1:-1)))];
+        n.focus();n.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
+      }
+    });
+  }
+
   /* ---------- Catalogo ---------- */
   var griglia=document.getElementById('griglia');
   if(griglia&&window.PRODOTTI){
