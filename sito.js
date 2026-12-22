@@ -113,7 +113,7 @@
 
     function scheda(id){
       var p=window.PRODOTTI[id];if(!p)return;
-      var h='<div class="scheda-pop"><figure><img src="'+window.IMG+p.img+'" alt="'+p.nome+'"></figure><div>'+
+      var h='<div class="scheda-pop"><figure><img src="'+(p.src||window.IMG+p.img)+'" alt="'+p.nome+'" width="800" height="722"></figure><div>'+
         '<p class="nota">'+p.nomeSettore+'</p><h2 id="finestra-titolo">'+p.nome+'</h2>'+
         p.desc.map(function(d){return '<p>'+d+'</p>';}).join('')+'</div></div><div class="specifiche">';
       if(p.dati)h+='<div><h3>'+T.tecniche+'</h3><dl>'+p.dati.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl></div>';

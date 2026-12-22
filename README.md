@@ -18,7 +18,8 @@ Proposta di restyling del sito di Bluergo S.r.l. (bluergo.it): stessi contenuti 
 - `COOKIE_NON_TECNICI`: oggi `False`, perché il sito usa solo cookie tecnici e quindi non serve il banner. Se in futuro si aggiungono statistiche, mappe o video di terzi, metterlo a `True` e inserire quegli script come `<script type="text/plain" data-consenso src="...">`: partono solo dopo "Accetta".
 
 ## Foto e PDF in locale
-`build.py` scrive in `assets.txt` l'elenco di foto, logo e PDF presi da bluergo.it. Il workflow **Scarica asset** (`.github/workflows/scarica-asset.yml`) li copia in `assets/uploads/`, rigenera le pagine e salva. Parte da solo quando cambia `assets.txt`, oppure a mano da *Actions > Scarica asset > Run workflow*. Quando la cartella `assets/uploads/` esiste, le pagine usano i file locali.
+`build.py` scrive in `assets.txt` l'elenco di foto, logo e PDF presi da bluergo.it. Il workflow **Scarica asset** (`.github/workflows/scarica-asset.yml`) li copia in `assets/uploads/`, rigenera le pagine e salva. Si avvia solo a mano da *Actions > Scarica asset > Run workflow*, quando `assets.txt` elenca file nuovi; non riscrive i file già presenti. Quando la cartella `assets/uploads/` esiste, le pagine usano i file locali.
+Le versioni ridotte in WebP (`assets/ridotte/`) vengono create da `build.py` con la libreria Pillow (`pip install pillow`).
 Prima di rigenerare il sito in locale, fare `git pull` per avere anche la cartella `assets/`.
 
 ## Da sapere

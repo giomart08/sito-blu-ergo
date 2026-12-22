@@ -42,6 +42,46 @@ def dim(path):
     return f'width="{w}" height="{h}"'
 
 
+SORGENTI_RIDOTTE = set()  # originali da cui derivano le versioni ridotte: restano nell'elenco degli asset
+
+
+def ridotta(path, larghezza):
+    """Versione WebP ridimensionata di un'immagine in assets/uploads/, creata se manca.
+    Restituisce (percorso relativo alla radice del sito, larghezza, altezza) o None se non disponibile."""
+    if not LOCALE or path.endswith(".png"):
+        return None
+    sorgente = os.path.join("assets/uploads", path)
+    nome = os.path.splitext(path)[0] + f"-{larghezza}.webp"
+    destinazione = os.path.join("assets/ridotte", nome)
+    if not os.path.exists(destinazione):
+        try:
+            from PIL import Image
+        except ImportError:
+            return None
+        if not os.path.exists(sorgente):
+            return None
+        im = Image.open(sorgente).convert("RGB")
+        if im.width > larghezza:
+            im = im.resize((larghezza, round(im.height * larghezza / im.width)), Image.LANCZOS)
+        os.makedirs(os.path.dirname(destinazione), exist_ok=True)
+        im.save(destinazione, "WEBP", quality=80, method=6)
+    SORGENTI_RIDOTTE.add(path)
+    try:
+        from PIL import Image
+        w, h = Image.open(destinazione).size
+    except ImportError:
+        return None
+    return "assets/ridotte/" + nome, w, h
+
+
+def foto(lang, path, larghezza):
+    """Attributi src, width e height per un'immagine: versione ridotta se possibile, altrimenti l'originale."""
+    r = ridotta(path, larghezza)
+    if r:
+        return f'src="{radice(lang)}{r[0]}" width="{r[1]}" height="{r[2]}"'
+    return f'src="{IMG}{path}" {dim(path)}'
+
+
 def miniatura(path):
     return path.replace(".jpg", "-300x300.jpg") if "-300x300" not in path else path
 
@@ -261,11 +301,11 @@ def home(lang):
         ("#contatti", t["nav_contatti"], "2015/10/BLUERGO.jpg"),
     ]
     sezioni_html = "".join(f'''
-          <li><a class="sezione-voce" href="{u}"><span class="sezione-foto"><img src="{IMG}{f}" {dim(f)} alt="" loading="{"eager" if i < 5 else "lazy"}" decoding="async"></span><span class="sezione-nome">{n}</span></a></li>''' for i, (u, n, f) in enumerate(sezioni))
+          <li><a class="sezione-voce" href="{u}"><span class="sezione-foto"><img {foto(lang, f, 600)} alt="" loading="{"eager" if i < 5 else "lazy"}" decoding="async"></span><span class="sezione-nome">{n}</span></a></li>''' for i, (u, n, f) in enumerate(sezioni))
 
     settori_html = "".join(f'''
         <article class="settore-tessera">
-          <img src="{IMG}{s["foto"]}" {dim(s["foto"])} alt="" loading="lazy" decoding="async">
+          <img {foto(lang, s["foto"], 800)} alt="" loading="lazy" decoding="async">
           <div class="settore-corpo">
             <h4>{s["nome"]}</h4>
             <p>{s["breve"]}</p>
@@ -364,7 +404,7 @@ def home(lang):
   </section>
 
   <section class="chi" id="stabilimenti" aria-labelledby="titolo-produzione">
-    <img src="{IMG}2015/10/p.2-C.jpg" width="1024" height="1050" alt="{t["stab_foto_alt"]}" loading="lazy">
+    <img {foto(lang, "2015/10/p.2-C.jpg", 900)} alt="{t["stab_foto_alt"]}" loading="lazy" decoding="async">
     <div class="chi-testo">
       <h2 id="titolo-produzione">{t["stab_h2"]}</h2>
       <p>{t["stab_p"]}</p>
@@ -469,6 +509,8 @@ def catalogo(lang):
         for p in s["prodotti"]:
             prodotti[p["id"]] = {k: p.get(k) for k in ("nome", "img", "desc", "dati", "tecniche", "generali")}
             prodotti[p["id"]]["nomeSettore"] = s["nome"]
+            r = ridotta(p["img"], 800)
+            prodotti[p["id"]]["src"] = (radice(lang) + r[0]) if r else IMG + p["img"]
     extra = f'<script>window.PRODOTTI={json.dumps(prodotti, ensure_ascii=False)};window.IMG="{IMG}";</script>\n'
     scrivi(lang, "catalogo.html", t["cat_meta_titolo"], t["cat_meta_desc"], corpo, t, extra)
 
@@ -485,6 +527,7 @@ for cartella in ["."] + [l for l in LINGUE if l != "it"]:
         testo = open(os.path.join(cartella, nome)).read()
         usati.update(re.findall(r'(?:wp-content|assets)/uploads/([0-9]{4}/[0-9]{2}/[^"\'\s#?)]+)', testo))
         usati.update(re.findall(r'"img": "([0-9]{4}/[0-9]{2}/[^"]+)"', testo))
+usati |= SORGENTI_RIDOTTE
 with open("assets.txt", "w") as f:
     f.write("\n".join(sorted(usati)) + "\n")
 

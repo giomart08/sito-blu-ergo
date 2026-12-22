@@ -1,13 +1,11 @@
 # Copia nel repository foto, logo e PDF che il sito prende da bluergo.it (elenco in assets.txt),
 # poi rigenera le pagine perché li usino dalla cartella assets/uploads/.
-# Si avvia da solo quando cambia assets.txt, oppure a mano da Actions > Scarica asset > Run workflow.
+# Si avvia solo a mano: Actions > Scarica asset > Run workflow. Serve quando assets.txt elenca file nuovi.
+# I file già presenti non vengono riscaricati né sovrascritti.
 name: Scarica asset
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [assets.txt]
 
 permissions:
   contents: write
@@ -35,7 +33,9 @@ jobs:
           python-version: "3.12"
 
       - name: Rigenera le pagine con gli asset locali
-        run: python3 build.py
+        run: |
+          pip install --quiet pillow
+          python3 build.py
 
       - name: Salva le modifiche
         run: |
