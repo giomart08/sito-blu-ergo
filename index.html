@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bluergo: componenti elettromagnetici ed elettronici</title>
-<meta name="description" content="Bluergo progetta e produce componenti elettromagnetici ed elettronici: avvolgimenti in rame per Home Appliance, bobine co-stampate per l&#x27;Automotive, trasformatori e alimentatori per Home Automation.">
+<meta name="description" content="Bluergo progetta e produce componenti elettromagnetici ed elettronici su misura: avvolgimenti in rame per Home Appliance, bobine co-stampate per l&#x27;Automotive, trasformatori e alimentatori per Home Automation.">
+<link rel="alternate" hreflang="it" href="index.html"><link rel="alternate" hreflang="en" href="en/index.html"><link rel="alternate" hreflang="de" href="de/index.html"><link rel="alternate" hreflang="fr" href="fr/index.html">
 <link rel="icon" href="https://bluergo.it/wp-content/uploads/2015/10/BLUERG_log.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -14,13 +15,17 @@
 <header class="testata">
   <div class="contenitore">
     <a class="logo" href="index.html"><img src="https://bluergo.it/wp-content/uploads/2017/09/BLUERGO.png" width="311" height="100" alt="Bluergo, Electromagnetic Engineering. Torna alla home"></a>
-    <nav class="nav" aria-label="Sezioni del sito">
-      <ul><li><a href="#chi-siamo">Chi siamo</a></li><li><a href="catalogo.html">Prodotti</a></li><li><a href="#certificazioni">Certificazioni</a></li><li><a href="#contatti">Contatti</a></li>
-        <li class="lingue" aria-label="Lingua"><a href="index.html" aria-current="true" lang="it">IT</a><a href="https://bluergo.it/en" lang="en">EN</a><a href="https://bluergo.it/de" lang="de">DE</a><a href="https://bluergo.it/fr" lang="fr">FR</a></li>
+    <nav class="nav" id="menu" aria-label="Sezioni del sito">
+      <ul><li style="--i:0"><a href="#chi-siamo">Chi siamo</a></li><li style="--i:1"><a href="catalogo.html">Prodotti</a></li><li style="--i:2"><a href="#certificazioni">Certificazioni</a></li><li style="--i:3"><a href="#contatti">Contatti</a></li>
+        <li class="lingue" style="--i:4" aria-label="Lingua"><a href="index.html" lang="it" hreflang="it" title="Italiano" data-lingua aria-current="true">IT</a><a href="en/index.html" lang="en" hreflang="en" title="English" data-lingua>EN</a><a href="de/index.html" lang="de" hreflang="de" title="Deutsch" data-lingua>DE</a><a href="fr/index.html" lang="fr" hreflang="fr" title="Français" data-lingua>FR</a></li>
       </ul>
     </nav>
-    <a class="bottone piccolo solo-mobile" href="#contatti">Contattaci</a>
+    <div class="testata-azioni">
+      <a class="bottone piccolo solo-mobile" href="#contatti">Contattaci</a>
+      <button class="hamburger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu" data-apri="Apri il menu" data-chiudi="Chiudi il menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
+  <div class="velo" hidden></div>
 </header>
 <main id="contenuto">
 <section class="vetrina" aria-labelledby="titolo">
@@ -42,14 +47,14 @@
         </div>
       </div>
       <ul class="sezioni-scorri" id="sezioni-scorri">
-          <li><a class="sezione-voce" href="#chi-siamo"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/ECP_5815.jpg" alt="" loading="eager"></span><span class="sezione-nome">Chi siamo</span></a></li>
-          <li><a class="sezione-voce" href="#prodotti"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/p.36-III-cop.jpg" alt="" loading="eager"></span><span class="sezione-nome">Prodotti</span></a></li>
-          <li><a class="sezione-voce" href="catalogo.html#home-appliance"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/HOME-APPLIANCE-1.jpg" alt="" loading="eager"></span><span class="sezione-nome">Home Appliance</span></a></li>
-          <li><a class="sezione-voce" href="catalogo.html#automotive"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/AUTOMOTIVE-1.jpg" alt="" loading="eager"></span><span class="sezione-nome">Automotive</span></a></li>
-          <li><a class="sezione-voce" href="catalogo.html#home-automation"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/DOMOTICA-1.jpg" alt="" loading="eager"></span><span class="sezione-nome">Home Automation</span></a></li>
-          <li><a class="sezione-voce" href="#stabilimenti"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/p.2-C.jpg" alt="" loading="eager"></span><span class="sezione-nome">Stabilimenti</span></a></li>
-          <li><a class="sezione-voce" href="#certificazioni"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/p.4-A.jpg" alt="" loading="eager"></span><span class="sezione-nome">Certificazioni</span></a></li>
-          <li><a class="sezione-voce" href="#contatti"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/BLUERGO.jpg" alt="" loading="eager"></span><span class="sezione-nome">Contatti</span></a></li>
+          <li><a class="sezione-voce" href="#chi-siamo"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/ECP_5815.jpg" alt=""></span><span class="sezione-nome">Chi siamo</span></a></li>
+          <li><a class="sezione-voce" href="#prodotti"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/p.36-III-cop.jpg" alt=""></span><span class="sezione-nome">Prodotti</span></a></li>
+          <li><a class="sezione-voce" href="catalogo.html#home-appliance"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/HOME-APPLIANCE-1.jpg" alt=""></span><span class="sezione-nome">Home Appliance</span></a></li>
+          <li><a class="sezione-voce" href="catalogo.html#automotive"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/AUTOMOTIVE-1.jpg" alt=""></span><span class="sezione-nome">Automotive</span></a></li>
+          <li><a class="sezione-voce" href="catalogo.html#home-automation"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/DOMOTICA-1.jpg" alt=""></span><span class="sezione-nome">Home Automation</span></a></li>
+          <li><a class="sezione-voce" href="#stabilimenti"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/p.2-C.jpg" alt=""></span><span class="sezione-nome">Stabilimenti</span></a></li>
+          <li><a class="sezione-voce" href="#certificazioni"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/p.4-A.jpg" alt=""></span><span class="sezione-nome">Certificazioni</span></a></li>
+          <li><a class="sezione-voce" href="#contatti"><span class="sezione-foto"><img src="https://bluergo.it/wp-content/uploads/2015/10/BLUERGO.jpg" alt=""></span><span class="sezione-nome">Contatti</span></a></li>
       </ul>
     </nav>
   </section>
@@ -82,38 +87,54 @@
 
   <section class="settori" id="prodotti" aria-labelledby="titolo-settori">
     <div class="contenitore">
-      <div class="settori-testa">
-        <h2 id="titolo-settori">Prodotti</h2>
-        <p>Tre settori e dodici famiglie di prodotto, standard o sviluppate su specifica del cliente. <button class="link" type="button" data-popup="pop-prodotti-misura">Su misura o standard?</button></p>
+      <div class="prodotti-testa">
+        <div>
+          <h2 id="titolo-settori">Prodotti</h2>
+          <p class="sottotitolo">Dallo standard alla personalizzazione completa</p>
+        </div>
+        <p>Da oltre trent'anni Bluergo progetta e produce componenti elettromagnetici ed elettronici: avvolgimenti in filo di rame smaltato capillare, diversi per tipologia di prodotto e settore di applicazione. L'azienda utilizza esclusivamente materiali di prima qualità e di pregio, con l'obiettivo di progettare soluzioni personalizzabili e ad alto contenuto di innovazione.</p>
       </div>
+      <div class="linee">
+        <article class="linea">
+          <h3>Prodotti personalizzabili</h3>
+          <p>Ogni prodotto Bluergo può essere customizzato e sviluppato su specifica richiesta, in base alle esigenze del cliente e al tipo di applicazione finale: dall'analisi di fattibilità al co-design, dal fast-sampling alle attrezzature per la produzione in serie.</p>
+          <a class="bottone secondario" href="#contatti">Richiedi un progetto su misura</a>
+        </article>
+        <article class="linea leaf">
+          <h3>Le@f: prodotti standardizzati</h3>
+          <p>Con il proprio marchio Le@f, Bluergo ha lanciato sul mercato una linea di prodotti standardizzati: trasformatori e alimentatori per PCB, dal size EI30 all'EI42.</p>
+          <a class="bottone secondario" href="catalogo.html?apri=leaf#home-automation">Vedi la serie Le@f</a>
+        </article>
+      </div>
+      <h3 class="settori-titolo">Tre settori di applicazione</h3>
       <div class="settori-griglia">
-      <article class="settore-tessera">
-        <img src="https://bluergo.it/wp-content/uploads/2017/09/ECP_6261.jpg" alt="" loading="lazy">
-        <div class="settore-corpo">
-          <h3>Home Appliance</h3>
-          <p>Avvolgimenti in rame per il bianco e il bruno: sensori di velocità per lavatrici e lavastoviglie, bobine statoriche per pompe di scarico, bobine per forni e PFC.</p>
-          <p class="dato"><strong>8 su 10</strong>lavatrici montano una bobina Bluergo</p>
-          <a class="bottone secondario" href="catalogo.html#home-appliance">Vedi i 4 prodotti</a>
-        </div>
-      </article>
-      <article class="settore-tessera">
-        <img src="https://bluergo.it/wp-content/uploads/2017/09/6_GDX_3158-300x300.jpg" alt="" loading="lazy">
-        <div class="settore-corpo">
-          <h3>Automotive</h3>
-          <p>Bobine co-stampate per sistemi a iniezione e multivalvole LPG/CNG. Dall'analisi di fattibilità al co-design, dal fast-sampling alle attrezzature per la produzione in serie.</p>
-          <p class="dato"><strong>Oltre il 20%</strong>della produzione aziendale</p>
-          <a class="bottone secondario" href="catalogo.html#automotive">Vedi i 2 prodotti</a>
-        </div>
-      </article>
-      <article class="settore-tessera">
-        <img src="https://bluergo.it/wp-content/uploads/2017/09/12_GDX_3153-300x300.jpg" alt="" loading="lazy">
-        <div class="settore-corpo">
-          <h3>Home Automation</h3>
-          <p>Trasformatori lamellari, trasformatori in ferrite e alimentatori, anche per barra DIN, per la domotica e l'industria.</p>
-          <p class="dato"><strong>Le@f</strong>la linea standard di trasformatori per PCB, dal size EI30 all'EI42</p>
-          <a class="bottone secondario" href="catalogo.html#home-automation">Vedi i 6 prodotti</a>
-        </div>
-      </article>
+        <article class="settore-tessera">
+          <img src="https://bluergo.it/wp-content/uploads/2017/09/ECP_6261.jpg" alt="" loading="lazy">
+          <div class="settore-corpo">
+            <h4>Home Appliance</h4>
+            <p>Avvolgimenti in rame per il bianco e il bruno: sensori di velocità per lavatrici e lavastoviglie, bobine statoriche per pompe di scarico, bobine per forni e PFC.</p>
+            <p class="dato"><strong>8 su 10</strong>lavatrici montano una bobina Bluergo</p>
+            <a class="bottone secondario" href="catalogo.html#home-appliance">Vedi i 4 prodotti</a>
+          </div>
+        </article>
+        <article class="settore-tessera">
+          <img src="https://bluergo.it/wp-content/uploads/2017/09/6_GDX_3158-300x300.jpg" alt="" loading="lazy">
+          <div class="settore-corpo">
+            <h4>Automotive</h4>
+            <p>Bobine co-stampate per sistemi a iniezione e multivalvole LPG/CNG. Dall'analisi di fattibilità al co-design, dal fast-sampling alle attrezzature per la produzione in serie.</p>
+            <p class="dato"><strong>Oltre il 20%</strong>della produzione aziendale</p>
+            <a class="bottone secondario" href="catalogo.html#automotive">Vedi i 2 prodotti</a>
+          </div>
+        </article>
+        <article class="settore-tessera">
+          <img src="https://bluergo.it/wp-content/uploads/2017/09/12_GDX_3153-300x300.jpg" alt="" loading="lazy">
+          <div class="settore-corpo">
+            <h4>Home Automation</h4>
+            <p>Trasformatori lamellari, trasformatori in ferrite e alimentatori, anche per barra DIN, per la domotica e l'industria.</p>
+            <p class="dato"><strong>Le@f</strong>la linea standard di trasformatori per PCB, dal size EI30 all'EI42</p>
+            <a class="bottone secondario" href="catalogo.html#home-automation">Vedi i 6 prodotti</a>
+          </div>
+        </article>
       </div>
       <p class="centro"><a class="bottone" href="catalogo.html">Apri il catalogo completo</a></p>
     </div>
@@ -136,7 +157,7 @@
     <div class="contenitore">
       <div>
         <h2 id="titolo-cert">Certificazioni e cataloghi</h2>
-        <p>Tocca un documento per vederlo qui, senza lasciare la pagina. Si chiude con la X o continuando a scorrere.</p>
+        <p>Tocca un documento per vederlo qui, senza lasciare la pagina.</p>
       </div>
       <ul class="documenti-griglia">
         <li><button type="button" class="documento" data-pdf="https://bluergo.it/wp-content/uploads/2018/01/CAT.-IT-EN-DE-1_18.pdf" data-titolo="Catalogo prodotti" data-info="Italiano, inglese, tedesco. PDF, 2,2 MB">
@@ -184,7 +205,7 @@
           <div><dt>Indirizzo</dt><dd>Via Priuli 15/D, zona artigianale Treville<br>31033 Castelfranco Veneto (TV)<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Bluergo+Via+Priuli+15D+Castelfranco+Veneto">Apri in Google Maps</a></dd></div>
         </dl>
       </div>
-      <form class="modulo scuro" id="modulo" novalidate>
+      <form class="modulo" id="modulo" novalidate>
         <h3>Richiedi informazioni</h3>
         <div class="riga">
           <div><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="given-name" required></div>
@@ -206,24 +227,13 @@
 <template id="pop-chi-siamo">
   <h2 id="finestra-titolo">Siamo Bluergo</h2>
   <p class="finestra-intro">Dalla migliore tradizione ingegneristica e industriale italiana nasce una realtà flessibile, innovativa, internazionale per mentalità e dimensioni.</p>
-  <p>Apprezzata a livello internazionale per le bobine tachimetriche per lavatrici e lavastoviglie, Bluergo propone soluzioni anche in altri settori, dove cresce la diffusione di dispositivi intelligenti: dalla cottura alla climatizzazione, all'automotive.</p>
-  <p>Con uno stabilimento in Veneto e uno in Slovacchia, per essere vicina ai clienti in Italia, in Europa e nel mondo, Bluergo propone una gamma che spazia dalle bobine statoriche ai trasformatori lamellari ed elettronici, dalle elettrovalvole alle bobine tachimetriche, dagli iniettori per motori agli elettromagneti per servomeccanismi, dalle antenne ai componenti avvolti in ferrite e agli alimentatori.</p>
-  <p>Il team è composto da persone giovani e motivate, guidate da un management dinamico e disposte ad accettare sempre nuove sfide, in un clima di condivisione e positività.</p>
+  <p>Apprezzata a livello internazionale per le bobine tachimetriche per lavatrici e lavastoviglie, Bluergo propone soluzioni anche in altri settori, dove cresce la diffusione di dispositivi intelligenti: dalla cottura alla climatizzazione, all'automotive.</p><p>Con uno stabilimento in Veneto e uno in Slovacchia, per essere vicina ai clienti in Italia, in Europa e nel mondo, Bluergo propone una gamma che spazia dalle bobine statoriche ai trasformatori lamellari ed elettronici, dalle elettrovalvole alle bobine tachimetriche, dagli iniettori per motori agli elettromagneti per servomeccanismi, dalle antenne ai componenti avvolti in ferrite e agli alimentatori.</p><p>Il team è composto da persone giovani e motivate, guidate da un management dinamico e disposte ad accettare sempre nuove sfide, in un clima di condivisione e positività.</p>
   <h3>Cosa significa Bluergo</h3>
   <ul class="valori"><li><h4>Siamo professionisti</h4><p>Realizziamo tecnologie intelligenti per trovare soluzioni sempre nuove e, soprattutto, personalizzate. Il nostro obiettivo è che ogni realtà possa trovare in Bluergo la risposta alle proprie necessità.</p></li><li><h4>Siamo attenti alle esigenze del cliente</h4><p>Come team siamo motivati e sempre disposti ad accettare nuove sfide. Professionalità e un'attenta gestione delle risorse umane, delle tecnologie e del magazzino ci consentono di soddisfare ogni richiesta con rapidità ed efficienza.</p></li><li><h4>Siamo innovativi</h4><p>Siamo costantemente impegnati nella ricerca di nuove tecnologie e nuove applicazioni nel campo dell'elettromagnetismo.</p></li><li><h4>Siamo affidabili</h4><p>Garantiamo ai nostri clienti la massima qualità in tutte le fasi del progetto. Con l'esperienza maturata negli anni abbiamo ottimizzato i processi, riducendo gli scarti e generando economie di scala.</p></li><li><h4>Siamo green</h4><p>Rispettiamo la Direttiva ERP (Energy Related Products), che copre sostenibilità e sicurezza dei materiali, produzione, confezionamento e distribuzione, riciclabilità, smaltimento e riduzione dei consumi in stand-by.</p></li><li><h4>Siamo vicini ai clienti</h4><p>Con uno stabilimento in Veneto e uno in Slovacchia seguiamo da vicino i clienti in Italia, in Europa e nel mondo.</p></li></ul>
   <div class="sedi chiare">
     <div><strong>Castelfranco Veneto</strong><span>Via Priuli 15/D, zona artigianale Treville (TV)</span></div>
     <div><strong>Slovacchia</strong><span>Bluergo Slovakia s.r.o.</span></div>
   </div>
-</template>
-<template id="pop-prodotti-misura">
-  <h2 id="finestra-titolo">Su misura o standard</h2>
-  <p class="finestra-intro">Da oltre trent'anni Bluergo progetta e produce avvolgimenti in filo di rame smaltato capillare, diversi per tipologia di prodotto e settore di applicazione, usando solo materiali di prima qualità.</p>
-  <h3>Prodotti personalizzabili</h3>
-  <p>Ogni prodotto Bluergo può essere customizzato e sviluppato su specifica richiesta, in base alle esigenze del cliente e al tipo di applicazione finale: dall'analisi di fattibilità al co-design, dal fast-sampling alle attrezzature per la produzione in serie.</p>
-  <h3>Le@f, prodotti standardizzati</h3>
-  <p>Con il proprio marchio Le@f, Bluergo ha lanciato una linea di prodotti standard: trasformatori e alimentatori per PCB, dal size EI30 all'EI42.</p>
-  <p><a class="bottone" href="catalogo.html">Apri il catalogo</a></p>
 </template>
 </main>
 <footer class="piede">
@@ -243,7 +253,7 @@
 </footer>
 
 <dialog class="finestra" id="finestra" aria-labelledby="finestra-titolo">
-  <div class="finestra-pannello" id="finestra-pannello">
+  <div class="finestra-pannello" id="finestra-pannello" tabindex="-1">
     <button class="finestra-chiudi" type="button" aria-label="Chiudi">×</button>
     <div id="finestra-contenuto"></div>
   </div>
@@ -258,6 +268,7 @@
     <button class="bottone" type="button" data-scelta="accettati">Accetta</button>
   </div>
 </div>
+<script>window.T={"tecniche": "Caratteristiche tecniche", "generali": "Caratteristiche generali", "chiedi": "Chiedi informazioni su questo prodotto", "info_su": "Informazioni su: ", "pdf_mobile": "Sul telefono il documento si apre meglio a schermo intero.", "apri_pdf": "Apri a schermo intero", "m_nome": "Nome", "m_azienda": "Azienda", "m_email": "Email"};</script>
 <script src="sito.js"></script>
 </body>
 </html>

@@ -1,13 +1,41 @@
 (function(){
+  var T=window.T||{};
   var anno=document.getElementById('anno');
   if(anno)anno.textContent=new Date().getFullYear();
+
+  /* ---------- Menu ad hamburger (solo su finestre strette) ---------- */
+  var hamburger=document.querySelector('.hamburger');
+  var menu=document.getElementById('menu');
+  var velo=document.querySelector('.velo');
+  function menuAperto(){return menu.classList.contains('aperta');}
+  function apriMenu(){
+    menu.classList.add('aperta');velo.hidden=false;
+    requestAnimationFrame(function(){velo.classList.add('visibile');});
+    hamburger.setAttribute('aria-expanded','true');hamburger.setAttribute('aria-label',hamburger.dataset.chiudi);
+  }
+  function chiudiMenu(){
+    if(!menuAperto())return;
+    menu.classList.remove('aperta');velo.classList.remove('visibile');
+    setTimeout(function(){if(!menuAperto())velo.hidden=true;},300);
+    hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label',hamburger.dataset.apri);
+  }
+  if(hamburger){
+    hamburger.addEventListener('click',function(){menuAperto()?chiudiMenu():apriMenu();});
+    velo.addEventListener('click',chiudiMenu);
+    menu.addEventListener('click',function(e){if(e.target.closest('a'))chiudiMenu();});
+    window.matchMedia('(min-width:961px)').addEventListener('change',function(m){if(m.matches)chiudiMenu();});
+  }
+
+  /* lingua: si resta sulla stessa pagina e nello stesso punto */
+  document.querySelectorAll('[data-lingua]').forEach(function(a){
+    a.addEventListener('click',function(){if(location.hash)a.href=a.href.split('#')[0]+location.hash;});
+  });
 
   /* ---------- Finestra pop-up ---------- */
   var finestra=document.getElementById('finestra');
   var pannello=document.getElementById('finestra-pannello');
   var contenuto=document.getElementById('finestra-contenuto');
   var origine=null;
-
   function apri(html,larga){
     origine=document.activeElement;
     contenuto.innerHTML=html;
@@ -25,7 +53,6 @@
     if(origine&&origine.focus)origine.focus({preventScroll:true});
   });
   finestra.querySelector('.finestra-chiudi').addEventListener('click',chiudi);
-  /* clic sullo sfondo */
   finestra.addEventListener('click',function(e){if(e.target===finestra)chiudi();});
   /* scorrere sullo sfondo, fuori dal riquadro, chiude; dentro il riquadro si legge fino in fondo */
   finestra.addEventListener('wheel',function(e){if(e.target===finestra)chiudi();},{passive:true});
@@ -35,7 +62,6 @@
     if(yTocco!==null&&Math.abs(yTocco-e.touches[0].clientY)>30){chiudi();yTocco=null;}
   },{passive:true});
 
-  /* pop-up da template */
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-popup]');if(!b)return;
     var t=document.getElementById(b.getAttribute('data-popup'));
@@ -47,10 +73,10 @@
   document.addEventListener('click',function(e){
     var b=e.target.closest('.documento');if(!b)return;
     var url=b.getAttribute('data-pdf'),tit=b.getAttribute('data-titolo'),info=b.getAttribute('data-info');
-    var vista=touch?'<p class="finestra-intro">Sul telefono il documento si apre meglio a schermo intero.</p>'
+    var vista=touch?'<p class="finestra-intro">'+T.pdf_mobile+'</p>'
       :'<iframe class="pdf" src="'+url+'#view=FitH" title="'+tit+'"></iframe>';
     apri('<h2 id="finestra-titolo">'+tit+'</h2><p class="nota">'+info+'</p>'+vista+
-      '<p class="azioni"><a class="bottone" href="'+url+'" target="_blank" rel="noopener">Apri a schermo intero</a></p>',!touch);
+      '<p class="azioni"><a class="bottone" href="'+url+'" target="_blank" rel="noopener">'+T.apri_pdf+'</a></p>',!touch);
   });
 
   /* ---------- Striscia sezioni ---------- */
@@ -62,12 +88,11 @@
       });
     });
     striscia.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-        var voci=[].slice.call(striscia.querySelectorAll('a')),i=voci.indexOf(document.activeElement);
-        if(i<0)return;e.preventDefault();
-        var n=voci[Math.max(0,Math.min(voci.length-1,i+(e.key==='ArrowRight'?1:-1)))];
-        n.focus();n.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
-      }
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+      var voci=[].slice.call(striscia.querySelectorAll('a')),i=voci.indexOf(document.activeElement);
+      if(i<0)return;e.preventDefault();
+      var n=voci[Math.max(0,Math.min(voci.length-1,i+(e.key==='ArrowRight'?1:-1)))];
+      n.focus();n.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
     });
   }
 
@@ -91,27 +116,33 @@
       var h='<div class="scheda-pop"><figure><img src="'+window.IMG+p.img+'" alt="'+p.nome+'"></figure><div>'+
         '<p class="nota">'+p.nomeSettore+'</p><h2 id="finestra-titolo">'+p.nome+'</h2>'+
         p.desc.map(function(d){return '<p>'+d+'</p>';}).join('')+'</div></div><div class="specifiche">';
-      if(p.dati)h+='<div><h3>Caratteristiche tecniche</h3><dl>'+p.dati.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl></div>';
-      if(p.tecniche)h+='<div><h3>Caratteristiche tecniche</h3><ul>'+p.tecniche.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
-      if(p.generali)h+='<div><h3>Caratteristiche generali</h3><ul>'+p.generali.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
-      h+='</div><p class="azioni"><a class="bottone" href="index.html?prodotto='+encodeURIComponent(p.nome)+'#contatti">Chiedi informazioni su questo prodotto</a></p>';
+      if(p.dati)h+='<div><h3>'+T.tecniche+'</h3><dl>'+p.dati.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl></div>';
+      if(p.tecniche)h+='<div><h3>'+T.tecniche+'</h3><ul>'+p.tecniche.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+      if(p.generali)h+='<div><h3>'+T.generali+'</h3><ul>'+p.generali.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+      h+='</div><p class="azioni"><a class="bottone" href="index.html?prodotto='+encodeURIComponent(p.nome)+'#contatti">'+T.chiedi+'</a></p>';
       apri(h,true);
     }
     griglia.addEventListener('click',function(e){
       var b=e.target.closest('.prodotto');if(b)scheda(b.getAttribute('data-prodotto'));
     });
+    var daAprire=new URLSearchParams(location.search).get('apri');
+    if(daAprire&&window.PRODOTTI[daAprire]){
+      var bott=griglia.querySelector('[data-prodotto="'+daAprire+'"]');
+      if(bott)bott.scrollIntoView({block:'center'});
+      scheda(daAprire);
+    }
   }
 
   /* ---------- Modulo contatti ---------- */
   var modulo=document.getElementById('modulo');
   if(modulo){
     var q=new URLSearchParams(location.search).get('prodotto');
-    if(q)modulo.elements.oggetto.value='Informazioni su: '+q;
+    if(q)modulo.elements.oggetto.value=T.info_su+q;
     modulo.addEventListener('submit',function(e){
       e.preventDefault();
       if(!modulo.reportValidity())return;
       var f=modulo.elements;
-      var corpo='Nome: '+f.nome.value+' '+f.cognome.value+'\nAzienda: '+f.azienda.value+'\nEmail: '+f.email.value+'\n\n'+f.messaggio.value;
+      var corpo=T.m_nome+': '+f.nome.value+' '+f.cognome.value+'\n'+T.m_azienda+': '+f.azienda.value+'\n'+T.m_email+': '+f.email.value+'\n\n'+f.messaggio.value;
       location.href='mailto:info@bluergo.com?subject='+encodeURIComponent(f.oggetto.value)+'&body='+encodeURIComponent(corpo);
       document.getElementById('esito').hidden=false;
     });
@@ -130,7 +161,9 @@
     banner.hidden=false;banner.querySelector('.bottone').focus();
   });
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&!banner.hidden&&!finestra.open){
+    if(e.key!=='Escape')return;
+    if(hamburger&&menuAperto()){chiudiMenu();hamburger.focus();return;}
+    if(!banner.hidden&&!finestra.open){
       try{localStorage.setItem(chiave,'rifiutati')}catch(err){}
       banner.hidden=true;
     }

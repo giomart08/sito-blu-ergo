@@ -55,6 +55,18 @@ main{position:relative;z-index:0;isolation:isolate}
 .lingue a{font-size:.9rem;padding:.25rem .4rem;color:var(--acciaio)}
 .lingue a[aria-current]{color:var(--inchiostro);font-weight:650}
 .solo-mobile{display:none}
+.testata-azioni{display:flex;align-items:center;gap:.75rem}
+.hamburger{display:none;position:relative;width:2.75rem;height:2.75rem;border:1px solid var(--filo);border-radius:6px;background:#fff;cursor:pointer;padding:0}
+.hamburger span{position:absolute;left:50%;width:1.25rem;height:2px;margin-left:-.625rem;background:var(--inchiostro);border-radius:2px;transition:transform .35s cubic-bezier(.65,0,.35,1),opacity .2s,top .35s cubic-bezier(.65,0,.35,1)}
+.hamburger span:nth-child(1){top:calc(50% - 7px)}
+.hamburger span:nth-child(2){top:calc(50% - 1px)}
+.hamburger span:nth-child(3){top:calc(50% + 5px)}
+.hamburger[aria-expanded="true"]{border-color:var(--inchiostro)}
+.hamburger[aria-expanded="true"] span:nth-child(1){top:calc(50% - 1px);transform:rotate(45deg)}
+.hamburger[aria-expanded="true"] span:nth-child(2){opacity:0;transform:scaleX(.2)}
+.hamburger[aria-expanded="true"] span:nth-child(3){top:calc(50% - 1px);transform:rotate(-45deg);background:var(--rame)}
+.velo{position:fixed;inset:0;top:4.5rem;background:rgba(22,36,59,.35);opacity:0;transition:opacity .3s;z-index:-1}
+.velo.visibile{opacity:1}
 
 /* Apertura */
 .apertura{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(80vh,44rem);border-bottom:1px solid var(--filo)}
@@ -102,6 +114,24 @@ main{position:relative;z-index:0;isolation:isolate}
 .settore-corpo .bottone{margin-top:auto;align-self:flex-start}
 .dato{border-left:3px solid var(--rame);padding-left:1rem;color:var(--acciaio);font-size:.98rem}
 .dato strong{display:block;color:var(--rame);font-size:1.9rem;font-stretch:72%;font-weight:650;line-height:1.1}
+
+/* Prodotti: introduzione e due linee in evidenza */
+.prodotti-testa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1rem clamp(2rem,5vw,4.5rem);align-items:end;margin-bottom:2.5rem}
+.prodotti-testa h2{margin-bottom:.5rem}
+.prodotti-testa .sottotitolo{font-size:1.2rem;font-weight:600;font-stretch:108%;color:var(--rame);margin:0}
+.prodotti-testa > p{color:var(--acciaio);margin:0;max-width:66ch}
+.linee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);margin-bottom:3.5rem}
+.linea{display:flex;flex-direction:column;background:var(--lamiera);border-radius:6px;padding:clamp(1.5rem,3vw,2.25rem);border-top:5px solid var(--blu)}
+.linea.leaf{border-top-color:var(--rame)}
+.linea h3{font-size:clamp(1.4rem,2.4vw,1.85rem);margin-bottom:.85rem}
+.linea p{flex:1}
+.linea .bottone{align-self:flex-start;background:#fff}
+.settori-titolo{font-size:1.4rem;margin-bottom:1.5rem}
+.settore-corpo h4{font-size:1.35rem;font-stretch:112%;margin-bottom:.6rem}
+.testa-catalogo .linee{margin:1.75rem 0 2rem}
+.testa-catalogo .linea{background:#fff}
+.testa-catalogo .linea .bottone{background:var(--lamiera)}
+.cat-istruzioni{margin-bottom:0}
 
 /* Fascia scura stabilimenti */
 .chi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--inchiostro);color:#E6EBF1}
@@ -282,13 +312,26 @@ main{position:relative;z-index:0;isolation:isolate}
 
 /* Tablet */
 @media (max-width:960px){
-  .nav{display:none}
+  .hamburger{display:block}
+  .nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:3px solid var(--blu);box-shadow:0 18px 40px rgba(22,36,59,.18);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .45s cubic-bezier(.65,0,.35,1),visibility 0s .45s}
+  .nav.aperta{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .45s cubic-bezier(.65,0,.35,1),visibility 0s}
+  .nav ul{flex-direction:column;align-items:stretch;gap:0;max-width:var(--max);margin:0 auto;padding:.5rem var(--pad) 1.5rem}
+  .nav li{opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .nav.aperta li{opacity:1;transform:none;transition-delay:calc(.12s + var(--i) * .05s)}
+  .nav li a{display:block;padding:1rem 0;border-bottom:1px solid var(--lamiera);font-size:1.3rem;font-weight:600;font-stretch:112%}
+  .nav li a:hover{padding-left:.4rem;transition:padding .2s}
+  .lingue{border:0;padding:1.25rem 0 0;gap:.5rem}
+  .nav .lingue{display:flex;flex-wrap:wrap}
+  .nav .lingue a{display:inline-block;border:1px solid var(--filo);border-radius:4px;padding:.5rem .9rem;font-size:1rem;font-weight:600;font-stretch:100%;min-width:3.2rem;text-align:center}
+  .nav .lingue a:hover{padding-left:.9rem;border-color:var(--blu)}
+  .lingue a[aria-current]{background:var(--blu);border-color:var(--blu);color:#fff}
   .solo-mobile{display:inline-block}
   .apertura{grid-template-columns:1fr;min-height:0}
   .apertura-foto{order:-1;height:clamp(14rem,48vw,24rem)}
   .apertura-testo{padding:2.5rem var(--pad) 3rem}
   .cifre .contenitore,.documenti .contenitore,.contatti .contenitore{grid-template-columns:1fr}
   .settori-griglia{grid-template-columns:1fr}
+  .prodotti-testa{grid-template-columns:1fr;align-items:start}
   .settore-tessera{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:1.25rem}
   .settore-tessera img{aspect-ratio:1;height:100%}
   .chi{grid-template-columns:1fr}
@@ -304,7 +347,7 @@ main{position:relative;z-index:0;isolation:isolate}
   .targa{padding:1.5rem 1rem}
   .targa th,.targa td{padding:.75rem .35rem}
   .targa-intestazione{flex-direction:column;gap:.2rem;padding:0 .35rem .8rem}
-  .sedi,.valori,.specifiche,.modulo .riga,.documenti-griglia,.scheda-pop{grid-template-columns:1fr}
+  .sedi,.valori,.specifiche,.modulo .riga,.documenti-griglia,.scheda-pop,.linee{grid-template-columns:1fr}
   .scheda-pop figure{max-width:14rem}
   .specifiche dl div{grid-template-columns:1fr;gap:.1rem}
   .griglia-prodotti{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .75rem}
@@ -313,4 +356,4 @@ main{position:relative;z-index:0;isolation:isolate}
   .finestra-pannello,.finestra-pannello.larga{width:100%;max-height:88%;border-radius:12px 12px 0 0}
   .cookie{left:.5rem;right:.5rem;bottom:.5rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prodotto-foto img{transition:none}}
+@media (prefers-reduced-motion:reduce){.nav,.nav li,.hamburger span,.velo{transition:none!important}html{scroll-behavior:auto}.prodotto-foto img{transition:none}}
