@@ -6,13 +6,13 @@
   var finestra=document.getElementById('finestra');
   var pannello=document.getElementById('finestra-pannello');
   var contenuto=document.getElementById('finestra-contenuto');
-  var origine=null,accumulo=0;
+  var origine=null;
 
   function apri(html,larga){
     origine=document.activeElement;
     contenuto.innerHTML=html;
     pannello.classList.toggle('larga',!!larga);
-    pannello.scrollTop=0;accumulo=0;
+    pannello.scrollTop=0;
     if(finestra.showModal)finestra.showModal();else finestra.setAttribute('open','');
     pannello.focus({preventScroll:true});
   }
@@ -27,21 +27,12 @@
   finestra.querySelector('.finestra-chiudi').addEventListener('click',chiudi);
   /* clic sullo sfondo */
   finestra.addEventListener('click',function(e){if(e.target===finestra)chiudi();});
-  /* scorrere fuori dal riquadro, o oltre la fine del contenuto, chiude */
-  function fineContenuto(){return pannello.scrollTop+pannello.clientHeight>=pannello.scrollHeight-2;}
-  finestra.addEventListener('wheel',function(e){
-    if(e.target===finestra){chiudi();return;}
-    if(e.target.closest('iframe'))return;
-    if(e.deltaY>0&&fineContenuto()){accumulo+=e.deltaY;if(accumulo>160)chiudi();}
-    else accumulo=0;
-  },{passive:true});
+  /* scorrere sullo sfondo, fuori dal riquadro, chiude; dentro il riquadro si legge fino in fondo */
+  finestra.addEventListener('wheel',function(e){if(e.target===finestra)chiudi();},{passive:true});
   var yTocco=null;
-  finestra.addEventListener('touchstart',function(e){yTocco=e.touches[0].clientY;},{passive:true});
+  finestra.addEventListener('touchstart',function(e){yTocco=e.target===finestra?e.touches[0].clientY:null;},{passive:true});
   finestra.addEventListener('touchmove',function(e){
-    if(yTocco===null)return;
-    var d=yTocco-e.touches[0].clientY;
-    if(e.target===finestra&&Math.abs(d)>30){chiudi();yTocco=null;return;}
-    if(d>90&&fineContenuto()){chiudi();yTocco=null;}
+    if(yTocco!==null&&Math.abs(yTocco-e.touches[0].clientY)>30){chiudi();yTocco=null;}
   },{passive:true});
 
   /* pop-up da template */
