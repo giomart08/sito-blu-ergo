@@ -9,10 +9,54 @@ from dati import SETTORI as SETTORI_IT, VALORI as VALORI_IT, DOCUMENTI as DOCUME
 from dati_tr import TR
 from testi import T as TESTI, LINGUE, NOMI_LINGUE, LEGALI
 
-IMG = "https://bluergo.it/wp-content/uploads/"
-import time
-V = time.strftime("%Y%m%d%H%M")  # versione, evita che i browser usino file vecchi
+import hashlib
+
+# ------------------------------------------------------------------ CONFIGURAZIONE
+# Indirizzo pubblico del sito, con la barra finale. Da cambiare se il sito passa su un altro dominio.
+BASE_URL = "https://giomart08.github.io/sito-blu-ergo/"
+# Foto, logo e PDF: dalla cartella assets/uploads/ se presente (vedi .github/workflows), altrimenti da bluergo.it.
+REMOTO = "https://bluergo.it/wp-content/uploads/"
+LOCALE = os.path.isdir("assets/uploads")
+# Mettere True solo quando il sito caricherà cookie non tecnici (statistiche, mappe, video...):
+# compariranno il banner e il link "Preferenze cookie", e gli script marcati data-consenso partiranno solo dopo "Accetta".
+COOKIE_NON_TECNICI = False
+# Versione di stile e script: cambia solo quando cambia il loro contenuto, così i browser non usano copie vecchie.
+V = hashlib.sha1(open("style.css", "rb").read() + open("sito.js", "rb").read()).hexdigest()[:10]
+LOCALI_OG = {"it": "it_IT", "en": "en_GB", "de": "de_DE", "fr": "fr_FR"}
+IMG = REMOTO  # impostata per ogni lingua nel ciclo in fondo
 E = html.escape
+
+# Dimensioni reali delle immagini (larghezza, altezza), per evitare spostamenti durante il caricamento
+DIM = {
+    "2017/09/BLUERGO.png": (311, 100), "2017/09/BLUERGO_web-BIANC.png": (311, 100),
+    "2017/09/ECP_5815.jpg": (2000, 1335), "2017/09/p.36-III-cop.jpg": (1920, 1321),
+    "2015/10/HOME-APPLIANCE-1.jpg": (1920, 1232), "2015/10/AUTOMOTIVE-1.jpg": (1920, 1232),
+    "2015/10/DOMOTICA-1.jpg": (1920, 1232), "2015/10/p.2-C.jpg": (1024, 1050),
+    "2015/10/p.4-A.jpg": (1024, 1195), "2015/10/BLUERGO.jpg": (960, 475),
+    "2017/09/ECP_6261.jpg": (2000, 1335),
+}
+
+
+def dim(path):
+    w, h = DIM.get(path, (300, 300) if "-300x300" in path else (969, 875))
+    return f'width="{w}" height="{h}"'
+
+
+def miniatura(path):
+    return path.replace(".jpg", "-300x300.jpg") if "-300x300" not in path else path
+
+
+def img_locale(lang):
+    return (radice(lang) + "assets/uploads/") if LOCALE else REMOTO
+
+
+def img_assoluta():
+    return (BASE_URL + "assets/uploads/") if LOCALE else REMOTO
+
+
+def url_pagina(lang, pagina):
+    cartella = "" if lang == "it" else f"{lang}/"
+    return BASE_URL + cartella + ("" if pagina == "index.html" else pagina)
 
 
 def chiave(s):
@@ -57,7 +101,7 @@ def testata(lang, pagina, t):
     return f'''<a class="salta" href="#contenuto">{t["salta"]}</a>
 <header class="testata">
   <div class="contenitore">
-    <a class="logo" href="index.html"><img src="{IMG}2017/09/BLUERGO.png" width="311" height="100" alt="{E(t["logo_alt"])}"></a>
+    <a class="logo" href="index.html"><img src="{IMG}2017/09/BLUERGO.png" width="311" height="100" alt="{E(t["logo_alt"])}" fetchpriority="high"></a>
     <nav class="nav" id="menu" aria-label="{t["nav_aria"]}">
       <ul>{lista}
         <li class="lingue" style="--i:4" aria-label="{t["lingua"]}">{lingue}</li>
@@ -70,6 +114,20 @@ def testata(lang, pagina, t):
   </div>
   <div class="velo" hidden></div>
 </header>'''
+
+
+def banner_cookie(lang, t, cook):
+    if not COOKIE_NON_TECNICI:
+        return ""
+    return f'''<div class="cookie" id="cookie" role="dialog" aria-labelledby="cookie-titolo" aria-describedby="cookie-testo" hidden>
+  <button class="cookie-chiudi" type="button" data-scelta="rifiutati" aria-label="{t["cookie_chiudi"]}">×</button>
+  <h2 id="cookie-titolo">{t["cookie_titolo"]}</h2>
+  <p id="cookie-testo">{t["cookie_testo"].format(link=f'<a href="{cook}">{t["cookie_link"]}</a>')}</p>
+  <div class="cookie-scelte">
+    <button class="bottone secondario" type="button" data-scelta="rifiutati">{t["rifiuta"]}</button>
+    <button class="bottone" type="button" data-scelta="accettati">{t["accetta"]}</button>
+  </div>
+</div>'''
 
 
 def piede(lang, t):
@@ -85,7 +143,7 @@ def piede(lang, t):
     <ul>
       <li><a href="{priv}">{t["privacy"]}</a></li>
       <li><a href="{cook}">{t["cookie_policy"]}</a></li>
-      <li><button type="button" id="preferenze-cookie">{t["pref_cookie"]}</button></li>
+      {f'<li><button type="button" id="preferenze-cookie">{t["pref_cookie"]}</button></li>' if COOKIE_NON_TECNICI else ""}
     </ul>
   </div>
 </footer>
@@ -97,20 +155,32 @@ def piede(lang, t):
   </div>
 </dialog>
 
-<div class="cookie" id="cookie" role="dialog" aria-labelledby="cookie-titolo" aria-describedby="cookie-testo" hidden>
-  <button class="cookie-chiudi" type="button" data-scelta="rifiutati" aria-label="{t["cookie_chiudi"]}">×</button>
-  <h2 id="cookie-titolo">{t["cookie_titolo"]}</h2>
-  <p id="cookie-testo">{t["cookie_testo"].format(link=f'<a href="{cook}">{t["cookie_link"]}</a>')}</p>
-  <div class="cookie-scelte">
-    <button class="bottone secondario" type="button" data-scelta="rifiutati">{t["rifiuta"]}</button>
-    <button class="bottone" type="button" data-scelta="accettati">{t["accetta"]}</button>
-  </div>
-</div>'''
+{banner_cookie(lang, t, cook)}'''
+
+
+def json_ld(lang, t):
+    dati = {
+        "@context": "https://schema.org", "@type": "Organization",
+        "name": "BLUERGO S.r.l.", "alternateName": "Bluergo Electromagnetic Engineering",
+        "url": url_pagina(lang, "index.html"), "logo": img_assoluta() + "2017/09/BLUERGO.png",
+        "description": t["meta_desc"], "vatID": "IT04614000265",
+        "email": "info@bluergo.com", "telephone": "+39 0423 482291", "faxNumber": "+39 0423 472900",
+        "address": {"@type": "PostalAddress", "streetAddress": "Via Priuli 15/D",
+                    "postalCode": "31033", "addressLocality": "Castelfranco Veneto",
+                    "addressRegion": "TV", "addressCountry": "IT"},
+        "subOrganization": {"@type": "Organization", "name": "Bluergo Slovakia s.r.o.",
+                            "address": {"@type": "PostalAddress", "addressCountry": "SK"}},
+    }
+    return json.dumps(dati, ensure_ascii=False)
 
 
 def scrivi(lang, pagina, titolo, descrizione, corpo, t, extra=""):
     r = radice(lang)
-    alternate = "".join(f'<link rel="alternate" hreflang="{l}" href="{percorso(lang, l, pagina)}">' for l in LINGUE)
+    canonical = url_pagina(lang, pagina)
+    alternate = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{url_pagina(l, pagina)}">' for l in LINGUE)
+    alternate += f'\n<link rel="alternate" hreflang="x-default" href="{url_pagina("it", pagina)}">'
+    og_alt = "\n".join(f'<meta property="og:locale:alternate" content="{LOCALI_OG[l]}">' for l in LINGUE if l != lang)
+    og_img = img_assoluta() + "2017/09/p.36-III-cop.jpg"
     js = json.dumps(t["js"], ensure_ascii=False)
     cartella = "." if lang == "it" else lang
     os.makedirs(cartella, exist_ok=True)
@@ -122,7 +192,23 @@ def scrivi(lang, pagina, titolo, descrizione, corpo, t, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(titolo)}</title>
 <meta name="description" content="{E(descrizione)}">
+<link rel="canonical" href="{canonical}">
 {alternate}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bluergo">
+<meta property="og:title" content="{E(titolo)}">
+<meta property="og:description" content="{E(descrizione)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1321">
+<meta property="og:locale" content="{LOCALI_OG[lang]}">
+{og_alt}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(titolo)}">
+<meta name="twitter:description" content="{E(descrizione)}">
+<meta name="twitter:image" content="{og_img}">
+<script type="application/ld+json">{json_ld(lang, t)}</script>
 <link rel="icon" href="{IMG}2015/10/BLUERG_log.png">
 <link rel="preload" href="{r}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}style.css?v={V}">
@@ -133,7 +219,7 @@ def scrivi(lang, pagina, titolo, descrizione, corpo, t, extra=""):
 {corpo}
 </main>
 {piede(lang, t)}
-<script>window.T={js};</script>
+<script>window.T={js};window.COOKIE_NON_TECNICI={str(COOKIE_NON_TECNICI).lower()};</script>
 {extra}<script src="{r}sito.js?v={V}"></script>
 </body>
 </html>
@@ -175,11 +261,11 @@ def home(lang):
         ("#contatti", t["nav_contatti"], "2015/10/BLUERGO.jpg"),
     ]
     sezioni_html = "".join(f'''
-          <li><a class="sezione-voce" href="{u}"><span class="sezione-foto"><img src="{IMG}{f}" alt=""></span><span class="sezione-nome">{n}</span></a></li>''' for u, n, f in sezioni)
+          <li><a class="sezione-voce" href="{u}"><span class="sezione-foto"><img src="{IMG}{f}" {dim(f)} alt="" loading="{"eager" if i < 5 else "lazy"}" decoding="async"></span><span class="sezione-nome">{n}</span></a></li>''' for i, (u, n, f) in enumerate(sezioni))
 
     settori_html = "".join(f'''
         <article class="settore-tessera">
-          <img src="{IMG}{s["foto"]}" alt="" loading="lazy">
+          <img src="{IMG}{s["foto"]}" {dim(s["foto"])} alt="" loading="lazy" decoding="async">
           <div class="settore-corpo">
             <h4>{s["nome"]}</h4>
             <p>{s["breve"]}</p>
@@ -188,6 +274,9 @@ def home(lang):
           </div>
         </article>''' for s in settori)
 
+    sigle = ["IT / EN / DE", "IT / EN / FR", "IT / EN / DE", "IT / EN", "IT / EN", ""]
+    nomi_doc = [n for n, _, _, _ in documenti]
+    documenti = [((f"{n} ({s})" if s and nomi_doc.count(n) > 1 else n), l, i, f) for (n, l, i, f), s in zip(documenti, sigle)]
     documenti_html = "".join(f'''
         <li><button type="button" class="documento" data-pdf="{IMG}{f}" data-titolo="{E(n)}" data-info="{E((l + '. ') if l else '')}{i}">
           <span class="documento-icona" aria-hidden="true">PDF</span>
@@ -210,7 +299,7 @@ def home(lang):
     priv = LEGALI[lang][0]
     corpo = f'''<section class="vetrina" aria-labelledby="titolo">
     <div class="contenitore vetrina-centro">
-      <img class="marchio" src="{IMG}2017/09/BLUERGO.png" width="311" height="100" alt="{t["marchio_alt"]}">
+      <img class="marchio" src="{IMG}2017/09/BLUERGO.png" width="311" height="100" alt="{t["marchio_alt"]}" fetchpriority="high" decoding="async">
       <div class="didascalia-finestra">
         <div class="didascalia">
           <h1 id="titolo">{t["hero_h1"]}</h1>
@@ -345,7 +434,7 @@ def catalogo(lang):
         voci = "".join(f'''
           <li>
             <button type="button" class="prodotto" data-prodotto="{p["id"]}" aria-haspopup="dialog">
-              <span class="prodotto-foto"><img src="{IMG}{p["img"]}" alt="" loading="lazy"></span>
+              <span class="prodotto-foto"><img src="{IMG}{miniatura(p["img"])}" width="300" height="300" alt="" loading="lazy" decoding="async"></span>
               <span class="prodotto-nome">{p["nome"]}</span>
             </button>
           </li>''' for p in s["prodotti"])
@@ -385,6 +474,18 @@ def catalogo(lang):
 
 
 for lang in LINGUE:
+    IMG = img_locale(lang)
     home(lang)
     catalogo(lang)
-print("sito generato in", ", ".join(LINGUE))
+# Elenco di foto, logo e PDF usati dal sito: lo legge il workflow che li copia in assets/uploads/
+import re
+usati = set()
+for cartella in ["."] + [l for l in LINGUE if l != "it"]:
+    for nome in ("index.html", "catalogo.html"):
+        testo = open(os.path.join(cartella, nome)).read()
+        usati.update(re.findall(r'(?:wp-content|assets)/uploads/([0-9]{4}/[0-9]{2}/[^"\'\s#?)]+)', testo))
+        usati.update(re.findall(r'"img": "([0-9]{4}/[0-9]{2}/[^"]+)"', testo))
+with open("assets.txt", "w") as f:
+    f.write("\n".join(sorted(usati)) + "\n")
+
+print("sito generato in", ", ".join(LINGUE), "| file esterni usati:", len(usati), "| asset locali:", "sì" if LOCALE else "no")

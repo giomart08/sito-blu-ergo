@@ -179,6 +179,7 @@ main{position:relative;z-index:0;isolation:isolate}
 .modulo .nota{font-size:.88rem;color:var(--acciaio);margin:0}
 .modulo .esito{padding:1rem;border-left:4px solid var(--blu);background:var(--lamiera);margin:0;color:var(--inchiostro)}
 .modulo .esito[hidden]{display:none}
+.esito-azioni{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
 
 /* Piede */
 .piede{background:var(--inchiostro);color:#AEB9C7;font-size:.92rem;padding:2.75rem 0}

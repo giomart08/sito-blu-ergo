@@ -76,7 +76,7 @@
     var vista=touch?'<p class="finestra-intro">'+T.pdf_mobile+'</p>'
       :'<iframe class="pdf" src="'+url+'#view=FitH" title="'+tit+'"></iframe>';
     apri('<h2 id="finestra-titolo">'+tit+'</h2><p class="nota">'+info+'</p>'+vista+
-      '<p class="azioni"><a class="bottone" href="'+url+'" target="_blank" rel="noopener">'+T.apri_pdf+'</a></p>',!touch);
+      '<p class="azioni"><a class="bottone" href="'+url+'" target="_blank" rel="noopener noreferrer">'+T.apri_pdf+'</a></p>',!touch);
   });
 
   /* ---------- Striscia sezioni ---------- */
@@ -134,36 +134,73 @@
   }
 
   /* ---------- Modulo contatti ---------- */
+  function copia(testo,bottone){
+    var etichetta=bottone.textContent;
+    function fatto(ok){bottone.textContent=ok?T.copiato:T.non_copiato;setTimeout(function(){bottone.textContent=etichetta;},2500);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(testo).then(function(){fatto(true);},function(){fatto(false);});}
+    else{
+      var a=document.createElement('textarea');a.value=testo;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';
+      document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(err){}
+      document.body.removeChild(a);fatto(ok);
+    }
+  }
   var modulo=document.getElementById('modulo');
   if(modulo){
     var q=new URLSearchParams(location.search).get('prodotto');
     if(q)modulo.elements.oggetto.value=T.info_su+q;
+    var esito=document.getElementById('esito');
     modulo.addEventListener('submit',function(e){
       e.preventDefault();
       if(!modulo.reportValidity())return;
       var f=modulo.elements;
-      var corpo=T.m_nome+': '+f.nome.value+' '+f.cognome.value+'\n'+T.m_azienda+': '+f.azienda.value+'\n'+T.m_email+': '+f.email.value+'\n\n'+f.messaggio.value;
-      location.href='mailto:info@bluergo.com?subject='+encodeURIComponent(f.oggetto.value)+'&body='+encodeURIComponent(corpo);
-      document.getElementById('esito').hidden=false;
+      var corpo=T.m_nome+': '+f.nome.value.trim()+' '+f.cognome.value.trim()+'\n'+T.m_azienda+': '+f.azienda.value.trim()+'\n'+T.m_email+': '+f.email.value.trim()+'\n\n'+f.messaggio.value.trim();
+      var completo=f.oggetto.value.trim()+'\n\n'+corpo;
+      esito.hidden=false;
+      if(!esito.querySelector('.esito-azioni')){
+        var box=document.createElement('div');box.className='esito-azioni';
+        box.innerHTML='<button type="button" class="bottone secondario piccolo" data-copia="email"></button> <button type="button" class="bottone secondario piccolo" data-copia="msg"></button>';
+        box.children[0].textContent=T.copia_email;box.children[1].textContent=T.copia_msg;
+        esito.appendChild(box);
+        box.addEventListener('click',function(ev){
+          var b=ev.target.closest('[data-copia]');if(!b)return;
+          copia(b.getAttribute('data-copia')==='email'?'info@bluergo.com':esito.dataset.messaggio,b);
+        });
+      }
+      esito.dataset.messaggio=completo;
+      location.href='mailto:info@bluergo.com?subject='+encodeURIComponent(f.oggetto.value.trim())+'&body='+encodeURIComponent(corpo);
     });
   }
 
-  /* ---------- Cookie ---------- */
+  /* ---------- Cookie ----------
+     Il banner esiste solo se il sito usa cookie non tecnici (COOKIE_NON_TECNICI in build.py).
+     Gli script che richiedono consenso vanno scritti come <script type="text/plain" data-consenso src="...">:
+     partono solo dopo "Accetta". */
   var banner=document.getElementById('cookie'),chiave='bluergo-cookie',scelta=null;
-  try{scelta=localStorage.getItem(chiave)}catch(e){}
-  if(!scelta)banner.hidden=false;
-  banner.addEventListener('click',function(e){
-    var b=e.target.closest('[data-scelta]');if(!b)return;
-    try{localStorage.setItem(chiave,b.getAttribute('data-scelta'))}catch(err){}
-    banner.hidden=true;
-  });
-  document.getElementById('preferenze-cookie').addEventListener('click',function(){
-    banner.hidden=false;banner.querySelector('.bottone').focus();
-  });
+  function attivaScriptConsentiti(){
+    document.querySelectorAll('script[type="text/plain"][data-consenso]').forEach(function(vecchio){
+      var nuovo=document.createElement('script');
+      [].forEach.call(vecchio.attributes,function(a){if(a.name!=='type'&&a.name!=='data-consenso')nuovo.setAttribute(a.name,a.value);});
+      nuovo.text=vecchio.text;vecchio.parentNode.replaceChild(nuovo,vecchio);
+    });
+  }
+  if(banner&&window.COOKIE_NON_TECNICI){
+    try{scelta=localStorage.getItem(chiave)}catch(e){}
+    if(scelta==='accettati')attivaScriptConsentiti();
+    if(!scelta)banner.hidden=false;
+    banner.addEventListener('click',function(e){
+      var b=e.target.closest('[data-scelta]');if(!b)return;
+      var v=b.getAttribute('data-scelta');
+      try{localStorage.setItem(chiave,v)}catch(err){}
+      banner.hidden=true;
+      if(v==='accettati')attivaScriptConsentiti();
+    });
+    var pref=document.getElementById('preferenze-cookie');
+    if(pref)pref.addEventListener('click',function(){banner.hidden=false;banner.querySelector('.bottone').focus();});
+  }
   document.addEventListener('keydown',function(e){
     if(e.key!=='Escape')return;
     if(hamburger&&menuAperto()){chiudiMenu();hamburger.focus();return;}
-    if(!banner.hidden&&!finestra.open){
+    if(banner&&!banner.hidden&&!finestra.open){
       try{localStorage.setItem(chiave,'rifiutati')}catch(err){}
       banner.hidden=true;
     }

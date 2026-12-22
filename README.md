@@ -13,6 +13,14 @@ Proposta di restyling del sito di Bluergo S.r.l. (bluergo.it): stessi contenuti 
 - Dopo una modifica eseguire `python3 build.py`, che rigenera tutte le pagine.
 - Stile in `style.css`, script in `sito.js`.
 
+## Configurazione (in cima a `build.py`)
+- `BASE_URL`: indirizzo pubblico del sito. Va cambiato se il sito passa su un altro dominio (es. `https://www.bluergo.it/`), poi `python3 build.py`. Da qui dipendono canonical, hreflang, Open Graph e dati strutturati.
+- `COOKIE_NON_TECNICI`: oggi `False`, perché il sito usa solo cookie tecnici e quindi non serve il banner. Se in futuro si aggiungono statistiche, mappe o video di terzi, metterlo a `True` e inserire quegli script come `<script type="text/plain" data-consenso src="...">`: partono solo dopo "Accetta".
+
+## Foto e PDF in locale
+`build.py` scrive in `assets.txt` l'elenco di foto, logo e PDF presi da bluergo.it. Il workflow **Scarica asset** (`.github/workflows/scarica-asset.yml`) li copia in `assets/uploads/`, rigenera le pagine e salva. Parte da solo quando cambia `assets.txt`, oppure a mano da *Actions > Scarica asset > Run workflow*. Quando la cartella `assets/uploads/` esiste, le pagine usano i file locali.
+Prima di rigenerare il sito in locale, fare `git pull` per avere anche la cartella `assets/`.
+
 ## Da sapere
 - Immagini e PDF sono ancora quelli caricati su bluergo.it.
 - Privacy e cookie policy rimandano alle pagine del sito attuale nella lingua corrispondente.
