@@ -87,8 +87,7 @@
     function filtra(chiave){
       if(!document.querySelector('.filtro[data-filtro="'+chiave+'"]'))chiave='tutti';
       filtri.forEach(function(f){f.setAttribute('aria-pressed',f.getAttribute('data-filtro')===chiave);});
-      griglia.querySelectorAll('li').forEach(function(li){li.hidden=chiave!=='tutti'&&li.getAttribute('data-settore')!==chiave;});
-      document.querySelectorAll('.settore-intro').forEach(function(p){p.hidden=p.getAttribute('data-intro')!==chiave;});
+      griglia.querySelectorAll('.gruppo').forEach(function(g){g.hidden=chiave!=='tutti'&&g.getAttribute('data-settore')!==chiave;});
     }
     filtri.forEach(function(f){f.addEventListener('click',function(){
       var k=f.getAttribute('data-filtro');filtra(k);

@@ -183,6 +183,18 @@ p{margin:0 0 1em;max-width:62ch}
 .prodotto:hover .prodotto-nome{color:var(--rame)}
 .prodotto-settore{display:block;font-size:.88rem;color:var(--acciaio);margin-top:.2rem}
 
+/* Gruppi del catalogo */
+.gruppo{padding:2.5rem 0 3rem;border-top:3px solid var(--inchiostro)}
+.gruppo:first-child{padding-top:1rem;border-top:0}
+.gruppo + .gruppo{margin-top:1rem}
+.gruppo[hidden]{display:none}
+.gruppo[hidden] + .gruppo{border-top:0}
+.gruppo-testa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:.75rem clamp(1.5rem,4vw,3.5rem);align-items:start;margin-bottom:1.75rem}
+.gruppo-testa h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0}
+.gruppo-testa h2 span{display:block;font-size:.95rem;font-weight:500;font-stretch:100%;color:var(--rame);margin-top:.5rem}
+.gruppo-testa p{color:var(--acciaio);margin:0;max-width:68ch}
+@media (max-width:760px){.gruppo-testa{grid-template-columns:1fr}}
+
 /* Finestra pop-up */
 .finestra{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
 .finestra::backdrop{background:rgba(22,36,59,.55)}

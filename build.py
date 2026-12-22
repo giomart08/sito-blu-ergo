@@ -277,16 +277,25 @@ filtri = '<button type="button" class="filtro" data-filtro="tutti" aria-pressed=
     f'<button type="button" class="filtro" data-filtro="{s["file"].removesuffix(".html")}" aria-pressed="false">{s["nome"]} <span>{len(s["prodotti"])}</span></button>'
     for s in SETTORI)
 
-schede = "".join(f'''
-      <li data-settore="{p["settore"]}">
-        <button type="button" class="prodotto" data-prodotto="{p["id"]}" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="{IMG}{p["img"]}" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">{p["nome"]}</span>
-          <span class="prodotto-settore">{p["nomeSettore"]}</span>
-        </button>
-      </li>''' for p in prodotti)
+def gruppo(s):
+    chiave = s["file"].removesuffix(".html")
+    voci = "".join(f'''
+          <li>
+            <button type="button" class="prodotto" data-prodotto="{p["id"]}" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="{IMG}{p["img"]}" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">{p["nome"]}</span>
+            </button>
+          </li>''' for p in s["prodotti"])
+    return f'''
+    <section class="gruppo" data-settore="{chiave}" aria-labelledby="g-{chiave}">
+      <div class="gruppo-testa">
+        <h2 id="g-{chiave}">{s["nome"]} <span>{len(s["prodotti"])} prodotti</span></h2>
+        <p>{" ".join(s["intro"])}</p>
+      </div>
+      <ul class="griglia-prodotti">{voci}
+      </ul>
+    </section>'''
 
-intro_settori = "".join(f'<p class="settore-intro" data-intro="{s["file"].removesuffix(".html")}" hidden>{" ".join(s["intro"])}</p>' for s in SETTORI)
 
 CATALOGO = f'''<section class="testa-catalogo" aria-labelledby="titolo-catalogo">
     <div class="contenitore">
@@ -294,16 +303,13 @@ CATALOGO = f'''<section class="testa-catalogo" aria-labelledby="titolo-catalogo"
       <h1 id="titolo-catalogo">Catalogo prodotti</h1>
       <p>Avvolgimenti, bobine, trasformatori e alimentatori. Tocca un prodotto per vedere descrizione e caratteristiche tecniche.</p>
       <div class="filtri" role="group" aria-label="Filtra per settore">{filtri}</div>
-      {intro_settori}
     </div>
   </section>
-  <section class="catalogo" aria-label="Prodotti">
-    <div class="contenitore">
-      <ul class="griglia-prodotti" id="griglia">{schede}
-      </ul>
+  <div class="catalogo">
+    <div class="contenitore" id="griglia">{"".join(gruppo(s) for s in SETTORI)}
       <p class="centro nota-catalogo">Non trovi quello che cerchi? Ogni prodotto può essere sviluppato su specifica. <a href="index.html#contatti">Scrivici</a></p>
     </div>
-  </section>'''
+  </div>'''
 
 dati_json = json.dumps({p["id"]: {k: p.get(k) for k in ("nome", "nomeSettore", "img", "desc", "dati", "tecniche", "generali")} for p in prodotti}, ensure_ascii=False)
 extra = f'<script>window.PRODOTTI={dati_json};window.IMG="{IMG}";</script>\n'

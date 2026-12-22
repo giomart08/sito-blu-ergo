@@ -29,100 +29,109 @@
       <h1 id="titolo-catalogo">Catalogo prodotti</h1>
       <p>Avvolgimenti, bobine, trasformatori e alimentatori. Tocca un prodotto per vedere descrizione e caratteristiche tecniche.</p>
       <div class="filtri" role="group" aria-label="Filtra per settore"><button type="button" class="filtro" data-filtro="tutti" aria-pressed="true">Tutti <span>12</span></button><button type="button" class="filtro" data-filtro="home-appliance" aria-pressed="false">Home Appliance <span>4</span></button><button type="button" class="filtro" data-filtro="automotive" aria-pressed="false">Automotive <span>2</span></button><button type="button" class="filtro" data-filtro="home-automation" aria-pressed="false">Home Automation <span>6</span></button></div>
-      <p class="settore-intro" data-intro="home-appliance" hidden>Bluergo è leader da oltre trent'anni nella progettazione e produzione di avvolgimenti in rame per il settore dell'Home Appliance, del bianco e del bruno in particolare. L'Home Appliance rappresenta il 45% della produzione aziendale: in 8 lavatrici su 10 si può infatti trovare una bobina Bluergo. Bluergo produce sensori di velocità per lavatrici e lavastoviglie, bobine statoriche per pompe di scarico, bobine per forni e PFC, ovvero i correttori di fase per motori e alimentatori.</p><p class="settore-intro" data-intro="automotive" hidden>Bluergo è un punto di riferimento per il settore dell'automobile, un mercato in forte crescita che oggi occupa più del 20% della produzione aziendale. L'azienda è specializzata nella progettazione, prototipazione e produzione di bobine co-stampate per l'Automotive, ed è certificata IATF 16949. Bluergo fornisce pacchetti completi, adattandosi alle necessità dei clienti: dall'analisi tecnica di fattibilità al co-design e alla prototipazione virtuale, dal fast-sampling alla progettazione e realizzazione delle attrezzature per la mass-production.</p><p class="settore-intro" data-intro="home-automation" hidden>Bluergo progetta, sviluppa e produce trasformatori lamellari e alimentatori, in diverse configurazioni, per l'Home Automation, la domotica e l'industria. In questa prospettiva è nato Le@f, una linea di trasformatori e alimentatori per PCB dal size EI30 all'EI42.</p>
     </div>
   </section>
-  <section class="catalogo" aria-label="Prodotti">
-    <div class="contenitore">
-      <ul class="griglia-prodotti" id="griglia">
-      <li data-settore="home-appliance">
-        <button type="button" class="prodotto" data-prodotto="pfc" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3201.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">PFC, Power Factor Correction</span>
-          <span class="prodotto-settore">Home Appliance</span>
-        </button>
-      </li>
-      <li data-settore="home-appliance">
-        <button type="button" class="prodotto" data-prodotto="sensori-velocita" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3247-1.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Sensori di velocità</span>
-          <span class="prodotto-settore">Home Appliance</span>
-        </button>
-      </li>
-      <li data-settore="home-appliance">
-        <button type="button" class="prodotto" data-prodotto="motoriduttori" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3235-1.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Bobine statoriche per motoriduttori</span>
-          <span class="prodotto-settore">Home Appliance</span>
-        </button>
-      </li>
-      <li data-settore="home-appliance">
-        <button type="button" class="prodotto" data-prodotto="pompe-scarico" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2015/09/GDX_3198-3.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Bobine statoriche per pompe di scarico</span>
-          <span class="prodotto-settore">Home Appliance</span>
-        </button>
-      </li>
-      <li data-settore="automotive">
-        <button type="button" class="prodotto" data-prodotto="multivalvole" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/6_GDX_3158.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Bobine multivalvole LPG e riduttori LPG CNG</span>
-          <span class="prodotto-settore">Automotive</span>
-        </button>
-      </li>
-      <li data-settore="automotive">
-        <button type="button" class="prodotto" data-prodotto="iniezione" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/5_GDX_3159.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Bobine per sistemi a iniezione LPG/CNG</span>
-          <span class="prodotto-settore">Automotive</span>
-        </button>
-      </li>
-      <li data-settore="home-automation">
-        <button type="button" class="prodotto" data-prodotto="din-rail" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/12_GDX_3153.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Alimentatori Din Rail</span>
-          <span class="prodotto-settore">Home Automation</span>
-        </button>
-      </li>
-      <li data-settore="home-automation">
-        <button type="button" class="prodotto" data-prodotto="ferrite" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3220-1.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Trasformatori in ferrite</span>
-          <span class="prodotto-settore">Home Automation</span>
-        </button>
-      </li>
-      <li data-settore="home-automation">
-        <button type="button" class="prodotto" data-prodotto="gep" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/11_GDX_3118.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Alimentatori da circuito stampato Green Energy Power</span>
-          <span class="prodotto-settore">Home Automation</span>
-        </button>
-      </li>
-      <li data-settore="home-automation">
-        <button type="button" class="prodotto" data-prodotto="leaf" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3193-1.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Trasformatori serie Le@f</span>
-          <span class="prodotto-settore">Home Automation</span>
-        </button>
-      </li>
-      <li data-settore="home-automation">
-        <button type="button" class="prodotto" data-prodotto="circuito-stampato" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3210-1.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Trasformatori da circuito stampato</span>
-          <span class="prodotto-settore">Home Automation</span>
-        </button>
-      </li>
-      <li data-settore="home-automation">
-        <button type="button" class="prodotto" data-prodotto="monofase" aria-haspopup="dialog">
-          <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3226-1.jpg" alt="" loading="lazy"></span>
-          <span class="prodotto-nome">Trasformatori e autotrasformatori monofase</span>
-          <span class="prodotto-settore">Home Automation</span>
-        </button>
-      </li>
+  <div class="catalogo">
+    <div class="contenitore" id="griglia">
+    <section class="gruppo" data-settore="home-appliance" aria-labelledby="g-home-appliance">
+      <div class="gruppo-testa">
+        <h2 id="g-home-appliance">Home Appliance <span>4 prodotti</span></h2>
+        <p>Bluergo è leader da oltre trent'anni nella progettazione e produzione di avvolgimenti in rame per il settore dell'Home Appliance, del bianco e del bruno in particolare. L'Home Appliance rappresenta il 45% della produzione aziendale: in 8 lavatrici su 10 si può infatti trovare una bobina Bluergo. Bluergo produce sensori di velocità per lavatrici e lavastoviglie, bobine statoriche per pompe di scarico, bobine per forni e PFC, ovvero i correttori di fase per motori e alimentatori.</p>
+      </div>
+      <ul class="griglia-prodotti">
+          <li>
+            <button type="button" class="prodotto" data-prodotto="pfc" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3201.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">PFC, Power Factor Correction</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="prodotto" data-prodotto="sensori-velocita" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3247-1.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Sensori di velocità</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="prodotto" data-prodotto="motoriduttori" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3235-1.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Bobine statoriche per motoriduttori</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="prodotto" data-prodotto="pompe-scarico" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2015/09/GDX_3198-3.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Bobine statoriche per pompe di scarico</span>
+            </button>
+          </li>
       </ul>
+    </section>
+    <section class="gruppo" data-settore="automotive" aria-labelledby="g-automotive">
+      <div class="gruppo-testa">
+        <h2 id="g-automotive">Automotive <span>2 prodotti</span></h2>
+        <p>Bluergo è un punto di riferimento per il settore dell'automobile, un mercato in forte crescita che oggi occupa più del 20% della produzione aziendale. L'azienda è specializzata nella progettazione, prototipazione e produzione di bobine co-stampate per l'Automotive, ed è certificata IATF 16949. Bluergo fornisce pacchetti completi, adattandosi alle necessità dei clienti: dall'analisi tecnica di fattibilità al co-design e alla prototipazione virtuale, dal fast-sampling alla progettazione e realizzazione delle attrezzature per la mass-production.</p>
+      </div>
+      <ul class="griglia-prodotti">
+          <li>
+            <button type="button" class="prodotto" data-prodotto="multivalvole" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/6_GDX_3158.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Bobine multivalvole LPG e riduttori LPG CNG</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="prodotto" data-prodotto="iniezione" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/5_GDX_3159.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Bobine per sistemi a iniezione LPG/CNG</span>
+            </button>
+          </li>
+      </ul>
+    </section>
+    <section class="gruppo" data-settore="home-automation" aria-labelledby="g-home-automation">
+      <div class="gruppo-testa">
+        <h2 id="g-home-automation">Home Automation <span>6 prodotti</span></h2>
+        <p>Bluergo progetta, sviluppa e produce trasformatori lamellari e alimentatori, in diverse configurazioni, per l'Home Automation, la domotica e l'industria. In questa prospettiva è nato Le@f, una linea di trasformatori e alimentatori per PCB dal size EI30 all'EI42.</p>
+      </div>
+      <ul class="griglia-prodotti">
+          <li>
+            <button type="button" class="prodotto" data-prodotto="din-rail" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/12_GDX_3153.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Alimentatori Din Rail</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="prodotto" data-prodotto="ferrite" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3220-1.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Trasformatori in ferrite</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="prodotto" data-prodotto="gep" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/11_GDX_3118.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Alimentatori da circuito stampato Green Energy Power</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="prodotto" data-prodotto="leaf" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3193-1.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Trasformatori serie Le@f</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="prodotto" data-prodotto="circuito-stampato" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3210-1.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Trasformatori da circuito stampato</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="prodotto" data-prodotto="monofase" aria-haspopup="dialog">
+              <span class="prodotto-foto"><img src="https://bluergo.it/wp-content/uploads/2017/09/GDX_3226-1.jpg" alt="" loading="lazy"></span>
+              <span class="prodotto-nome">Trasformatori e autotrasformatori monofase</span>
+            </button>
+          </li>
+      </ul>
+    </section>
       <p class="centro nota-catalogo">Non trovi quello che cerchi? Ogni prodotto può essere sviluppato su specifica. <a href="index.html#contatti">Scrivici</a></p>
     </div>
-  </section>
+  </div>
 </main>
 <footer class="piede">
   <div class="contenitore">
