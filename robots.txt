@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giomart08.github.io/sito-blu-ergo/sitemap.xml

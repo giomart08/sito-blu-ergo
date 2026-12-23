@@ -48,7 +48,7 @@ SETTORI = [
     {
         "file": "automotive.html", "nome": "Automotive",
         "titolo": "Bobine co-stampate per l'automotive",
-        "foto": "2017/09/6_GDX_3158-300x300.jpg", "testata": "2017/09/p.16-C-1.jpg",
+        "foto": "2017/09/6_GDX_3158.jpg", "testata": "2017/09/p.16-C-1.jpg",
         "breve": "Bobine co-stampate per sistemi a iniezione e multivalvole LPG/CNG. Dall'analisi di fattibilità al co-design, dal fast-sampling alle attrezzature per la produzione in serie.",
         "dato": ("Oltre il 20%", "della produzione aziendale"),
         "intro": [
@@ -88,7 +88,7 @@ SETTORI = [
     {
         "file": "home-automation.html", "nome": "Home Automation",
         "titolo": "Soluzioni per la domotica e l'home automation",
-        "foto": "2017/09/12_GDX_3153-300x300.jpg", "testata": "2017/09/p.22-D-1.jpg",
+        "foto": "2017/09/12_GDX_3153.jpg", "testata": "2017/09/p.22-D-1.jpg",
         "breve": "Trasformatori lamellari, trasformatori in ferrite e alimentatori, anche per barra DIN, per la domotica e l'industria.",
         "dato": ("Le@f", "la linea standard di trasformatori per PCB, dal size EI30 all'EI42"),
         "intro": [
@@ -99,7 +99,7 @@ SETTORI = [
             {
                 "id": "din-rail", "nome": "Alimentatori Din Rail", "img": "2017/09/12_GDX_3153.jpg",
                 "desc": ["La serie DRS è una linea di alimentatori da installare su barra DIN, per ogni utilizzo standard: apparati industriali, automazione domestica e altro."],
-                "dati": [("Tensione in ingresso", "100-240 Vac"), ("Frequenza", "50-60 KHz"),
+                "dati": [("Tensione in ingresso", "100-240 Vac"), ("Frequenza", "50-60 Hz"),
                          ("Potenza massima a vuoto", "0,3 W @ 230 Vac"), ("Precisione tensione in uscita", "2%"),
                          ("Tensioni in uscita", "12, 15, 18, 24 Vdc"), ("Temperatura ambiente massima", "40 °C"),
                          ("Isolamento ingresso/uscita", "4 kV"), ("Dimensioni", "2 moduli Din Rail"),
@@ -121,7 +121,7 @@ SETTORI = [
             {
                 "id": "gep", "nome": "Alimentatori da circuito stampato Green Energy Power", "img": "2017/09/11_GDX_3118.jpg",
                 "desc": ["La serie GEP è una linea di alimentatori da circuito stampato, alternativa ai tradizionali trasformatori lamellari: dimensioni standard, alta efficienza e alta densità di potenza, con un'ampia gamma di tensioni di rete. Adatta ad applicazioni industriali, automazione domestica e apparati di consumo."],
-                "dati": [("Tensione in ingresso", "100-240 Vac"), ("Frequenza", "50-60 KHz"),
+                "dati": [("Tensione in ingresso", "100-240 Vac"), ("Frequenza", "50-60 Hz"),
                          ("Potenza massima a vuoto", "0,2 W @ 230 Vac"), ("Precisione tensione in uscita", "2%"),
                          ("Tensioni in uscita", "3,3, 5, 9, 12, 15, 24 Vdc"), ("Temperatura ambiente massima", "50 / 70 °C"),
                          ("Isolamento ingresso/uscita", "4 kV"), ("Dimensioni", "EI30, EI38"),
@@ -169,12 +169,12 @@ SETTORI = [
 ]
 
 DOCUMENTI = [
-    ("Catalogo prodotti", "Italiano, inglese, tedesco", "PDF, 2,2 MB", "2018/01/CAT.-IT-EN-DE-1_18.pdf"),
-    ("Catalogo prodotti", "Italiano, inglese, francese", "PDF, 2,2 MB", "2018/01/CAT.-IT-EN-FR-1_18.pdf"),
-    ("Company profile", "Italiano, inglese, tedesco", "PDF, 1 MB", "2018/01/COMP.PROFILE-IT-EN-DE-1_18.pdf"),
-    ("Certificato ISO 9001", "Italiano, inglese", "PDF, 3 MB", "2025/02/CEE1.pdf"),
-    ("Certificato IATF 16949:2016", "Italiano, inglese", "PDF, 0,5 MB", "2025/02/Certificato-IATF2.pdf"),
-    ("Sostenibilità energetica e qualità ambientale", "", "PDF, 0,1 MB", "2019/05/bluergo-targa_poster_MODELLO-DGR-1630.pdf"),
+    ("Catalogo prodotti", "Italiano, inglese, tedesco", "2018/01/CAT.-IT-EN-DE-1_18.pdf"),
+    ("Catalogo prodotti", "Italiano, inglese, francese", "2018/01/CAT.-IT-EN-FR-1_18.pdf"),
+    ("Company profile", "Italiano, inglese, tedesco", "2018/01/COMP.PROFILE-IT-EN-DE-1_18.pdf"),
+    ("Certificato ISO 9001", "Italiano, inglese", "2025/02/CEE1.pdf"),
+    ("Certificato IATF 16949:2016", "Italiano, inglese", "2025/02/Certificato-IATF2.pdf"),
+    ("Sostenibilità energetica e qualità ambientale", "", "2019/05/bluergo-targa_poster_MODELLO-DGR-1630.pdf"),
 ]
 
 VALORI = [
@@ -185,3 +185,20 @@ VALORI = [
     ("Siamo green", "Rispettiamo la Direttiva ERP (Energy Related Products), che copre sostenibilità e sicurezza dei materiali, produzione, confezionamento e distribuzione, riciclabilità, smaltimento e riduzione dei consumi in stand-by."),
     ("Siamo vicini ai clienti", "Con uno stabilimento in Veneto e uno in Slovacchia seguiamo da vicino i clienti in Italia, in Europa e nel mondo."),
 ]
+
+# Dato mostrato sotto ogni foto del catalogo. {filo} viene tradotto; i decimali si adattano alla lingua.
+# Valori presi dalle schede qui sopra: se cambiano lì, aggiornarli anche qui.
+IN_BREVE = {
+    "pfc": "{pfc}",
+    "sensori-velocita": "{filo} Ø 0,08-0,25 mm",
+    "motoriduttori": "{filo} Ø 0,09-0,8 mm",
+    "pompe-scarico": "{filo} Ø 0,09-0,45 mm",
+    "multivalvole": "12 / 24 Vdc",
+    "iniezione": "12 / 24 Vdc",
+    "din-rail": "15-30 W, 12-24 Vdc",
+    "ferrite": "1-450 W, EI10-ETD49",
+    "gep": "2,5-10 W, EI30-EI38",
+    "leaf": "0,5-12 VA",
+    "circuito-stampato": "14-100 VA, EI48-EI75",
+    "monofase": "14-450 VA, EI48-EI120",
+}

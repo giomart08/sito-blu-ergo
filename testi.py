@@ -381,3 +381,23 @@ LEGALI = {
     "de": ("https://bluergo.it/de/privacy", "https://bluergo.it/de/cookies-politique"),
     "fr": ("https://bluergo.it/fr/privacy", "https://bluergo.it/fr/cookies-politique"),
 }
+
+# ------------------------------------------------------------------ TESTI AGGIUNTI
+_NUOVI = {
+    "it": {"hero_btn1": "Richiedi un progetto", "hero_btn2": "Vedi i prodotti", "filo": "Filo", "pfc": "Open frame, resinati, costampati",
+           "passi_h3": "Come nasce un prodotto su misura", "passi": ["Analisi di fattibilità", "Co-design", "Fast-sampling", "Attrezzature", "Produzione in serie"],
+           "torna_catalogo": "Torna al catalogo", "altri": "Altri prodotti {settore}", "nf_h1": "Pagina non trovata", "nf_p": "L'indirizzo non esiste o è cambiato."},
+    "en": {"hero_btn1": "Request a project", "hero_btn2": "See the products", "filo": "Wire", "pfc": "Open frame, resin-encapsulated, co-moulded",
+           "passi_h3": "How a custom product takes shape", "passi": ["Feasibility analysis", "Co-design", "Fast sampling", "Tooling", "Series production"],
+           "torna_catalogo": "Back to the catalogue", "altri": "Other {settore} products"},
+    "de": {"hero_btn1": "Projekt anfragen", "hero_btn2": "Produkte ansehen", "filo": "Draht", "pfc": "Offen, vergossen, umspritzt",
+           "passi_h3": "So entsteht ein kundenspezifisches Produkt", "passi": ["Machbarkeitsanalyse", "Co-Design", "Schnelle Musterfertigung", "Werkzeuge", "Serienfertigung"],
+           "torna_catalogo": "Zurück zum Katalog", "altri": "Weitere Produkte: {settore}"},
+    "fr": {"hero_btn1": "Demander un projet", "hero_btn2": "Voir les produits", "filo": "Fil", "pfc": "Open frame, résinées, surmoulées",
+           "passi_h3": "Comment naît un produit sur mesure", "passi": ["Analyse de faisabilité", "Co-design", "Échantillonnage rapide", "Outillages", "Production en série"],
+           "torna_catalogo": "Retour au catalogue", "altri": "Autres produits {settore}"},
+}
+_PAGINA = {"it": "Apri la pagina del prodotto", "en": "Open the product page", "de": "Produktseite öffnen", "fr": "Ouvrir la page du produit"}
+for _l in LINGUE:
+    T[_l].update(_NUOVI[_l])
+    T[_l]["js"]["pagina"] = _PAGINA[_l]

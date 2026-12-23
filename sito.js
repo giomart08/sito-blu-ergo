@@ -49,6 +49,7 @@
     finestra.close?finestra.close():finestra.removeAttribute('open');
   }
   finestra.addEventListener('close',function(){
+    if(history.state&&history.state.scheda)history.back();
     contenuto.innerHTML='';
     if(origine&&origine.focus)origine.focus({preventScroll:true});
   });
@@ -79,6 +80,14 @@
       '<p class="azioni"><a class="bottone" href="'+url+'" target="_blank" rel="noopener noreferrer">'+T.apri_pdf+'</a></p>',!touch);
   });
 
+  /* ---------- Logo: quello piccolo in alto compare quando il logo grande esce dalla vista ---------- */
+  var marchio=document.querySelector('.marchio');
+  if(marchio&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(v){
+      document.documentElement.classList.toggle('marchio-visibile',v[v.length-1].isIntersecting);
+    },{rootMargin:'-80px 0px 0px 0px'}).observe(marchio);
+  }
+
   /* ---------- Striscia sezioni ---------- */
   var striscia=document.getElementById('sezioni-scorri');
   if(striscia){
@@ -107,7 +116,7 @@
     }
     filtri.forEach(function(f){f.addEventListener('click',function(){
       var k=f.getAttribute('data-filtro');filtra(k);
-      history.replaceState(null,'',k==='tutti'?location.pathname:'#'+k);
+      history.replaceState(null,'',k==='tutti'?location.pathname:location.pathname+'#'+k);
     });});
     filtra(location.hash.slice(1)||'tutti');
 
@@ -119,11 +128,23 @@
       if(p.dati)h+='<div><h3>'+T.tecniche+'</h3><dl>'+p.dati.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl></div>';
       if(p.tecniche)h+='<div><h3>'+T.tecniche+'</h3><ul>'+p.tecniche.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
       if(p.generali)h+='<div><h3>'+T.generali+'</h3><ul>'+p.generali.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
-      h+='</div><p class="azioni"><a class="bottone" href="index.html?prodotto='+encodeURIComponent(p.nome)+'#contatti">'+T.chiedi+'</a></p>';
+      h+='</div><p class="azioni"><a class="bottone" href="index.html?prodotto='+encodeURIComponent(p.nome)+'#contatti">'+T.chiedi+'</a><a class="bottone secondario" href="prodotti/'+id+'.html">'+T.pagina+'</a></p>';
       apri(h,true);
     }
     griglia.addEventListener('click',function(e){
-      var b=e.target.closest('.prodotto');if(b)scheda(b.getAttribute('data-prodotto'));
+      var b=e.target.closest('.prodotto');
+      /* clic normale: pop-up. Con Ctrl, Cmd, Maiusc o tasto centrale il link apre la pagina del prodotto */
+      if(!b||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      var id=b.getAttribute('data-prodotto');
+      history.pushState({scheda:id},'','?apri='+id);
+      scheda(id);
+    });
+    /* il tasto Indietro chiude la scheda e resta nel catalogo */
+    window.addEventListener('popstate',function(e){
+      var id=e.state&&e.state.scheda;
+      if(id){if(!finestra.open)scheda(id);}
+      else chiudi();
     });
     var daAprire=new URLSearchParams(location.search).get('apri');
     if(daAprire&&window.PRODOTTI[daAprire]){

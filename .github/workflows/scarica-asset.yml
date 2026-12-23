@@ -41,6 +41,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add assets index.html catalogo.html en de fr assets.txt
+          git add assets index.html catalogo.html prodotti en de fr assets.txt sitemap.xml robots.txt 404.html
           git diff --cached --quiet || git commit -m "Asset copiati da bluergo.it e pagine rigenerate"
           git push
