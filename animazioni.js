@@ -26,10 +26,11 @@
     }
     function rett(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fill();}
 
-    function flange(c,b){
+    function flange(c,b,quale){ /* quale: 1 = ingresso, 2 = uscita, vuoto = entrambe */
       var F=o.flangia,H=o.R+o.bordo;
       c.fillStyle=sfuma(c,-H,H,[[0,tema.flangia[0]],[.25,tema.flangia[1]],[.6,tema.flangia[2]],[1,tema.flangia[3]]]);
-      rett(c,b.s0-F,-H,F,2*H,F*.4);rett(c,b.s1,-H,F,2*H,F*.4);
+      if(quale!==2)rett(c,b.s0-F,-H,F,2*H,F*.4);
+      if(quale!==1)rett(c,b.s1,-H,F,2*H,F*.4);
     }
     /* rocchetto ancora senza filo: si vede dove l'avvolgimento non è arrivato */
     function disegnaVuoto(){
@@ -54,14 +55,13 @@
           c.strokeStyle=corpo;c.lineWidth=w*.8;spira(c,b,k,-w*.04);
           c.strokeStyle=luce;c.lineWidth=w*.24;spira(c,b,k,-w*.16);
         }
-        /* flange */
-        flange(c,b);
       });
-      /* tratti dritti: passano davanti alle flange */
+      /* tratti dritti: entrano ed escono da dietro le flange, che si disegnano per ultime */
       assi(c);
       var hf=R,g2=sfuma(c,hf-w*.46,hf+w*.46,[[0,'#8C4319'],[.28,'#F6C096'],[.45,'#CF7C43'],[.78,'#8A4116'],[1,'#4E220A']]);
       c.fillStyle=g2;
-      tratti.forEach(function(b){if(!b.n)c.fillRect(b.s0-(b.primo?0:o.flangia+1),hf-w*.46,b.s1-b.s0+(b.primo?0:o.flangia+1)+(b.ultimo?0:o.flangia+1),w*.92);});
+      tratti.forEach(function(b){if(!b.n)c.fillRect(b.s0-(b.primo?0:o.flangia*.5),hf-w*.46,b.s1-b.s0+(b.primo?0:o.flangia*.5)+(b.ultimo?0:o.flangia*.5),w*.92);});
+      tratti.forEach(function(b){if(b.n)flange(c,b);});
     }
 
     /* o: {L,A,base,verticale,R,p,w,flangia,bordo,bobine:[{s,n}]} */
@@ -151,6 +151,17 @@
       g4.addColorStop(0,'rgba(255,255,255,'+.98*v+')');g4.addColorStop(.2,'rgba(240,255,236,'+.95*v+')');
       g4.addColorStop(.36,'rgba(92,214,96,'+.62*v+')');g4.addColorStop(.6,'rgba(60,160,190,'+.18*v+')');g4.addColorStop(1,'rgba(38,104,255,0)');
       ctx.fillStyle=g4;ctx.beginPath();ctx.arc(t.s,t.h,r,0,2*Math.PI);ctx.fill();
+
+      /* le flange restano in primo piano anche rispetto alla luce: l'impulso ci passa dietro */
+      tratti.forEach(function(b){
+        if(!b.n)return;
+        var pallida=tema.pallido&&t.s<b.s0,pallida2=tema.pallido&&t.s<b.s1;
+        ctx.globalCompositeOperation='destination-out';flange(ctx,b);
+        ctx.globalCompositeOperation='source-over';
+        ctx.globalAlpha=pallida?tema.pallido:1;flange(ctx,b,1);
+        ctx.globalAlpha=pallida2?tema.pallido:1;flange(ctx,b,2);
+        ctx.globalAlpha=1;
+      });
       ctx.restore();
     };
   }
