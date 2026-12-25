@@ -244,6 +244,6 @@
         });
       },{threshold:.45});
       occhio.observe(card);
-    }else{avvolto=1;grande.mostra(1,0);}
+    }else avvolto=1; /* la disegna già completa il ResizeObserver qui sopra */
   }
 })();

@@ -32,6 +32,12 @@ MAPPA = json.load(open("assets/mappa-europa.json"))
 # Versione di stile e script: cambia solo quando cambia il loro contenuto, così i browser non usano copie vecchie.
 V = hashlib.sha1(open("style.css", "rb").read() + open("sito.js", "rb").read() + open("animazioni.js", "rb").read()).hexdigest()[:10]
 LOCALI_OG = {"it": "it_IT", "en": "en_GB", "de": "de_DE", "fr": "fr_FR"}
+# Senza JavaScript l'hamburger non può aprirsi: su schermi stretti le voci del menu restano sempre visibili sotto il logo.
+SENZA_SCRIPT = ("@media (max-width:960px){.testata{position:static}.hamburger{display:none}"
+                ".nav{position:static;clip-path:none;visibility:visible;border:0;box-shadow:none;order:3;width:100%;margin:0}"
+                ".testata .contenitore{flex-wrap:wrap;gap:0 1rem;padding-block:.75rem}"
+                ".nav ul{flex-flow:row wrap;gap:0 1.25rem;padding:.5rem 0 0}.nav li{opacity:1;transform:none}"
+                ".nav li a{font-size:1rem;border:0;padding:.6rem 0}.nav .lingue{padding:.25rem 0}}")
 PROF = ""  # "../" mentre si generano le pagine in prodotti/
 IMG = REMOTO  # impostata per ogni lingua nel ciclo in fondo
 E = html.escape
@@ -323,6 +329,7 @@ def scrivi(lang, pagina, titolo, descrizione, corpo, t, extra="", immagine=None,
 <link rel="icon" href="{IMG}2015/10/BLUERG_log.png">
 <link rel="preload" href="{r}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}style.css?v={V}">
+<noscript><style>{SENZA_SCRIPT}</style></noscript>
 </head>
 <body>
 {testata(lang, pagina, t)}
