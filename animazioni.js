@@ -216,19 +216,6 @@
       if(!attivo&&meta!==ora){attivo=true;requestAnimationFrame(anima);}
     };
     new ResizeObserver(disegna).observe(passi);
-
-    /* descrizioni: con il mouse e con Tab bastano gli stili; al tocco si apre un passaggio alla volta, Esc chiude */
-    var chiudiAltri=function(tranne){voci.forEach(function(li){if(li!==tranne)li.classList.remove('aperto');});};
-    passi.addEventListener('pointerup',function(e){
-      if(e.pointerType==='mouse')return;
-      var li=e.target.closest('li');if(!li)return;
-      chiudiAltri(li);li.classList.toggle('aperto');
-    });
-    document.addEventListener('pointerdown',function(e){if(!passi.contains(e.target))chiudiAltri();});
-    document.addEventListener('keydown',function(e){
-      if(e.key!=='Escape')return;chiudiAltri();
-      if(passi.contains(document.activeElement))document.activeElement.blur();
-    });
     if(!fermo)window.addEventListener('scroll',aggiorna,{passive:true});
   }
 

@@ -501,30 +501,3 @@ for _l in LINGUE:
     _js = _REVISIONE[_l].pop("js")
     T[_l].update(_REVISIONE[_l])
     T[_l]["js"].update(_js)
-
-# ------------------------------------------------------------------ DESCRIZIONI DEI CINQUE PASSAGGI
-_PASSI = {
-    "it": ["Studiamo specifiche, impiego e vincoli per capire se e come il componente si può realizzare.",
-           "Definiamo il progetto insieme ai tuoi tecnici, con l'aiuto della prototipazione virtuale.",
-           "Realizziamo in tempi brevi i primi campioni, da provare nella tua applicazione.",
-           "Progettiamo e realizziamo le attrezzature per la produzione in serie.",
-           "Avviamo la produzione su larga scala, con stabilimenti in Italia e in Slovacchia."],
-    "en": ["We study specifications, use and constraints to see whether and how the component can be made.",
-           "We define the design together with your engineers, with the help of virtual prototyping.",
-           "We quickly produce the first samples for you to test in your application.",
-           "We design and build the tooling for series production.",
-           "We start large-scale production, with plants in Italy and Slovakia."],
-    "de": ["Wir prüfen Spezifikation, Einsatz und Randbedingungen: Ist das Bauteil machbar, und wie?",
-           "Wir legen den Entwurf gemeinsam mit Ihren Technikern fest, unterstützt durch virtuelles Prototyping.",
-           "Wir fertigen in kurzer Zeit die ersten Muster zum Test in Ihrer Anwendung.",
-           "Wir entwickeln und bauen die Werkzeuge für die Serienfertigung.",
-           "Wir starten die Großserie, mit Werken in Italien und der Slowakei."],
-    "fr": ["Nous étudions spécifications, usage et contraintes pour savoir si et comment réaliser le composant.",
-           "Nous définissons le projet avec vos techniciens, à l'aide du prototypage virtuel.",
-           "Nous réalisons rapidement les premiers échantillons, à tester dans votre application.",
-           "Nous concevons et réalisons les outillages pour la production en série.",
-           "Nous lançons la production à grande échelle, avec des usines en Italie et en Slovaquie."],
-}
-for _l in LINGUE:
-    assert len(_PASSI[_l]) == len(T[_l]["passi"])
-    T[_l]["passi_testo"] = _PASSI[_l]

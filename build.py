@@ -504,7 +504,7 @@ def home(lang):
       {linee(t, True)}
       <div class="passi">
         <h3>{t["passi_h3"]}</h3>
-        <ol id="passi">{"".join(f'<li><button type="button" class="passo" aria-describedby="passo-{i}">{x}</button><div class="passo-testo"><p id="passo-{i}">{d}</p></div></li>' for i, (x, d) in enumerate(zip(t["passi"], t["passi_testo"]), 1))}</ol>
+        <ol id="passi">{"".join(f"<li>{x}</li>" for x in t["passi"])}</ol>
       </div>
       <h3 class="settori-titolo">{t["settori_h3"]}</h3>
       <div class="settori-griglia">{settori_html}
