@@ -50,6 +50,8 @@
   }
   finestra.addEventListener('close',function(){
     if(history.state&&history.state.scheda)history.back();
+    /* scheda aperta da un link diretto: chiudendola l'indirizzo torna quello del catalogo */
+    else if(new URLSearchParams(location.search).has('apri'))history.replaceState(null,'',location.pathname+location.hash);
     contenuto.innerHTML='';
     if(origine&&origine.focus)origine.focus({preventScroll:true});
   });

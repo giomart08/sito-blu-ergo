@@ -123,6 +123,26 @@ def foto_prodotto(lang, p):
     return f'src="{radice(lang)}{nome}" width="{w}" height="{h}"'
 
 
+def foto_card(lang, p):
+    """Foto per le card dei prodotti: su telefono il browser scarica la versione da 480 px.
+    Le file di pezzi lunghe e basse (ferriti, Le@f) hanno meno margine, per non sembrare più piccole delle altre."""
+    nome, w, h = ritaglio(p["img"])
+    piccola = nome.replace("-ritaglio.webp", "-ritaglio-480.webp")
+    if not os.path.exists(piccola):
+        from PIL import Image
+        Image.open(nome).resize((480, round(h * 480 / w)), Image.LANCZOS).save(piccola, "WEBP", quality=80, method=6)
+    r = radice(lang)
+    return (f'{"class=\"lunga\" " if w / h > 2.5 else ""}{foto_prodotto(lang, p)} '
+            f'srcset="{r}{piccola} 480w, {r}{nome} {w}w" sizes="(max-width:640px) 40vw, 21rem"')
+
+
+def foto_settore(lang, path):
+    """Foto introduttiva di un settore nel catalogo, più leggera sugli schermi piccoli."""
+    p, g, r = ridotta(path, 600), ridotta(path, 1000), radice(lang)
+    scelte = f' srcset="{r}{p[0]} {p[1]}w, {r}{g[0]} {g[1]}w" sizes="(max-width:760px) 92vw, 31rem"' if p and g else ""
+    return foto(lang, path, 1000) + scelte
+
+
 SPUNTA = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
@@ -624,7 +644,7 @@ def voce_prodotto(lang, t, p, livello):
     return f'''
           <li>
             <a class="prodotto" href="{PROF}prodotti/{p["id"]}.html" data-prodotto="{p["id"]}">
-              <span class="riquadro"><img {foto_prodotto(lang, p)} alt="" loading="lazy" decoding="async"></span>
+              <span class="riquadro"><img {foto_card(lang, p)} alt="" loading="lazy" decoding="async"></span>
               <span class="prodotto-testo">
                 <{livello} class="prodotto-nome">{p["nome"]}</{livello}>
                 <span class="prodotto-breve">{breve}</span>{badge("Green Energy Power") if p["id"] == "gep" else ""}
@@ -704,7 +724,7 @@ def pagine_prodotto(lang):
     </article>
     <section class="altri" aria-labelledby="titolo-altri">
       <h2 id="titolo-altri">{t["altri"].format(settore=s["nome"])}</h2>
-      <ul class="griglia-prodotti">{altri}
+      <ul class="griglia-prodotti col-3">{altri}
       </ul>
     </section>
   </div>'''
@@ -727,16 +747,19 @@ def catalogo(lang):
     def gruppo(s):
         voci = "".join(voce_prodotto(lang, t, p, "h3") for p in s["prodotti"])
         resto = " ".join(s["intro"][1:])
+        # su computer la griglia si adatta al numero di prodotti, così l'ultima riga è sempre piena
+        n = len(s["prodotti"])
+        colonne = "col-2" if n == 2 else "col-3" if n % 3 == 0 else "col-4"
         return f'''
       <section class="gruppo" data-settore="{chiave(s)}" aria-labelledby="g-{chiave(s)}">
         <div class="gruppo-testa">
-          <img {foto(lang, INTRO[chiave(s)], 1000)} alt="" loading="{"eager" if s is settori[0] else "lazy"}" decoding="async">
+          <img {foto_settore(lang, INTRO[chiave(s)])} alt="" loading="{"eager" if s is settori[0] else "lazy"}" decoding="async">
           <div>
             <h2 id="g-{chiave(s)}">{s["nome"]} <span>{t["n_prodotti"].format(n=len(s["prodotti"]))}</span></h2>
             <p>{s["intro"][0]}</p>
           </div>
         </div>
-        <ul class="griglia-prodotti">{voci}
+        <ul class="griglia-prodotti {colonne}">{voci}
         </ul>
         <p class="gruppo-nota">{resto}</p>
       </section>'''
