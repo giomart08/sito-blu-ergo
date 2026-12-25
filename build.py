@@ -355,6 +355,18 @@ def linee(t, home):
       </div>'''
 
 
+def bobina():
+    """Filo di rame avvolto, disegnato come un'unica linea: decorazione della card del rame."""
+    from math import sin, cos, pi
+    giri, passo, r, x0, y0 = 13, 4.1, 30, 45, 78
+    punti = []
+    for k in range(giri * 24 + 1):
+        a = 2 * pi * k / 24
+        punti.append(f"{x0 + passo * a - r * .45 * sin(a):.1f} {y0 - r * (1 - cos(a)):.1f}")
+    return (f'<svg class="bobina" viewBox="0 0 440 96" aria-hidden="true"><path pathLength="1" d="M0 {y0}L'
+            + "L".join(punti) + f'L440 {y0}"/></svg>')
+
+
 def mappa(t):
     """Mappa SVG: Italia e Slovacchia in evidenza, collegate da un arco."""
     m = MAPPA
@@ -365,8 +377,9 @@ def mappa(t):
         <path class="mappa-paese" d="{m["italia"]}"/>
         <path class="mappa-paese" d="{m["slovacchia"]}"/>
         <path class="mappa-arco" pathLength="1" d="{arco}"/>
+        <path class="mappa-impulso" pathLength="1" d="{arco}"/>
         <g class="mappa-punto"><circle cx="{x1}" cy="{y1}" r="11"/><circle cx="{x1}" cy="{y1}" r="5"/></g>
-        <g class="mappa-punto"><circle cx="{x2}" cy="{y2}" r="11"/><circle cx="{x2}" cy="{y2}" r="5"/></g>
+        <g class="mappa-punto mappa-arrivo"><circle cx="{x2}" cy="{y2}" r="11"/><circle cx="{x2}" cy="{y2}" r="5"/></g>
         <text x="{x1 - 18}" y="{y1 + 2}" text-anchor="end">{"".join(f'<tspan x="{x1 - 18}" dy="{"1.15em" if i else 0}">{w}</tspan>' for i, w in enumerate(t["sede_it"].split()))}</text>
         <text x="{x2 + 18}" y="{y2 - 14}">{t["sede_sk"]}</text>
       </svg>'''
@@ -468,11 +481,11 @@ def home(lang):
         </div>
       </div>
       <dl class="kpi" aria-label="{t["targa_caption"]}">
-        <div><dt>{t["t_rame"]}</dt><dd>600 <small>{t["t_tonnellate"]}</small></dd></div>
-        <div><dt>{t["t_pezzi"]}</dt><dd>20 <small>{t["t_milioni"]}</small></dd></div>
-        <div><dt>{t["t_cablaggi"]}</dt><dd>{migliaia(lang, 4300)} <small>km</small></dd></div>
-        <div><dt>{t["t_dipendenti"]}</dt><dd>92</dd></div>
+        <div class="kpi-grande"><dt>{t["t_rame"]}</dt><dd><span data-conta>600</span> <small>{t["t_tonnellate"]}</small></dd>{bobina()}</div>
+        <div><dt>{t["t_pezzi"]}</dt><dd><span data-conta>20</span> <small>{t["t_milioni"]}</small></dd></div>
+        <div><dt>{t["t_cablaggi"]}</dt><dd><span data-conta>{migliaia(lang, 4300)}</span> <small>km</small></dd></div>
         <div class="kpi-largo kpi-verde"><dt>{t["t_cert"]}</dt><dd class="kpi-badge">{badge("IATF 16949:2016")}{badge("ISO 9001")}</dd></div>
+        <div class="kpi-largo"><dt>{t["t_dipendenti"]}</dt><dd>92</dd></div>
         <div class="kpi-largo"><dt>{t["t_stab"]}</dt><dd class="kpi-testo">{t["t_stab_val"]}</dd></div>
       </dl>
     </div>
@@ -490,7 +503,7 @@ def home(lang):
       {linee(t, True)}
       <div class="passi">
         <h3>{t["passi_h3"]}</h3>
-        <ol>{"".join(f"<li>{x}</li>" for x in t["passi"])}</ol>
+        <ol id="passi">{"".join(f"<li>{x}</li>" for x in t["passi"])}</ol>
       </div>
       <h3 class="settori-titolo">{t["settori_h3"]}</h3>
       <div class="settori-griglia">{settori_html}

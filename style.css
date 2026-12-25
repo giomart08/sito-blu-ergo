@@ -114,6 +114,24 @@ main{position:relative;z-index:0;isolation:isolate}
 .kpi > div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.6rem;background:#fff;border:1px solid var(--filo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:clamp(1.25rem,2.2vw,1.75rem)}
 .kpi > .kpi-largo{grid-column:span 2}
 .kpi > .kpi-verde{border-color:#B9D6AF}
+/* la card del rame è la più grande: numero in evidenza e filo avvolto */
+.kpi > .kpi-grande{grid-column:span 2;grid-row:span 2;position:relative;background:var(--inchiostro);border-color:var(--inchiostro);min-height:20rem;padding-bottom:8.5rem;overflow:hidden}
+.kpi .kpi-grande dt{color:#C3CCDA;font-size:1.1rem}
+.kpi .kpi-grande dd{color:#fff;font-size:clamp(4.5rem,10vw,8rem)}
+.kpi .kpi-grande dd small{color:#fff;font-size:1.4rem}
+.bobina{position:absolute;left:0;right:0;bottom:1.25rem;width:100%;height:auto}
+.bobina path{fill:none;stroke:var(--rame-chiaro);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kpi [data-conta]{display:inline-block}
+/* al passaggio del mouse un filo di rame percorre il bordo */
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .kpi > div{position:relative}
+  .kpi > div::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from -90deg at 0 0,transparent 0),conic-gradient(var(--rame-chiaro) var(--giro),transparent 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);--giro:0deg;transition:--giro .7s ease}
+  .kpi > div:hover::after{--giro:360deg}
+}
+/* prima che la sezione entri in vista (classe messa solo dallo script) */
+.attesa .bobina path{stroke-dasharray:1;stroke-dashoffset:1}
+.kpi.visto .bobina path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
 .kpi dt{color:var(--acciaio);font-size:1rem;line-height:1.35}
 .kpi dd{margin:0;font-size:clamp(2.6rem,5vw,4rem);font-weight:750;font-stretch:78%;line-height:1;color:var(--blu);font-variant-numeric:tabular-nums}
 .kpi dd small{font-size:1.1rem;font-weight:600;font-stretch:100%;color:var(--inchiostro);white-space:nowrap}
@@ -125,7 +143,14 @@ main{position:relative;z-index:0;isolation:isolate}
 .mappa{display:block;width:100%;max-width:32rem;height:auto;margin:1.75rem 0;border-radius:var(--raggio);background:#101C30}
 .mappa-terra{fill:#2A3B57;stroke:#101C30}
 .mappa-paese{fill:#3F63A6;stroke:#101C30}
-.mappa-arco{fill:none;stroke:var(--verde-luce);stroke-width:3;stroke-linecap:round}
+.mappa-arco{fill:none;stroke:var(--rame-chiaro);stroke-width:3;stroke-linecap:round}
+.mappa-impulso{fill:none;stroke:var(--verde-luce);stroke-width:5;stroke-linecap:round;stroke-dasharray:.16 2;stroke-dashoffset:.17;opacity:0}
+.mappa.attesa .mappa-arco{stroke-dasharray:1;stroke-dashoffset:1}
+.mappa.visto .mappa-arco{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-in-out}
+.mappa.visto .mappa-impulso{animation:impulso 1.3s cubic-bezier(.45,0,.55,1) 1s 2}
+.mappa.visto .mappa-arrivo circle:first-child{transform-box:fill-box;transform-origin:center;animation:arrivo 1.3s ease-out 2.1s 2}
+@keyframes impulso{0%{stroke-dashoffset:.17;opacity:0;stroke:#8FB4FF}12%{opacity:1}88%{opacity:1}100%{stroke-dashoffset:-1;opacity:0;stroke:var(--verde-luce)}}
+@keyframes arrivo{0%{transform:none;opacity:.3}25%{transform:scale(2);opacity:.6}100%{transform:none;opacity:.3}}
 .mappa-punto circle:first-child{fill:var(--verde-luce);opacity:.3}
 .mappa-punto circle:last-child{fill:#fff}
 .mappa text{fill:#fff;font-size:18px;font-weight:650;paint-order:stroke;stroke:#101C30;stroke-width:4px;stroke-linejoin:round}
@@ -206,6 +231,24 @@ main{position:relative;z-index:0;isolation:isolate}
 .settore-corpo .bottone{margin-top:auto;align-self:flex-start}
 .dato{border-left:3px solid var(--rame);padding-left:1rem;color:var(--acciaio);font-size:.98rem}
 .dato strong{display:block;color:var(--rame);font-size:1.9rem;font-stretch:72%;font-weight:650;line-height:1.1}
+
+/* Filo dei 5 passaggi: lo disegna lo script; senza script resta la linea di rame semplice */
+.passi ol.filato{position:relative;border:0;padding-top:3.1rem}
+.filo-passi{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.filo-passi path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.filo-base{stroke:#D9C3B3}
+.filo-acceso{stroke:var(--rame)}
+.filo-scia{stroke:var(--blu)}
+.filo-testa{stroke:#4E9A44}
+.filo-passi .filo-scia,.filo-passi .filo-testa{stroke-width:4.5}
+.filo-passi circle{fill:#4E9A44}
+.filo-passi .alone{opacity:.22}
+.filo-impulso{transition:opacity .3s}
+.passi .filato li,.passi .filato li::before{transition:color .35s}
+.passi .filato li{color:var(--acciaio)}
+.passi .filato li::before{color:#77818E}
+.passi .filato li.acceso{color:var(--inchiostro)}
+.passi .filato li.acceso::before{color:var(--rame)}
 
 /* Prodotti: introduzione e due linee in evidenza */
 .prodotti-testa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1rem clamp(2rem,5vw,4.5rem);align-items:end;margin-bottom:2.5rem}
@@ -422,7 +465,9 @@ main{position:relative;z-index:0;isolation:isolate}
   .vetrina-azioni .bottone{padding-inline:1.1rem}
   .kpi > div{padding:1.1rem 1rem}
   .kpi dd small{display:block;margin-top:.25rem;font-size:1rem}
-  .kpi > .kpi-largo{grid-column:1/-1}
+  .kpi > .kpi-largo,.kpi > .kpi-grande{grid-column:1/-1}
+  .kpi > .kpi-grande{min-height:0;padding-bottom:6.75rem}
+  .kpi .kpi-grande dd small{display:inline;font-size:1.25rem}
   .mappa text{font-size:22px}
   /* filtri: una riga sola che scorre */
   .filtri{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:.25rem var(--pad)}
@@ -433,6 +478,9 @@ main{position:relative;z-index:0;isolation:isolate}
   .passi ol{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--rame)}
   .passi li{display:flex;align-items:baseline;gap:.75rem;padding:.4rem 0 .4rem 1rem}
   .passi li::before{font-size:1.4rem;min-width:1ch;margin:0}
+  .passi ol.filato{padding:0 0 0 2.6rem}
+  .passi .filato li{padding:0 0 0 .5rem;min-height:5.2rem}
+  .passi .filato li:last-child{min-height:3.4rem}
   .pagina-prodotto .scheda-pop{grid-template-columns:1fr}
   .pagina-prodotto .scheda-pop figure{max-width:none}
   .settore-tessera{grid-template-columns:1fr}
