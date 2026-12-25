@@ -80,6 +80,14 @@
       '<p class="azioni"><a class="bottone" href="'+url+'" target="_blank" rel="noopener noreferrer">'+T.apri_pdf+'</a></p>',!touch);
   });
 
+  /* ---------- Logo: quello piccolo in alto compare quando il logo grande esce dalla vista ---------- */
+  var marchio=document.querySelector('.marchio');
+  if(marchio&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(v){
+      document.documentElement.classList.toggle('marchio-visibile',v[v.length-1].isIntersecting);
+    },{rootMargin:'-80px 0px 0px 0px'}).observe(marchio);
+  }
+
   /* ---------- Striscia sezioni ---------- */
   var striscia=document.getElementById('sezioni-scorri');
   if(striscia){

@@ -51,6 +51,12 @@ def dim(path):
     return f'width="{w}" height="{h}"'
 
 
+# Foto introduttive dei settori, dal sito originale: striscia "Esplora" e testata di ogni settore nel catalogo
+INTRO = {
+    "home-appliance": "2015/10/HOME-APPLIANCE-1.jpg",
+    "automotive": "2015/10/AUTOMOTIVE-1.jpg",
+    "home-automation": "2015/10/DOMOTICA-1.jpg",
+}
 SORGENTI_RIDOTTE = set()  # originali da cui derivano le versioni ridotte: restano nell'elenco degli asset
 
 
@@ -383,9 +389,9 @@ def home(lang):
     settori, valori, documenti = contenuti(lang)
     nomi = {chiave(s): s["nome"] for s in settori}
     sezioni = [
-        ("catalogo.html#home-appliance", nomi["home-appliance"], "2017/09/GDX_3247-1.jpg", ""),
-        ("catalogo.html#automotive", nomi["automotive"], "2017/09/5_GDX_3159.jpg", ""),
-        ("catalogo.html#home-automation", nomi["home-automation"], "2017/09/GDX_3226-1.jpg", ""),
+        ("catalogo.html#home-appliance", nomi["home-appliance"], INTRO["home-appliance"], " piena"),
+        ("catalogo.html#automotive", nomi["automotive"], INTRO["automotive"], " piena"),
+        ("catalogo.html#home-automation", nomi["home-automation"], INTRO["home-automation"], " piena"),
         ("prodotti/leaf.html", t["esp_leaf"], "2017/09/GDX_3193-1.jpg", ""),
         ("prodotti/gep.html", t["esp_gep"], "2017/09/11_GDX_3118.jpg", " verde"),
         ("#su-misura", t["esp_misura"], "2015/10/BLUERGO.jpg", " piena"),
@@ -428,13 +434,15 @@ def home(lang):
 
     priv = LEGALI[lang][0]
     corpo = f'''<section class="vetrina" aria-labelledby="titolo">
-    <div class="contenitore vetrina-griglia">
-      <div class="didascalia">
-        <h1 id="titolo">{t["hero_h1"]}</h1>
-        <p>{t["hero_p"]}</p>
-        <div class="vetrina-azioni"><a class="bottone" href="#contatti">{t["hero_btn1"]}</a><a class="bottone secondario" href="catalogo.html">{t["hero_btn2"]}</a></div>
+    <div class="contenitore vetrina-centro">
+      <img class="marchio" src="{radice(lang)}assets/logo.svg" width="311" height="102" alt="{t["marchio_alt"]}" fetchpriority="high" decoding="async">
+      <div class="didascalia-finestra">
+        <div class="didascalia">
+          <h1 id="titolo">{t["hero_h1"]}</h1>
+          <p>{t["hero_p"]}</p>
+          <div class="vetrina-azioni"><a class="bottone" href="#contatti">{t["hero_btn1"]}</a><a class="bottone secondario" href="catalogo.html">{t["hero_btn2"]}</a></div>
+        </div>
       </div>
-      <img class="vetrina-foto" {foto(lang, "2017/09/ECP_6261.jpg", 1000)} alt="{E(t["hero_foto_alt"])}" fetchpriority="high" decoding="async">
     </div>
     <nav class="sezioni" aria-label="{t["sezioni_aria"]}">
       <div class="sezioni-barra contenitore">
@@ -679,8 +687,11 @@ def catalogo(lang):
         return f'''
       <section class="gruppo" data-settore="{chiave(s)}" aria-labelledby="g-{chiave(s)}">
         <div class="gruppo-testa">
-          <h2 id="g-{chiave(s)}">{s["nome"]} <span>{t["n_prodotti"].format(n=len(s["prodotti"]))}</span></h2>
-          <p>{s["intro"][0]}</p>
+          <img {foto(lang, INTRO[chiave(s)], 1000)} alt="" loading="{"eager" if s is settori[0] else "lazy"}" decoding="async">
+          <div>
+            <h2 id="g-{chiave(s)}">{s["nome"]} <span>{t["n_prodotti"].format(n=len(s["prodotti"]))}</span></h2>
+            <p>{s["intro"][0]}</p>
+          </div>
         </div>
         <ul class="griglia-prodotti">{voci}
         </ul>
