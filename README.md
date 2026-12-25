@@ -14,7 +14,8 @@ Proposta di restyling del sito di Bluergo S.r.l. (bluergo.it): stessi contenuti 
 - Testi dell'interfaccia e delle sezioni: `testi.py` (tutte le lingue).
 - Schede prodotto, valori e documenti in italiano: `dati.py`; traduzioni: `dati_tr.py`.
 - Dopo una modifica eseguire `python3 build.py`, che rigenera tutte le pagine.
-- Stile in `style.css`, script in `sito.js`.
+- Stile in `style.css`, script in `sito.js`; `animazioni.js` (solo home) disegna il filo di rame dei cinque passaggi e della card del rame.
+- Con "riduci movimento" attivo sul dispositivo, o senza script, tutto appare subito fermo e completo.
 
 ## Configurazione (in cima a `build.py`)
 - `BASE_URL`: indirizzo pubblico del sito. Va cambiato se il sito passa su un altro dominio (es. `https://www.bluergo.it/`), poi `python3 build.py`. Da qui dipendono canonical, hreflang, Open Graph e dati strutturati.

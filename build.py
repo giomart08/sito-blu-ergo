@@ -30,7 +30,7 @@ MODULO_URL = ""
 MODULO_CAMPI = {}
 MAPPA = json.load(open("assets/mappa-europa.json"))
 # Versione di stile e script: cambia solo quando cambia il loro contenuto, così i browser non usano copie vecchie.
-V = hashlib.sha1(open("style.css", "rb").read() + open("sito.js", "rb").read()).hexdigest()[:10]
+V = hashlib.sha1(open("style.css", "rb").read() + open("sito.js", "rb").read() + open("animazioni.js", "rb").read()).hexdigest()[:10]
 LOCALI_OG = {"it": "it_IT", "en": "en_GB", "de": "de_DE", "fr": "fr_FR"}
 PROF = ""  # "../" mentre si generano le pagine in prodotti/
 IMG = REMOTO  # impostata per ogni lingua nel ciclo in fondo
@@ -372,12 +372,13 @@ def mappa(t):
     m = MAPPA
     (x1, y1), (x2, y2) = m["p_it"], m["p_sk"]
     arco = f"M{x1} {y1}Q{(x1 + x2) / 2 - 22:.1f} {min(y1, y2) - 34:.1f} {x2} {y2}"
+    tre = f'<path pathLength="1" d="{arco}"/>' * 3
     return f'''<svg class="mappa" viewBox="0 0 {m["w"]} {m["h"]}" role="img" aria-label="{E(t["mappa_titolo"])}">
         <path class="mappa-terra" d="{m["terra"]}"/>
         <path class="mappa-paese" d="{m["italia"]}"/>
         <path class="mappa-paese" d="{m["slovacchia"]}"/>
-        <path class="mappa-arco" pathLength="1" d="{arco}"/>
-        <path class="mappa-impulso" pathLength="1" d="{arco}"/>
+        <g class="mappa-arco">{tre}</g>
+        <g class="mappa-impulso">{tre}</g>
         <g class="mappa-punto"><circle cx="{x1}" cy="{y1}" r="11"/><circle cx="{x1}" cy="{y1}" r="5"/></g>
         <g class="mappa-punto mappa-arrivo"><circle cx="{x2}" cy="{y2}" r="11"/><circle cx="{x2}" cy="{y2}" r="5"/></g>
         <text x="{x1 - 18}" y="{y1 + 2}" text-anchor="end">{"".join(f'<tspan x="{x1 - 18}" dy="{"1.15em" if i else 0}">{w}</tspan>' for i, w in enumerate(t["sede_it"].split()))}</text>
@@ -584,7 +585,8 @@ def home(lang):
     </div>
   </section>
 {storia}'''
-    scrivi(lang, "index.html", t["meta_titolo"], t["meta_desc"], corpo, t)
+    scrivi(lang, "index.html", t["meta_titolo"], t["meta_desc"], corpo, t,
+           f'<script defer src="{radice(lang)}animazioni.js?v={V}"></script>\n')
 
 
 # ======================================================================== CATALOGO

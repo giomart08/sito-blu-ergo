@@ -143,74 +143,24 @@
 
   quandoVisto(document.querySelector('.mappa'),.5);
 
-  /* filo di rame dei 5 passaggi: a ogni passaggio fa una piccola bobina e l'impulso lo percorre con lo scorrimento */
-  var passi=document.getElementById('passi');
-  if(passi&&window.ResizeObserver){
-    var NS='http://www.w3.org/2000/svg',voci=[].slice.call(passi.children);
-    var svg=document.createElementNS(NS,'svg');svg.setAttribute('class','filo-passi');svg.setAttribute('aria-hidden','true');
-    svg.innerHTML='<path class="filo-base"/><path class="filo-acceso"/><g class="filo-impulso"><path class="filo-scia"/><path class="filo-testa"/><circle class="alone" r="11"/><circle r="4.5"/></g>';
-    var tracce=svg.querySelectorAll('path'),impulso=svg.querySelector('g'),teste=svg.querySelectorAll('circle');
-    var lung=0,soglie=[],ora=0,meta=0,attivo=false,verticale=false;
-    passi.classList.add('filato');
-    /* la lista deve contenere solo voci: il disegno sta accanto, sovrapposto */
-    var guscio=document.createElement('div');guscio.style.position='relative';
-    passi.parentNode.insertBefore(guscio,passi);guscio.appendChild(passi);guscio.appendChild(svg);
-
-    /* spira lungo l'asse di marcia: s = avanzamento, h = altezza della spira */
-    function bobinaDa(s0,giri,a,r){
-      var p=[];
-      for(var k=1;k<=giri*20;k++){var t=2*Math.PI*k/20;p.push([s0+a*t-r*.55*Math.sin(t),r*(1-Math.cos(t))]);}
-      return p;
-    }
-    function disegna(){
-      verticale=getComputedStyle(passi).gridTemplateColumns.split(' ').length===1;
-      var W=passi.offsetWidth,H=passi.offsetHeight,base=verticale?6:38,r=verticale?12:15,a=verticale?1.5:2.2,giri=4;
-      svg.setAttribute('width',W);svg.setAttribute('height',H);
-      var pt=function(q){return verticale?[(base+q[1]).toFixed(1),q[0].toFixed(1)]:[q[0].toFixed(1),(base-q[1]).toFixed(1)];};
-      var d='M'+pt([0,0]).join(' '),fini=[];
-      voci.forEach(function(li){
-        var s=(verticale?li.offsetTop:li.offsetLeft)+8;
-        d+='L'+pt([s,0]).join(' ')+bobinaDa(s,giri,a,r).map(function(q){return 'L'+pt(q).join(' ');}).join('');
-        fini.push(d);
+  /* titoli e card entrano dal basso, uno dopo l'altro: solo quelli ancora sotto lo schermo, una volta sola */
+  var daRivelare=[];
+  function rivelaTutto(){daRivelare.forEach(function(e){e.classList.remove('entra','entrato');e.style.transitionDelay='';});daRivelare=[];}
+  if(!fermo&&'IntersectionObserver' in window){
+    var entrate=new IntersectionObserver(function(v){
+      var conta=new Map();
+      v.forEach(function(x){
+        if(!x.isIntersecting)return;
+        var e=x.target,n=conta.get(e.parentNode)||0;conta.set(e.parentNode,n+1);
+        entrate.unobserve(e);
+        e.style.transitionDelay=Math.min(n,6)*50+'ms';e.classList.add('entrato');
+        setTimeout(function(){e.classList.remove('entra','entrato');e.style.transitionDelay='';},1000);
       });
-      d+='L'+pt([verticale?H:W,0]).join(' ');
-      [].forEach.call(tracce,function(t){t.setAttribute('d',d);});
-      lung=tracce[0].getTotalLength();
-      var prova=document.createElementNS(NS,'path');
-      soglie=fini.map(function(x){prova.setAttribute('d',x);return prova.getTotalLength()/lung;});
-      mostra(ora);aggiorna();
-    }
-    function tratto(el,da,a){
-      da=Math.max(0,da);a=Math.max(da,Math.min(lung,a));
-      el.style.display=a-da<.5?'none':'';
-      el.style.strokeDasharray=(a-da)+' '+(lung+50);el.style.strokeDashoffset=-da;
-    }
-    function mostra(p){
-      var l=p*lung,q=tracce[0].getPointAtLength(l);
-      tratto(tracce[1],0,l);tratto(tracce[2],l-70,l-26);tratto(tracce[3],l-26,l);
-      [].forEach.call(teste,function(c){c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);});
-      impulso.style.opacity=fermo||p<.004||p>.996?0:1;
-      voci.forEach(function(li,i){li.classList.toggle('acceso',p>=soglie[i]-.02);});
-    }
-    function calcola(){
-      var b=passi.getBoundingClientRect(),v=window.innerHeight;
-      var inizio=v*.82,fine=verticale?v*.55:v*.34; /* parte quando la lista entra dal basso, arriva quando è ben in vista */
-      var pos=verticale?inizio-b.top:inizio-b.top,corsa=verticale?(inizio-fine)+b.height:inizio-fine;
-      return Math.max(0,Math.min(1,pos/corsa));
-    }
-    function anima(){
-      ora+=(meta-ora)*.11;
-      if(Math.abs(meta-ora)<.0008){ora=meta;attivo=false;}
-      mostra(ora);
-      if(attivo)requestAnimationFrame(anima);
-    }
-    function aggiorna(){
-      meta=fermo?1:calcola();
-      if(fermo){ora=1;mostra(1);return;}
-      if(!attivo&&meta!==ora){attivo=true;requestAnimationFrame(anima);}
-    }
-    new ResizeObserver(disegna).observe(passi);
-    if(!fermo)window.addEventListener('scroll',aggiorna,{passive:true});
+    },{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('main section:not(.vetrina) h2,.settori-titolo,.passi h3,.linea,.settore-tessera,.documenti-griglia > li,.gruppo-testa > img,.griglia-prodotti > li,.ambito,.download li').forEach(function(e){
+      if(e.getBoundingClientRect().top<window.innerHeight)return;
+      e.classList.add('entra');daRivelare.push(e);entrate.observe(e);
+    });
   }
 
   /* ---------- Catalogo ---------- */
@@ -229,6 +179,7 @@
       griglia.querySelectorAll('.gruppo').forEach(function(g){g.hidden=chiave!=='tutti'&&g.getAttribute('data-settore')!==chiave;});
     }
     filtri.forEach(function(f){f.addEventListener('click',function(){
+      rivelaTutto(); /* chi filtra vuole il risultato subito */
       var k=f.getAttribute('data-filtro');filtra(k);
       history.replaceState(null,'',k==='tutti'?location.pathname:location.pathname+'#'+k);
     });});
