@@ -5,7 +5,7 @@ import copy
 import html
 import json
 import os
-from dati import SETTORI as SETTORI_IT, VALORI as VALORI_IT, DOCUMENTI as DOCUMENTI_IT, IN_BREVE
+from dati import SETTORI as SETTORI_IT, VALORI as VALORI_IT, DOCUMENTI as DOCUMENTI_IT, IN_BREVE, AMBITI
 from dati_tr import TR
 from testi import T as TESTI, LINGUE, NOMI_LINGUE, LEGALI
 
@@ -23,6 +23,12 @@ COOKIE_NON_TECNICI = False
 # True finché il sito è una proposta: chiede ai motori di ricerca di non mostrarlo, così non fa concorrenza a bluergo.it.
 # Mettere False il giorno della pubblicazione sul dominio definitivo.
 ANTEPRIMA = True
+# Indirizzo che riceve il modulo contatti (POST multipart/form-data, allegati compresi; deve rispondere con stato 2xx se tutto va bene).
+# Vuoto: il modulo controlla i campi ma avvisa che l'invio non è collegato, senza fingere una conferma. Istruzioni nel README.
+MODULO_URL = ""
+# Campi fissi richiesti da alcuni servizi, per esempio {"access_key": "..."}. Sono visibili nella pagina: mai metterci password.
+MODULO_CAMPI = {}
+MAPPA = json.load(open("assets/mappa-europa.json"))
 # Versione di stile e script: cambia solo quando cambia il loro contenuto, così i browser non usano copie vecchie.
 V = hashlib.sha1(open("style.css", "rb").read() + open("sito.js", "rb").read()).hexdigest()[:10]
 LOCALI_OG = {"it": "it_IT", "en": "en_GB", "de": "de_DE", "fr": "fr_FR"}
@@ -85,8 +91,32 @@ def foto(lang, path, larghezza):
     return f'src="{IMG}{path}" {dim(path)}'
 
 
-def miniatura(path):
-    return path.replace(".jpg", "-300x300.jpg") if "-300x300" not in path else path
+def ritaglio(path):
+    """Foto prodotto senza i margini bianchi: così nei riquadri tutti i componenti hanno lo stesso peso visivo.
+    Restituisce (percorso, larghezza, altezza)."""
+    nome = "assets/ridotte/" + os.path.splitext(path)[0] + "-ritaglio.webp"
+    from PIL import Image
+    if not os.path.exists(nome):
+        im = Image.open(os.path.join("assets/uploads", path)).convert("RGB")
+        x0, y0, x1, y1 = im.convert("L").point(lambda v: 255 if v < 250 else 0).getbbox()
+        im = im.crop((max(0, x0 - 6), max(0, y0 - 6), min(im.width, x1 + 6), min(im.height, y1 + 6)))
+        os.makedirs(os.path.dirname(nome), exist_ok=True)
+        im.save(nome, "WEBP", quality=84, method=6)
+    SORGENTI_RIDOTTE.add(path)
+    return (nome, *Image.open(nome).size)
+
+
+def foto_prodotto(lang, p):
+    nome, w, h = ritaglio(p["img"])
+    return f'src="{radice(lang)}{nome}" width="{w}" height="{h}"'
+
+
+SPUNTA = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def badge(testo):
+    """Etichetta verde: certificazioni, linea Green Energy Power, sostenibilità."""
+    return f'<span class="badge">{SPUNTA}{testo}</span>'
 
 
 def img_locale(lang):
@@ -133,7 +163,7 @@ def migliaia(lang, n):
 
 def peso_pdf(lang, path):
     """Peso reale del file, letto dalla cartella assets."""
-    file = os.path.join("assets/uploads", path)
+    file = path if path.startswith("assets/") else os.path.join("assets/uploads", path)
     if not os.path.exists(file):
         return "PDF"
     mb = max(0.1, round(os.path.getsize(file) / 1e6, 1))
@@ -154,7 +184,7 @@ def testata(lang, pagina, t):
     p = "" if home else PROF + "index.html"
     cat = PROF + "catalogo.html"
     voci = [(f"{p}#chi-siamo", t["nav_chi"]), (cat, t["nav_prodotti"]),
-            (f"{p}#certificazioni", t["nav_cert"]), (f"{p}#contatti", t["nav_contatti"])]
+            (f"{p}#certificazioni", t["nav_cert"])]
     lista = "".join(
         f'<li style="--i:{i}"><a href="{u}"{" aria-current=\"page\"" if (u == cat and not home) else ""}>{n}</a></li>'
         for i, (u, n) in enumerate(voci))
@@ -167,11 +197,11 @@ def testata(lang, pagina, t):
     <a class="logo" href="{PROF}index.html"><img src="{radice(lang)}assets/logo.svg" width="311" height="102" alt="{E(t["logo_alt"])}" fetchpriority="high"></a>
     <nav class="nav" id="menu" aria-label="{t["nav_aria"]}">
       <ul>{lista}
-        <li class="lingue" style="--i:4" aria-label="{t["lingua"]}">{lingue}</li>
+        <li class="lingue" style="--i:3" aria-label="{t["lingua"]}">{lingue}</li>
       </ul>
     </nav>
     <div class="testata-azioni">
-      <a class="bottone piccolo" href="{p}#contatti">{t["contattaci"]}</a>
+      <a class="bottone testata-cta" href="{p}#contatti">{t["contattaci"]}</a>
       <button class="hamburger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{t["menu_apri"]}" data-apri="{t["menu_apri"]}" data-chiudi="{t["menu_chiudi"]}"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -294,7 +324,7 @@ def scrivi(lang, pagina, titolo, descrizione, corpo, t, extra="", immagine=None,
 {corpo}
 </main>
 {piede(lang, t)}
-<script>window.T={js};window.COOKIE_NON_TECNICI={str(COOKIE_NON_TECNICI).lower()};</script>
+<script>window.T={js};window.MODULO_URL={json.dumps(MODULO_URL)};window.COOKIE_NON_TECNICI={str(COOKIE_NON_TECNICI).lower()};</script>
 {extra}<script src="{r}sito.js?v={V}"></script>
 </body>
 </html>
@@ -306,7 +336,7 @@ def linee(t, home):
     leaf = "catalogo.html?apri=leaf#home-automation"
     contatti = "#contatti" if home else "index.html#contatti"
     return f'''<div class="linee">
-        <article class="linea">
+        <article class="linea" id="su-misura">
           <h3>{t["pers_h3"]}</h3>
           <p>{t["pers_p"]}</p>
           <a class="bottone secondario" href="{contatti}">{t["pers_btn"]}</a>
@@ -319,6 +349,33 @@ def linee(t, home):
       </div>'''
 
 
+def mappa(t):
+    """Mappa SVG: Italia e Slovacchia in evidenza, collegate da un arco."""
+    m = MAPPA
+    (x1, y1), (x2, y2) = m["p_it"], m["p_sk"]
+    arco = f"M{x1} {y1}Q{(x1 + x2) / 2 - 22:.1f} {min(y1, y2) - 34:.1f} {x2} {y2}"
+    return f'''<svg class="mappa" viewBox="0 0 {m["w"]} {m["h"]}" role="img" aria-label="{E(t["mappa_titolo"])}">
+        <path class="mappa-terra" d="{m["terra"]}"/>
+        <path class="mappa-paese" d="{m["italia"]}"/>
+        <path class="mappa-paese" d="{m["slovacchia"]}"/>
+        <path class="mappa-arco" pathLength="1" d="{arco}"/>
+        <g class="mappa-punto"><circle cx="{x1}" cy="{y1}" r="11"/><circle cx="{x1}" cy="{y1}" r="5"/></g>
+        <g class="mappa-punto"><circle cx="{x2}" cy="{y2}" r="11"/><circle cx="{x2}" cy="{y2}" r="5"/></g>
+        <text x="{x1 - 18}" y="{y1 + 2}" text-anchor="end">{"".join(f'<tspan x="{x1 - 18}" dy="{"1.15em" if i else 0}">{w}</tspan>' for i, w in enumerate(t["sede_it"].split()))}</text>
+        <text x="{x2 + 18}" y="{y2 - 14}">{t["sede_sk"]}</text>
+      </svg>'''
+
+
+def campo(t, nome, tipo="text", completa="", obbligatorio=True, area=False):
+    """Campo del modulo con etichetta e spazio per il messaggio di errore."""
+    extra = f' autocomplete="{completa}"' if completa else ""
+    extra += " required" if obbligatorio else ""
+    nota = "" if obbligatorio else f' <span>({t["facoltativo"]})</span>'
+    corpo = (f'<textarea id="{nome}" name="{nome}" aria-describedby="err-{nome}"{extra}></textarea>' if area
+             else f'<input id="{nome}" name="{nome}" type="{tipo}" aria-describedby="err-{nome}"{extra}>')
+    return f'<div class="campo"><label for="{nome}">{t["f_" + nome]}{nota}</label>{corpo}<p class="errore" id="err-{nome}" hidden></p></div>'
+
+
 # ======================================================================== HOME
 
 def home(lang):
@@ -326,21 +383,19 @@ def home(lang):
     settori, valori, documenti = contenuti(lang)
     nomi = {chiave(s): s["nome"] for s in settori}
     sezioni = [
-        ("#chi-siamo", t["nav_chi"], "2017/09/ECP_5815.jpg"),
-        ("#prodotti", t["nav_prodotti"], "2017/09/p.36-III-cop.jpg"),
-        ("catalogo.html#home-appliance", nomi["home-appliance"], "2017/09/ECP_6261.jpg"),
-        ("catalogo.html#automotive", nomi["automotive"], "2017/09/5_GDX_3159.jpg"),
-        ("catalogo.html#home-automation", nomi["home-automation"], "2017/09/GDX_3226-1.jpg"),
-        ("#stabilimenti", t["sez_stabilimenti"], "2015/10/p.2-C.jpg"),
-        ("#certificazioni", t["nav_cert"], "2015/10/p.4-A.jpg"),
-        ("#contatti", t["nav_contatti"], "2015/10/BLUERGO.jpg"),
+        ("catalogo.html#home-appliance", nomi["home-appliance"], "2017/09/GDX_3247-1.jpg", ""),
+        ("catalogo.html#automotive", nomi["automotive"], "2017/09/5_GDX_3159.jpg", ""),
+        ("catalogo.html#home-automation", nomi["home-automation"], "2017/09/GDX_3226-1.jpg", ""),
+        ("prodotti/leaf.html", t["esp_leaf"], "2017/09/GDX_3193-1.jpg", ""),
+        ("prodotti/gep.html", t["esp_gep"], "2017/09/11_GDX_3118.jpg", " verde"),
+        ("#su-misura", t["esp_misura"], "2015/10/BLUERGO.jpg", " piena"),
     ]
     sezioni_html = "".join(f'''
-          <li><a class="sezione-voce" href="{u}"><span class="sezione-foto"><img {foto(lang, f, 600)} alt="" loading="{"eager" if i < 5 else "lazy"}" decoding="async"></span><span class="sezione-nome">{n}</span></a></li>''' for i, (u, n, f) in enumerate(sezioni))
+          <li><a class="sezione-voce{c}" href="{u}"><span class="sezione-foto"><img {foto(lang, f, 600) if "piena" in c else foto_prodotto(lang, {"img": f})} alt="" decoding="async"></span><span class="sezione-nome">{n}</span></a></li>''' for u, n, f, c in sezioni)
 
     settori_html = "".join(f'''
         <article class="settore-tessera">
-          <img {foto(lang, s["foto"], 800)} alt="" loading="lazy" decoding="async">
+          <span class="riquadro"><img {foto_prodotto(lang, {"img": s["foto"]})} alt="" loading="lazy" decoding="async"></span>
           <div class="settore-corpo">
             <h4>{s["nome"]}</h4>
             <p>{s["breve"]}</p>
@@ -373,15 +428,13 @@ def home(lang):
 
     priv = LEGALI[lang][0]
     corpo = f'''<section class="vetrina" aria-labelledby="titolo">
-    <div class="contenitore vetrina-centro">
-      <img class="marchio" src="{radice(lang)}assets/logo.svg" width="311" height="102" alt="{t["marchio_alt"]}" fetchpriority="high" decoding="async">
-      <div class="didascalia-finestra">
-        <div class="didascalia">
-          <h1 id="titolo">{t["hero_h1"]}</h1>
-          <p>{t["hero_p"]}</p>
-          <div class="vetrina-azioni"><a class="bottone" href="#contatti">{t["hero_btn1"]}</a><a class="bottone secondario" href="catalogo.html">{t["hero_btn2"]}</a></div>
-        </div>
+    <div class="contenitore vetrina-griglia">
+      <div class="didascalia">
+        <h1 id="titolo">{t["hero_h1"]}</h1>
+        <p>{t["hero_p"]}</p>
+        <div class="vetrina-azioni"><a class="bottone" href="#contatti">{t["hero_btn1"]}</a><a class="bottone secondario" href="catalogo.html">{t["hero_btn2"]}</a></div>
       </div>
+      <img class="vetrina-foto" {foto(lang, "2017/09/ECP_6261.jpg", 1000)} alt="{E(t["hero_foto_alt"])}" fetchpriority="high" decoding="async">
     </div>
     <nav class="sezioni" aria-label="{t["sezioni_aria"]}">
       <div class="sezioni-barra contenitore">
@@ -398,27 +451,22 @@ def home(lang):
 
   <section class="cifre" id="chi-siamo" aria-labelledby="titolo-chi">
     <div class="contenitore">
-      <div>
+      <div class="cifre-testa">
         <h2 id="titolo-chi">{t["nav_chi"]}</h2>
-        <p>{t["chi_p1"]}</p>
-        <p>{t["chi_p2"]}</p>
-        <div class="azioni"><button class="bottone secondario" type="button" data-popup="pop-chi-siamo">{t["chi_btn"]}</button></div>
+        <div>
+          <p>{t["chi_p1"]}</p>
+          <p>{t["chi_p2"]}</p>
+          <div class="azioni"><button class="bottone secondario" type="button" data-popup="pop-chi-siamo">{t["chi_btn"]}</button></div>
+        </div>
       </div>
-      <div class="targa">
-        <span class="viti" aria-hidden="true"></span>
-        <div class="targa-intestazione">Bluergo S.r.l. <span>Electromagnetic Engineering</span></div>
-        <table>
-          <caption class="salta">{t["targa_caption"]}</caption>
-          <tbody>
-            <tr><th scope="row">{t["t_rame"]}</th><td>600<small>{t["t_tonnellate"]}</small></td></tr>
-            <tr><th scope="row">{t["t_pezzi"]}</th><td>20<small>{t["t_milioni"]}</small></td></tr>
-            <tr><th scope="row">{t["t_cablaggi"]}</th><td>{migliaia(lang, 4300)}<small>km</small></td></tr>
-            <tr><th scope="row">{t["t_dipendenti"]}</th><td>92</td></tr>
-            <tr><th scope="row">{t["t_cert"]}</th><td class="testo">IATF 16949:2016<br>ISO 9001</td></tr>
-            <tr><th scope="row">{t["t_stab"]}</th><td class="testo">{t["t_stab_val"]}</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <dl class="kpi" aria-label="{t["targa_caption"]}">
+        <div><dt>{t["t_rame"]}</dt><dd>600 <small>{t["t_tonnellate"]}</small></dd></div>
+        <div><dt>{t["t_pezzi"]}</dt><dd>20 <small>{t["t_milioni"]}</small></dd></div>
+        <div><dt>{t["t_cablaggi"]}</dt><dd>{migliaia(lang, 4300)} <small>km</small></dd></div>
+        <div><dt>{t["t_dipendenti"]}</dt><dd>92</dd></div>
+        <div class="kpi-largo kpi-verde"><dt>{t["t_cert"]}</dt><dd class="kpi-badge">{badge("IATF 16949:2016")}{badge("ISO 9001")}</dd></div>
+        <div class="kpi-largo"><dt>{t["t_stab"]}</dt><dd class="kpi-testo">{t["t_stab_val"]}</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -448,11 +496,12 @@ def home(lang):
     <div class="chi-testo">
       <h2 id="titolo-produzione">{t["stab_h2"]}</h2>
       <p>{t["stab_p"]}</p>
+      {mappa(t)}
       <div class="sedi">
         <div><strong>{t["sede_it"]}</strong><span>{t["stab_it_txt"]}</span></div>
         <div><strong>{t["sede_sk"]}</strong><span>{t["stab_sk_txt"]}</span></div>
       </div>
-      <p>{t["stab_erp"]}</p>
+      <div class="erp">{badge(t["erp"])}<p>{t["stab_erp"]}</p></div>
     </div>
   </section>
 
@@ -478,23 +527,39 @@ def home(lang):
           <div><dt>{t["indirizzo"]}</dt><dd>{t["indirizzo_val"]}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Bluergo+Via+Priuli+15D+Castelfranco+Veneto">{t["maps"]}</a></dd></div>
         </dl>
       </div>
-      <form class="modulo" id="modulo" novalidate>
+      <div class="modulo-riquadro">
+      <form class="modulo" id="modulo" method="post" enctype="multipart/form-data"{f' action="{E(MODULO_URL)}"' if MODULO_URL else ""} novalidate>
         <h3>{t["form_h3"]}</h3>
-        <div class="riga">
-          <div><label for="nome">{t["f_nome"]}</label><input id="nome" name="nome" autocomplete="given-name" required></div>
-          <div><label for="cognome">{t["f_cognome"]}</label><input id="cognome" name="cognome" autocomplete="family-name" required></div>
+        <div class="riga">{campo(t, "nome", completa="given-name")}{campo(t, "cognome", completa="family-name")}</div>
+        <div class="riga">{campo(t, "email", "email", "email")}{campo(t, "azienda", completa="organization", obbligatorio=False)}</div>
+        {campo(t, "oggetto")}
+        {campo(t, "messaggio", area=True)}
+        <div class="campo">
+          <p class="etichetta" id="et-allegati">{t["f_allegati"]} <span>({t["facoltativi"]})</span></p>
+          <div class="zona" id="zona">
+            <input type="file" id="allegati" multiple accept=".pdf,.step,.stp,.iges,.igs,.dxf,.zip" aria-labelledby="et-allegati" aria-describedby="formati err-allegati">
+            <label for="allegati"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5M4 16v3h16v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>{t["f_trascina"]}</strong><small id="formati">{t["f_formati"]}</small></label>
+          </div>
+          <ul class="file" id="elenco-file"></ul>
+          <p class="errore" id="err-allegati" role="alert" hidden></p>
         </div>
-        <div class="riga">
-          <div><label for="email">{t["f_email"]}</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-          <div><label for="azienda">{t["f_azienda"]} <span>({t["facoltativo"]})</span></label><input id="azienda" name="azienda" autocomplete="organization"></div>
+        <div class="campo">
+          <label class="consenso"><input type="checkbox" id="privacy" name="privacy" aria-describedby="err-privacy" required> <span>{t["f_consenso"].format(link=f'<a href="{priv}">{t["f_privacy_link"]}</a>')}</span></label>
+          <p class="errore" id="err-privacy" hidden></p>
         </div>
-        <div><label for="oggetto">{t["f_oggetto"]}</label><input id="oggetto" name="oggetto" required></div>
-        <div><label for="messaggio">{t["f_messaggio"]}</label><textarea id="messaggio" name="messaggio" required></textarea></div>
-        <label class="consenso"><input type="checkbox" id="privacy" name="privacy" required> <span>{t["f_consenso"].format(link=f'<a href="{priv}">{t["f_privacy_link"]}</a>')}</span></label>
-        <div><button class="bottone" type="submit">{t["f_invia"]}</button></div>
-        <p class="nota">{t["f_nota"]}</p>
-        <p class="esito" id="esito" role="status" hidden>{t["f_esito"]}</p>
+        <input class="miele" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        {"".join(f'<input type="hidden" name="{E(k)}" value="{E(v)}">' for k, v in MODULO_CAMPI.items())}
+        <div><button class="bottone invia" type="submit">{t["f_invia"]}</button></div>
+        <p class="nota{"" if MODULO_URL else " nota-anteprima"}">{t["f_nota"] if MODULO_URL else t["f_nota_anteprima"]}</p>
+        <div class="esito" id="esito" role="alert" hidden></div>
       </form>
+      <div class="conferma" id="conferma" tabindex="-1" hidden>
+        {SPUNTA}
+        <h3>{t["f_ok_h"]}</h3>
+        <p data-testo="{E(t["f_ok_p"])}"></p>
+        <button class="bottone secondario" type="button" id="altra">{t["f_altra"]}</button>
+      </div>
+      </div>
     </div>
   </section>
 {storia}'''
@@ -508,21 +573,49 @@ def voce_prodotto(lang, t, p, livello):
     return f'''
           <li>
             <a class="prodotto" href="{PROF}prodotti/{p["id"]}.html" data-prodotto="{p["id"]}">
-              <span class="prodotto-foto"><img src="{IMG}{miniatura(p["img"])}" width="300" height="300" alt="" loading="lazy" decoding="async"></span>
-              <{livello} class="prodotto-nome">{p["nome"]}</{livello}>
-              <span class="prodotto-breve">{breve}</span>
+              <span class="riquadro"><img {foto_prodotto(lang, p)} alt="" loading="lazy" decoding="async"></span>
+              <span class="prodotto-testo">
+                <{livello} class="prodotto-nome">{p["nome"]}</{livello}>
+                <span class="prodotto-breve">{breve}</span>{badge("Green Energy Power") if p["id"] == "gep" else ""}
+              </span>
             </a>
           </li>'''
 
 
-def specifiche(t, p):
-    """Tabella e punti elenco della scheda tecnica."""
-    j, h = t["js"], ""
-    if p.get("dati"):
-        h += f'<div><h2>{j["tecniche"]}</h2><dl>' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["dati"]) + "</dl></div>"
-    for campo in ("tecniche", "generali"):
-        if p.get(campo):
-            h += f"<div><h2>{j[campo]}</h2><ul>" + "".join(f"<li>{x}</li>" for x in p[campo]) + "</ul></div>"
+def specifiche(t, p, livello):
+    """Specifiche raggruppate per ambito: elettriche, meccaniche, certificazioni. I raggruppamenti sono in dati.AMBITI."""
+    ambiti, h = AMBITI[p["id"]], ""
+    for campo_, lettere in ambiti.items():
+        assert len(p[campo_]) == len(lettere), f"AMBITI non allineati: {p['id']}, {campo_}"
+    for lettera in "emc":
+        righe = [r for r, a in zip(p.get("dati") or [], ambiti.get("dati", "")) if a == lettera]
+        voci = [x for c in ("tecniche", "generali") for x, a in zip(p.get(c) or [], ambiti.get(c, "")) if a == lettera]
+        if not righe and not voci:
+            continue
+        h += f'<section class="ambito{" verde" if lettera == "c" else ""}"><{livello}>{t["amb_" + lettera]}</{livello}>'
+        if righe:
+            h += "<dl>" + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in righe) + "</dl>"
+        if voci:
+            h += "<ul>" + "".join(f"<li>{x}</li>" for x in voci) + "</ul>"
+        h += "</section>"
+    return h
+
+
+def download(lang, t, p, settore):
+    """Datasheet dal catalogo, richiesta del modello 3D (i file CAD non sono pubblicati) e certificati aziendali."""
+    from urllib.parse import quote
+    r = radice(lang)
+    scheda = f'assets/schede/bluergo-{p["id"]}-{"it-en-fr" if lang == "fr" else "it-en-de"}.pdf'
+    assert os.path.exists(scheda), scheda
+
+    def voce(nome, info, url, etichetta, attr, classe=""):
+        return (f'<li{classe}><div><strong>{nome}</strong><span>{info}</span></div>'
+                f'<a class="bottone secondario piccolo" href="{url}"{attr} aria-label="{E(etichetta)}: {E(nome)}">{etichetta}</a></li>')
+    h = voce(t["dl_scheda"], f'{t["dl_scheda_info"]}. {peso_pdf(lang, scheda)}', r + scheda, t["dl_btn"], " download")
+    h += voce(t["dl_3d"], t["dl_3d_info"], f'../index.html?disegno={quote(p["nome"])}#contatti', t["dl_3d_btn"], "")
+    certificati = [("dl_iatf", "2025/02/Certificato-IATF2.pdf")] if settore == "automotive" else []
+    for k, f in certificati + [("dl_iso", "2025/02/CEE1.pdf")]:
+        h += voce(t[k], peso_pdf(lang, f), IMG + f, t["dl_btn"], " download", ' class="verde"')
     return h
 
 
@@ -539,14 +632,24 @@ def pagine_prodotto(lang):
     <nav class="briciole" aria-label="{t["percorso"]}"><a href="../index.html">{t["home"]}</a> / <a href="../catalogo.html">{t["cat_h1"]}</a> / <a href="../catalogo.html#{chiave(s)}">{s["nome"]}</a></nav>
     <article>
       <div class="scheda-pop">
-        <figure><img {foto(lang, p["img"], 800)} alt="{E(p["nome"])}" fetchpriority="high"></figure>
+        <figure class="riquadro"><img {foto_prodotto(lang, p)} alt="{E(p["nome"])}" fetchpriority="high"></figure>
         <div>
           <h1>{p["nome"]}</h1>
+          {f'<p>{badge("Green Energy Power")}</p>' if p["id"] == "gep" else ""}
           {"".join(f"<p>{d}</p>" for d in p["desc"])}
           <p class="azioni"><a class="bottone" href="../index.html?prodotto={quote(p["nome"])}#contatti">{t["js"]["chiedi"]}</a><a class="bottone secondario" href="../catalogo.html">{t["torna_catalogo"]}</a></p>
         </div>
       </div>
-      <div class="specifiche">{specifiche(t, p)}</div>
+      <div class="scheda-dettagli">
+        <section aria-labelledby="titolo-spec">
+          <h2 id="titolo-spec">{t["spec_h2"]}</h2>
+          <div class="specifiche">{specifiche(t, p, "h3")}</div>
+        </section>
+        <section class="download" aria-labelledby="titolo-dl">
+          <h2 id="titolo-dl">{t["dl_h2"]}</h2>
+          <ul>{download(lang, t, p, chiave(s))}</ul>
+        </section>
+      </div>
     </article>
     <section class="altri" aria-labelledby="titolo-altri">
       <h2 id="titolo-altri">{t["altri"].format(settore=s["nome"])}</h2>
@@ -589,7 +692,7 @@ def catalogo(lang):
       <nav class="briciole" aria-label="{t["percorso"]}"><a href="index.html">{t["home"]}</a> / {t["cat_h1"]}</nav>
       <h1 id="titolo-catalogo">{t["cat_h1"]}</h1>
       <p class="cat-istruzioni">{t["cat_p"]}</p>
-      <div class="filtri" role="group" aria-label="{t["filtra"]}">{filtri}</div>
+      <div class="filtri" id="filtri" role="group" aria-label="{t["filtra"]}">{filtri}</div>
     </div>
   </section>
   <div class="catalogo">
@@ -605,11 +708,12 @@ def catalogo(lang):
     prodotti = {}
     for s in settori:
         for p in s["prodotti"]:
-            prodotti[p["id"]] = {k: p.get(k) for k in ("nome", "img", "desc", "dati", "tecniche", "generali")}
+            prodotti[p["id"]] = {k: p[k] for k in ("nome", "desc")}
+            prodotti[p["id"]]["specifiche"] = specifiche(t, p, "h3")
             prodotti[p["id"]]["nomeSettore"] = s["nome"]
-            r = ridotta(p["img"], 800)
-            prodotti[p["id"]]["src"] = (radice(lang) + r[0]) if r else IMG + p["img"]
-    extra = f'<script>window.PRODOTTI={json.dumps(prodotti, ensure_ascii=False)};window.IMG="{IMG}";</script>\n'
+            r = ritaglio(p["img"])
+            prodotti[p["id"]].update(src=radice(lang) + r[0], w=r[1], h=r[2])
+    extra = f'<script>window.PRODOTTI={json.dumps(prodotti, ensure_ascii=False)};</script>\n'
     scrivi(lang, "catalogo.html", t["cat_meta_titolo"], t["cat_meta_desc"], corpo, t, extra)
 
 

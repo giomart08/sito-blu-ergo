@@ -7,7 +7,16 @@
   --inchiostro:#16243B;   /* testo, blu notte */
   --blu:#1D3E7A;          /* blu del marchio */
   --rame:#A4561F;         /* rame del filo smaltato */
-  --verde:#3B7A34;        /* verde del marchio, per la linea Le@f */
+  --verde:#3B7A34;        /* verde del marchio: certificazioni, linee green, sostenibilità */
+  --verde-scuro:#2C5F27;
+  --verde-chiaro:#EAF4E6;
+  --verde-luce:#9BD386;   /* verde su fondo scuro */
+  --errore:#B3261E;
+  --raggio:10px;
+  --raggio-piccolo:6px;
+  --ombra:0 1px 2px rgba(22,36,59,.06),0 6px 20px rgba(22,36,59,.06);
+  --ombra-alta:0 2px 4px rgba(22,36,59,.08),0 14px 34px rgba(22,36,59,.12);
+  --sezione:clamp(4.25rem,9vw,7.5rem);
   --rame-chiaro:#C9824A;
   --lamiera:#EEF1F4;      /* acciaio chiaro */
   --targa:#E2E7EC;
@@ -34,7 +43,7 @@ p{margin:0 0 1em;max-width:62ch}
 .centro.nota-catalogo{color:var(--acciaio);max-width:none}
 
 /* Pulsanti */
-.bottone{display:inline-block;font:inherit;font-weight:600;text-decoration:none;padding:.85rem 1.4rem;border-radius:4px;border:2px solid var(--blu);background:var(--blu);color:#fff;cursor:pointer;line-height:1.3}
+.bottone{display:inline-block;font:inherit;font-weight:600;text-decoration:none;padding:.85rem 1.4rem;border-radius:var(--raggio-piccolo);border:2px solid var(--blu);background:var(--blu);color:#fff;cursor:pointer;line-height:1.3}
 .bottone:hover{background:var(--inchiostro);border-color:var(--inchiostro);color:#fff}
 .bottone.secondario{background:transparent;color:var(--blu)}
 .bottone.secondario:hover{background:var(--lamiera);color:var(--inchiostro)}
@@ -47,9 +56,7 @@ p{margin:0 0 1em;max-width:62ch}
 .testata{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--filo)}
 main{position:relative;z-index:0;isolation:isolate}
 .testata .contenitore{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:4.5rem}
-.logo img{width:150px;transition:opacity .25s}
-.marchio-visibile .logo{visibility:hidden}
-.marchio-visibile .logo img{opacity:0}
+.logo img{width:164px}
 .nav{margin-left:auto}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(1rem,2vw,1.75rem);align-items:center}
 .nav a,.testata .bottone{white-space:nowrap}
@@ -72,30 +79,123 @@ main{position:relative;z-index:0;isolation:isolate}
 .velo{position:fixed;inset:0;top:4.5rem;background:rgba(22,36,59,.35);opacity:0;transition:opacity .3s;z-index:-1}
 .velo.visibile{opacity:1}
 
-/* Chi siamo + targa dati */
-.cifre{background:var(--lamiera);padding:clamp(3.5rem,8vw,6rem) 0}
-.cifre .contenitore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
-.cifre p{color:var(--acciaio)}
-.targa{position:relative;background:var(--targa);border:1px solid #9BA7B3;border-radius:6px;padding:1.75rem clamp(1.25rem,3vw,2.25rem);box-shadow:inset 0 0 0 5px var(--targa),inset 0 0 0 6px #B3BDC7}
-.targa::before,.targa::after,.targa .viti::before,.targa .viti::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#8C98A5 70%);box-shadow:0 0 0 1px #7D8996}
-.targa::before{top:12px;left:12px}.targa::after{top:12px;right:12px}
-.targa .viti::before{bottom:12px;left:12px}.targa .viti::after{bottom:12px;right:12px}
-.targa-intestazione{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:0 .75rem .9rem;border-bottom:2px solid var(--inchiostro);font-weight:650;font-stretch:115%}
-.targa-intestazione span{font-weight:450;font-stretch:100%;font-size:.9rem;color:var(--acciaio)}
-.targa table{width:100%;border-collapse:collapse}
-.targa th,.targa td{padding:.85rem .75rem;border-bottom:1px solid #B3BDC7;text-align:left;vertical-align:baseline}
-.targa tr:last-child th,.targa tr:last-child td{border-bottom:0}
-.targa th{font-weight:450;color:var(--acciaio);font-size:.98rem}
-.targa td{text-align:right;font-stretch:70%;font-weight:650;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.targa td small{font-size:.5em;font-weight:500;margin-left:.2em;color:var(--acciaio);font-stretch:100%}
-.targa td.testo{font-size:1.05rem;font-stretch:100%;white-space:normal;line-height:1.35}
+/* Apertura */
+.vetrina{padding:clamp(2.5rem,5vw,4.5rem) 0 1.5rem;background:linear-gradient(#fff 45%,var(--lamiera))}
+.vetrina-griglia{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem);align-items:center;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.didascalia h1{font-size:clamp(1.75rem,3.2vw,2.7rem);font-weight:700;font-stretch:108%;line-height:1.14;margin:0 0 1.25rem;text-wrap:balance}
+.didascalia p{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--acciaio);max-width:46ch;margin:0}
+.vetrina-azioni{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.vetrina-foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--raggio);box-shadow:var(--ombra-alta)}
+@media (prefers-reduced-motion:no-preference){
+  .didascalia{animation:scendi .8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes scendi{from{opacity:0;transform:translateY(-1.25rem)}to{opacity:1;transform:none}}
+}
+
+/* Riquadro unico per tutte le foto prodotto: stesse proporzioni, fondo bianco, aria intorno */
+.riquadro{display:block;aspect-ratio:4/3;margin:0;background:#fff;border:1px solid var(--filo);border-radius:var(--raggio);overflow:hidden}
+.riquadro img{width:100%;height:100%;object-fit:contain;padding:clamp(1rem,9%,2.25rem);transition:transform .35s ease}
+
+/* Verde del marchio: certificazioni, Green Energy Power, sostenibilità */
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .7rem .3rem .5rem;border-radius:999px;background:var(--verde-chiaro);color:var(--verde-scuro);font-size:.875rem;font-weight:600;line-height:1.35}
+.badge svg{flex:none;color:var(--verde)}
+
+/* Chi siamo e KPI */
+.cifre{background:var(--lamiera);padding:var(--sezione) 0}
+.cifre-testa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem clamp(2rem,5vw,4.5rem);margin-bottom:3.5rem}
+.cifre-testa p{color:var(--acciaio)}
+.cifre-testa .azioni{margin-top:1.5rem}
+.kpi{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.75rem,1.6vw,1.25rem)}
+.kpi > div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.6rem;background:#fff;border:1px solid var(--filo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:clamp(1.25rem,2.2vw,1.75rem)}
+.kpi > .kpi-largo{grid-column:span 2}
+.kpi > .kpi-verde{border-color:#B9D6AF}
+.kpi dt{color:var(--acciaio);font-size:1rem;line-height:1.35}
+.kpi dd{margin:0;font-size:clamp(2.6rem,5vw,4rem);font-weight:750;font-stretch:78%;line-height:1;color:var(--blu);font-variant-numeric:tabular-nums}
+.kpi dd small{font-size:1.1rem;font-weight:600;font-stretch:100%;color:var(--inchiostro);white-space:nowrap}
+.kpi dd.kpi-testo{font-size:clamp(1.35rem,2.4vw,1.75rem);font-stretch:108%;font-weight:650;line-height:1.35}
+.kpi dd.kpi-badge{display:flex;flex-wrap:wrap;gap:.6rem;font-stretch:100%}
+.kpi .badge{font-size:1.1rem;padding:.45rem 1rem .45rem .75rem}
+
+/* Mappa Italia-Slovacchia */
+.mappa{display:block;width:100%;max-width:32rem;height:auto;margin:1.75rem 0;border-radius:var(--raggio);background:#101C30}
+.mappa-terra{fill:#2A3B57;stroke:#101C30}
+.mappa-paese{fill:#3F63A6;stroke:#101C30}
+.mappa-arco{fill:none;stroke:var(--verde-luce);stroke-width:3;stroke-linecap:round}
+.mappa-punto circle:first-child{fill:var(--verde-luce);opacity:.3}
+.mappa-punto circle:last-child{fill:#fff}
+.mappa text{fill:#fff;font-size:18px;font-weight:650;paint-order:stroke;stroke:#101C30;stroke-width:4px;stroke-linejoin:round}
+.erp{display:grid;gap:.75rem;justify-items:start}
+.erp p{margin:0}
+.erp .badge{background:rgba(155,211,134,.16);color:var(--verde-luce)}
+.erp .badge svg{color:inherit}
+
+/* Specifiche tecniche per ambito, a righe alterne */
+.specifiche{display:grid;gap:2rem}
+.ambito h3{font-size:1.05rem;font-stretch:105%;margin:0;padding:0 .9rem .55rem;border-bottom:2px solid var(--blu);color:var(--blu)}
+.ambito.verde h3{color:var(--verde-scuro);border-color:var(--verde)}
+.ambito dl,.ambito ul{margin:0;padding:0;list-style:none}
+.ambito dl div,.ambito li{padding:.7rem .9rem;font-size:.97rem;line-height:1.5}
+.ambito dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.1rem 1rem}
+.ambito dl div:nth-child(even),.ambito li:nth-child(even){background:#F3F5F8}
+.ambito dl + ul{border-top:1px solid var(--filo)}
+.ambito dt{color:var(--acciaio)}
+.ambito dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.scheda-dettagli{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem);align-items:start}
+.scheda-dettagli h2{font-size:1.6rem;margin-bottom:1.5rem}
+.download{background:var(--lamiera);border-radius:var(--raggio);padding:clamp(1.25rem,2.5vw,1.75rem)}
+.download h2{font-size:1.35rem;margin-bottom:1rem}
+.download ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.download li{background:#fff;border:1px solid var(--filo);border-radius:var(--raggio-piccolo);padding:1rem;display:grid;gap:.85rem;justify-items:start}
+.download li.verde{border-left:4px solid var(--verde)}
+.download strong{display:block;line-height:1.35}
+.download li span{display:block;font-size:.9rem;line-height:1.45;color:var(--acciaio);margin-top:.2rem}
+
+/* Modulo contatti */
+.modulo-riquadro{background:#fff;color:var(--inchiostro);border-radius:var(--raggio);box-shadow:var(--ombra-alta);padding:clamp(1.25rem,3vw,2.25rem)}
+.modulo{display:grid;gap:1.15rem}
+.modulo[hidden],.conferma[hidden],.esito[hidden],.modulo .errore[hidden]{display:none}
+.modulo .riga{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem 1rem;align-items:start}
+.modulo label,.modulo .etichetta{display:block;font-weight:600;font-size:.95rem;margin:0 0 .35rem;color:var(--inchiostro)}
+.modulo label span,.modulo .etichetta span{font-weight:400;color:var(--acciaio)}
+.campo > input,.modulo textarea{display:block;width:100%;font:inherit;font-size:1rem;padding:.75rem .85rem;border:1px solid #7D8996;border-radius:var(--raggio-piccolo);background:#fff;color:var(--inchiostro)}
+.modulo textarea{min-height:8rem;resize:vertical}
+.campo > .valido{border-color:var(--verde)}
+.campo > [aria-invalid=true]{border-color:var(--errore);box-shadow:0 0 0 1px var(--errore)}
+.modulo .errore{color:var(--errore);font-size:.9rem;font-weight:500;line-height:1.4;margin:.35rem 0 0}
+.modulo .consenso{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;font-weight:400;margin:0}
+.modulo .consenso input{width:1.5rem;height:1.5rem;margin:0;flex:none;accent-color:var(--blu)}
+.modulo .nota{font-size:.9rem;color:var(--acciaio);margin:0}
+.modulo .nota-anteprima{color:var(--inchiostro);background:#FFF6E0;border-radius:var(--raggio-piccolo);padding:.75rem .9rem}
+.miele{position:absolute;left:-9999px;width:1px;height:1px}
+.zona{position:relative}
+.zona input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.modulo .zona label{display:grid;justify-items:center;gap:.3rem;text-align:center;margin:0;padding:1.4rem 1rem;border:2px dashed #7D8996;border-radius:var(--raggio);background:#F5F7F9;color:var(--blu);transition:background .2s,border-color .2s}
+.zona strong{font-weight:600;color:var(--inchiostro)}
+.modulo .zona strong span{color:var(--blu);font-weight:600;text-decoration:underline;text-underline-offset:.18em}
+.zona small{font-size:.875rem;font-weight:400;color:var(--acciaio)}
+.modulo .zona:hover label,.modulo .zona.sopra label{border-color:var(--blu);background:#E8EEF8}
+.zona input:focus-visible + label{outline:3px solid var(--rame-chiaro);outline-offset:3px}
+.file{list-style:none;margin:0;padding:0}
+.file li{display:flex;align-items:center;gap:.75rem;margin-top:.5rem;padding:.35rem .35rem .35rem .85rem;background:var(--lamiera);border-radius:var(--raggio-piccolo);font-size:.95rem}
+.file span{flex:1;min-width:0;overflow-wrap:anywhere}
+.file small{font-size:.875rem;color:var(--acciaio);white-space:nowrap}
+.file button{width:2.75rem;height:2.75rem;flex:none;border:0;border-radius:var(--raggio-piccolo);background:none;color:var(--inchiostro);font-size:1.4rem;line-height:1;cursor:pointer}
+.file button:hover{background:#fff}
+.invia{min-width:13rem}
+.invia:disabled{opacity:.8;cursor:progress}
+.invia.carica::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.6em;vertical-align:-.12em;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+.esito{padding:1rem;border-left:4px solid var(--errore);background:var(--lamiera)}
+.esito-azioni{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.conferma{display:grid;justify-items:start;gap:.75rem;padding:2rem 0;outline:none}
+.conferma > svg{width:3.25rem;height:3.25rem;padding:.7rem;border-radius:50%;background:var(--verde-chiaro);color:var(--verde)}
+.modulo-riquadro .conferma p{color:var(--acciaio);margin:0 0 .75rem}
 
 /* Prodotti in home */
-.settori{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.settori{padding:var(--sezione) 0}
 .settori-griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
-.settore-tessera{display:flex;flex-direction:column;border-top:3px solid var(--inchiostro)}
-.settore-tessera img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
-.settore-corpo{display:flex;flex-direction:column;flex:1;padding-top:1.25rem}
+.settore-tessera{display:flex;flex-direction:column;background:#fff;border:1px solid var(--filo);border-radius:var(--raggio);overflow:hidden;box-shadow:var(--ombra)}
+.settore-tessera .riquadro{border:0;border-bottom:1px solid var(--filo);border-radius:0}
+.settore-corpo{display:flex;flex-direction:column;flex:1;padding:1.5rem}
 .settore-corpo h3{margin-bottom:.6rem}
 .settore-corpo .bottone{margin-top:auto;align-self:flex-start}
 .dato{border-left:3px solid var(--rame);padding-left:1rem;color:var(--acciaio);font-size:.98rem}
@@ -106,31 +206,30 @@ main{position:relative;z-index:0;isolation:isolate}
 .prodotti-testa h2{margin-bottom:.5rem}
 .prodotti-testa .sottotitolo{font-size:1.2rem;font-weight:600;font-stretch:108%;color:var(--rame);margin:0}
 .prodotti-testa > p{color:var(--acciaio);margin:0;max-width:66ch}
-.linee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);margin-bottom:3.5rem}
-.linea{display:flex;flex-direction:column;background:var(--lamiera);border-radius:6px;padding:clamp(1.5rem,3vw,2.25rem);border-top:5px solid var(--blu)}
-.linea.leaf{border-top-color:var(--verde)}
+.linee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);margin-bottom:4.5rem}
+.linea{display:flex;flex-direction:column;background:var(--lamiera);border-radius:var(--raggio);padding:clamp(1.75rem,3vw,2.5rem) clamp(1.5rem,3vw,2.5rem);box-shadow:inset 0 5px 0 var(--blu);scroll-margin-top:2rem}
+.linea.leaf{box-shadow:inset 0 5px 0 var(--verde)}
 .linea.leaf h3{color:var(--verde)}
 .linea h3{font-size:clamp(1.4rem,2.4vw,1.85rem);margin-bottom:.85rem}
 .linea p{flex:1}
 .linea .bottone{align-self:flex-start;background:#fff}
 
 /* Dal progetto alla serie: è una sequenza vera, per questo è numerata */
-.passi{margin-bottom:3.5rem}
+.passi{margin-bottom:4.5rem}
 .passi h3{margin-bottom:1.25rem}
 .passi ol{list-style:none;counter-reset:passo;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:3px solid var(--rame)}
 .passi li{counter-increment:passo;padding:1rem .75rem 0 0;font-weight:600;line-height:1.3}
 .passi li::before{content:counter(passo);display:block;font-size:1.9rem;font-stretch:72%;font-weight:650;line-height:1.1;color:var(--rame);margin-bottom:.25rem}
 .settori-titolo{font-size:1.4rem;margin-bottom:1.5rem}
 .settore-corpo h4{font-size:1.35rem;font-stretch:112%;margin-bottom:.6rem}
-.testa-catalogo .linee{margin:1.75rem 0 2rem}
 .cat-istruzioni{margin-bottom:0}
 
 /* Fascia scura stabilimenti */
 .chi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--inchiostro);color:#E6EBF1}
 .chi img{width:100%;height:100%;object-fit:cover;min-height:22rem}
-.chi-testo{padding:clamp(3rem,7vw,5.5rem) var(--pad);padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+.chi-testo{padding:clamp(3.5rem,7vw,6rem) var(--pad);padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
 .chi h2{color:#fff;margin-bottom:1.25rem}
-.sedi{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0;padding:1.5rem 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.sedi{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:0 0 1.75rem;padding:1.5rem 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
 .sedi strong{display:block;color:#fff;font-stretch:112%}
 .sedi span{font-size:.95rem;color:#B9C4D2}
 .sedi.chiare{border-color:var(--filo)}
@@ -138,19 +237,19 @@ main{position:relative;z-index:0;isolation:isolate}
 .sedi.chiare span{color:var(--acciaio)}
 
 /* Certificazioni e cataloghi */
-.documenti{padding:clamp(3.5rem,8vw,6rem) 0}
+.documenti{padding:var(--sezione) 0}
 .documenti .contenitore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:clamp(2rem,5vw,4.5rem)}
 .documenti p{color:var(--acciaio)}
 .documenti-griglia{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-.documento{width:100%;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:1rem;align-items:center;text-align:left;font:inherit;color:var(--inchiostro);background:#fff;border:1px solid var(--filo);border-radius:4px;padding:1rem;cursor:pointer}
+.documento{width:100%;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:1rem;align-items:center;text-align:left;font:inherit;color:var(--inchiostro);background:#fff;border:1px solid var(--filo);border-radius:var(--raggio);box-shadow:var(--ombra);padding:1.1rem;cursor:pointer}
 .documento:hover{border-color:var(--rame);background:var(--lamiera)}
 .documento:hover .nome{color:var(--rame)}
-.documento-icona{grid-row:1/3;width:2.6rem;height:3.2rem;border:2px solid var(--blu);border-radius:3px 10px 3px 3px;display:grid;place-items:end center;padding-bottom:.3rem;font-size:.68rem;font-weight:700;color:var(--blu)}
+.documento-icona{grid-row:1/3;width:2.6rem;height:3.2rem;border:2px solid var(--blu);border-radius:3px 10px 3px 3px;display:grid;place-items:end center;padding-bottom:.3rem;font-size:.8125rem;font-stretch:88%;font-weight:700;color:var(--blu)}
 .documento .nome{font-weight:600;line-height:1.3}
 .documento .info{font-size:.88rem;color:var(--acciaio)}
 
 /* Contatti */
-.contatti{background:var(--blu);color:#fff;padding:clamp(3.5rem,8vw,6rem) 0}
+.contatti{background:var(--blu);color:#fff;padding:var(--sezione) 0}
 .contatti .contenitore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
 .contatti h2{color:#fff}
 .contatti p{color:#D5DEEC}
@@ -159,19 +258,6 @@ main{position:relative;z-index:0;isolation:isolate}
 .recapiti dd{margin:0;font-size:1.15rem;font-weight:550}
 .recapiti a{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
 .recapiti a:hover{color:#fff;text-decoration-color:#fff}
-.modulo{display:grid;gap:1rem;background:#fff;color:var(--inchiostro);padding:clamp(1.25rem,3vw,2rem);border-radius:6px}
-.modulo h3{margin-bottom:.25rem}
-.modulo .riga{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.modulo label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
-.modulo label span{font-weight:400;color:var(--acciaio)}
-.modulo input,.modulo textarea{width:100%;font:inherit;font-size:1rem;padding:.75rem .85rem;border:1px solid #9BA7B3;border-radius:4px;background:#fff;color:var(--inchiostro)}
-.modulo textarea{min-height:8rem;resize:vertical}
-.modulo .consenso{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;font-weight:400}
-.modulo .consenso input{width:1.2rem;height:1.2rem;margin-top:.2rem;flex:none}
-.modulo .nota{font-size:.88rem;color:var(--acciaio);margin:0}
-.modulo .esito{padding:1rem;border-left:4px solid var(--blu);background:var(--lamiera);margin:0;color:var(--inchiostro)}
-.modulo .esito[hidden]{display:none}
-.esito-azioni{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
 
 /* Piede */
 .piede{background:var(--inchiostro);color:#AEB9C7;font-size:.92rem;padding:2.75rem 0}
@@ -187,26 +273,27 @@ main{position:relative;z-index:0;isolation:isolate}
 .testa-catalogo h1{font-size:clamp(2.2rem,4.5vw,3.4rem);font-stretch:118%;margin-bottom:.75rem}
 .testa-catalogo p{color:var(--acciaio)}
 .briciole{font-size:.92rem;margin-bottom:1rem;color:var(--acciaio)}
-.filtri{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 1rem}
+.filtri{position:relative;display:flex;flex-wrap:wrap;gap:.5rem;margin:1.75rem 0 1rem}
 .filtro{font:inherit;font-weight:600;padding:.6rem 1rem;border-radius:999px;border:1px solid #9BA7B3;background:#fff;color:var(--inchiostro);cursor:pointer}
 .filtro span{font-weight:450;color:var(--acciaio);margin-left:.2rem}
 .filtro:hover{border-color:var(--blu)}
 .filtro[aria-pressed="true"]{background:var(--blu);border-color:var(--blu);color:#fff}
 .filtro[aria-pressed="true"] span{color:#C9D5EA}
-.catalogo{padding:2.5rem 0 clamp(3.5rem,8vw,6rem)}
+.catalogo{padding:3rem 0 var(--sezione)}
 .griglia-prodotti{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:clamp(1rem,2vw,1.75rem)}
 .griglia-prodotti li[hidden]{display:none}
-.prodotto{text-decoration:none;display:flex;flex-direction:column;width:100%;height:100%;font:inherit;text-align:left;color:var(--inchiostro);background:none;border:0;padding:0;cursor:pointer}
-.prodotto-foto{display:block;aspect-ratio:1;overflow:hidden;background:#fff;border:1px solid var(--filo);border-radius:4px}
-.prodotto-foto img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
-.prodotto:hover .prodotto-foto img,.prodotto:focus-visible .prodotto-foto img{transform:scale(1.12)}
-.prodotto:hover .prodotto-foto{border-color:var(--rame)}
-.prodotto-nome{display:block;font-size:1.0625rem;font-stretch:100%;font-weight:600;line-height:1.3;margin-top:.8rem}
-.prodotto-breve{display:block;font-size:.92rem;color:var(--acciaio);margin-top:.25rem}
+.prodotto{text-decoration:none;display:flex;flex-direction:column;width:100%;height:100%;color:var(--inchiostro);background:#fff;border:1px solid var(--filo);border-radius:var(--raggio);box-shadow:var(--ombra);overflow:hidden;transition:box-shadow .25s,border-color .25s}
+.prodotto:hover{border-color:var(--blu);box-shadow:var(--ombra-alta)}
+.prodotto .riquadro{border:0;border-bottom:1px solid var(--lamiera);border-radius:0}
+.prodotto:hover .riquadro img,.prodotto:focus-visible .riquadro img{transform:scale(1.07)}
+.prodotto-testo{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:1.1rem 1.25rem 1.35rem}
+.prodotto .badge{margin-top:.75rem}
+.prodotto-nome{display:block;font-size:1.0625rem;font-stretch:100%;font-weight:600;line-height:1.35}
+.prodotto-breve{display:block;font-size:.92rem;line-height:1.5;color:var(--acciaio);margin-top:.4rem}
 .prodotto:hover .prodotto-nome{color:var(--rame)}
 
 /* Gruppi del catalogo */
-.gruppo{padding:2.5rem 0 3rem;border-top:3px solid var(--inchiostro)}
+.gruppo{padding:3rem 0 3.75rem;border-top:3px solid var(--inchiostro)}
 .gruppo:first-child{padding-top:1rem;border-top:0}
 .gruppo + .gruppo{margin-top:1rem}
 .gruppo[hidden]{display:none}
@@ -221,12 +308,11 @@ main{position:relative;z-index:0;isolation:isolate}
 .catalogo-linee .linee{margin-bottom:0}
 
 /* Pagina prodotto */
-.pagina-prodotto{padding-top:2rem;padding-bottom:clamp(3rem,8vw,6rem)}
+.pagina-prodotto{padding-top:2rem;padding-bottom:var(--sezione)}
 .pagina-prodotto h1{font-size:clamp(1.8rem,3.6vw,2.8rem);font-stretch:112%;margin-bottom:1.25rem}
-.pagina-prodotto .scheda-pop{grid-template-columns:minmax(0,26rem) minmax(0,1fr);margin-bottom:3rem}
+.pagina-prodotto .scheda-pop{grid-template-columns:minmax(0,28rem) minmax(0,1fr);margin-bottom:4rem}
 .pagina-prodotto .scheda-pop p{color:var(--acciaio)}
-.pagina-prodotto .scheda-pop img{border-color:var(--filo);border-radius:4px}
-.pagina-prodotto .altri{margin-top:4rem;padding-top:2rem;border-top:3px solid var(--inchiostro)}
+.pagina-prodotto .altri{margin-top:5rem;padding-top:2rem;border-top:3px solid var(--inchiostro)}
 .pagina-prodotto .altri h2{font-size:1.6rem;margin-bottom:1.5rem}
 .non-trovata{padding-top:4rem;padding-bottom:4rem}
 .non-trovata h1{margin:2.5rem 0 1rem;font-size:2.4rem}
@@ -256,34 +342,8 @@ main{position:relative;z-index:0;isolation:isolate}
 .valori p{margin:0;color:var(--acciaio);font-size:.95rem}
 .scheda-pop{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:clamp(1.25rem,3vw,2.5rem);align-items:start;margin-bottom:1.5rem}
 .scheda-pop figure{margin:0}
-.scheda-pop img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--lamiera)}
-.specifiche{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2.5rem}
-.specifiche > div:has(dl){grid-column:1/-1}
-.specifiche h3,.specifiche h2{font-size:1rem;font-stretch:105%;padding-bottom:.5rem;margin:0 0 .25rem;border-bottom:2px solid var(--inchiostro)}
-.specifiche dl{margin:0}
-.specifiche dl div{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--filo);font-size:.95rem}
-.specifiche dt{color:var(--acciaio)}
-.specifiche dd{margin:0;font-weight:500}
-.specifiche ul{margin:0;padding:0;list-style:none}
-.specifiche ul li{padding:.55rem 0 .55rem 1.1rem;border-bottom:1px solid var(--filo);font-size:.95rem;position:relative}
-.specifiche ul li::before{content:"";position:absolute;left:0;top:1.05rem;width:.45rem;height:2px;background:var(--rame)}
 
 
-/* Vetrina iniziale: logo, didascalia, sezioni */
-.vetrina{min-height:calc(100svh - 4.5rem);display:flex;flex-direction:column;justify-content:space-between;gap:2rem;padding:clamp(2rem,6vh,4.5rem) 0 clamp(1rem,3vh,2rem);border-bottom:1px solid var(--filo);background:linear-gradient(#fff 55%,var(--lamiera))}
-.vetrina-centro{display:flex;flex-direction:column;align-items:center;text-align:center}
-.marchio{width:min(24rem,72vw);height:auto}
-.didascalia-finestra{overflow:hidden;margin-top:1.5rem;padding-bottom:.25rem}
-.didascalia h1{font-size:clamp(1.35rem,2.4vw,2rem);font-weight:700;font-stretch:108%;line-height:1.2;max-width:34ch;margin:0 auto .9rem}
-.vetrina-azioni{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1.75rem;padding:0 4px 4px}
-.didascalia p{text-wrap:balance;font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--acciaio);max-width:52ch;margin:0 auto}
-@media (prefers-reduced-motion:no-preference){
-  .marchio{animation:dissolvi 1.4s ease-out both}
-  .didascalia{animation:scendi 1.1s cubic-bezier(.2,.7,.2,1) .9s both}
-  .sezioni{animation:dissolvi .9s ease-out 1.7s both}
-  @keyframes dissolvi{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-  @keyframes scendi{from{opacity:0;transform:translateY(-70%)}to{opacity:1;transform:none}}
-}
 .sezioni-barra{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
 .sezioni-barra p{margin:0;font-weight:600;color:var(--acciaio)}
 .sezioni-frecce{display:flex;gap:.5rem}
@@ -292,8 +352,10 @@ main{position:relative;z-index:0;isolation:isolate}
 .sezioni-scorri{list-style:none;margin:0;display:flex;align-items:flex-end;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));padding:.5rem max(var(--pad),calc((100vw - var(--max))/2 + var(--pad))) 1rem;scrollbar-width:thin}
 .sezioni-scorri li{flex:none;scroll-snap-align:start}
 .sezione-voce{display:block;width:12.5rem;text-decoration:none;color:var(--inchiostro);transition:width .35s ease}
-.sezione-foto{display:block;height:8rem;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--filo);transition:height .35s ease}
-.sezione-foto img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.sezione-foto{display:block;height:8rem;border-radius:var(--raggio);overflow:hidden;background:#fff;border:1px solid var(--filo);box-shadow:var(--ombra);transition:height .35s ease}
+.sezione-foto img{width:100%;height:100%;object-fit:contain;padding:1rem;transition:transform .45s ease}
+.sezione-voce.verde .sezione-foto{border-color:var(--verde);box-shadow:inset 0 -5px 0 var(--verde)}
+.sezione-voce.piena .sezione-foto img{object-fit:cover;padding:0}
 .sezione-nome{display:block;margin-top:.6rem;font-weight:600;font-stretch:108%;font-size:1.02rem;transition:font-size .35s ease,color .2s}
 .sezione-voce:hover,.sezione-voce:focus-visible{width:16rem}
 .sezione-voce:hover .sezione-foto,.sezione-voce:focus-visible .sezione-foto{height:10.5rem}
@@ -332,11 +394,14 @@ main{position:relative;z-index:0;isolation:isolate}
   .nav .lingue a{display:inline-block;border:1px solid var(--filo);border-radius:4px;padding:.5rem .9rem;font-size:1rem;font-weight:600;font-stretch:100%;min-width:3.2rem;text-align:center}
   .nav .lingue a:hover{padding-left:.9rem;border-color:var(--blu)}
   .lingue a[aria-current]{background:var(--blu);border-color:var(--blu);color:#fff}
-  .cifre .contenitore,.documenti .contenitore,.contatti .contenitore{grid-template-columns:1fr}
+  .documenti .contenitore,.contatti .contenitore{grid-template-columns:1fr}
   .settori-griglia{grid-template-columns:1fr}
   .prodotti-testa{grid-template-columns:1fr;align-items:start}
-  .settore-tessera{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:1.25rem}
-  .settore-tessera img{aspect-ratio:1;height:100%}
+  .settore-tessera{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr)}
+  .settore-tessera .riquadro{border-bottom:0;border-right:1px solid var(--filo);aspect-ratio:auto}
+  .cifre-testa{grid-template-columns:1fr;margin-bottom:2.5rem}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scheda-dettagli{grid-template-columns:1fr}
   .chi{grid-template-columns:1fr}
   .chi img{min-height:0;height:clamp(14rem,50vw,22rem)}
   .scheda-pop{grid-template-columns:minmax(0,12rem) minmax(0,1fr)}
@@ -345,24 +410,46 @@ main{position:relative;z-index:0;isolation:isolate}
 @media (max-width:640px){
   body{font-size:1rem}
   html[lang="de"] :is(h1,h2,h3,h4){hyphens:auto}
-  .logo img{width:128px}
+  .logo img{width:132px}
+  .testata-cta{padding:.6rem .95rem}
+  .vetrina{padding-top:2.25rem}
+  .vetrina-griglia{grid-template-columns:1fr}
+  .vetrina-foto{display:none}
+  .vetrina-azioni .bottone{padding-inline:1.1rem}
+  .kpi > div{padding:1.1rem 1rem}
+  .kpi dd small{display:block;margin-top:.25rem;font-size:1rem}
+  .kpi > .kpi-largo{grid-column:1/-1}
+  .mappa text{font-size:22px}
+  /* filtri: una riga sola che scorre */
+  .filtri{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:.25rem var(--pad)}
+  .filtri::-webkit-scrollbar{display:none}
+  .filtro{flex:none}
+  .riquadro img{padding:.75rem}
+  .ambito dl div{grid-template-columns:1fr}
   .passi ol{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--rame)}
   .passi li{display:flex;align-items:baseline;gap:.75rem;padding:.4rem 0 .4rem 1rem}
   .passi li::before{font-size:1.4rem;min-width:1ch;margin:0}
   .pagina-prodotto .scheda-pop{grid-template-columns:1fr}
   .pagina-prodotto .scheda-pop figure{max-width:none}
   .settore-tessera{grid-template-columns:1fr}
-  .settore-tessera img{aspect-ratio:16/10}
-  .targa{padding:1.5rem 1rem}
-  .targa th,.targa td{padding:.75rem .35rem}
-  .targa-intestazione{flex-direction:column;gap:.2rem;padding:0 .35rem .8rem}
-  .sedi,.valori,.specifiche,.modulo .riga,.documenti-griglia,.scheda-pop,.linee{grid-template-columns:1fr}
+  .settore-tessera .riquadro{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--filo)}
+  .valori,.modulo .riga,.documenti-griglia,.scheda-pop,.linee{grid-template-columns:1fr}
   .scheda-pop figure{max-width:14rem}
-  .specifiche dl div{grid-template-columns:1fr;gap:.1rem}
   .griglia-prodotti{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .75rem}
-  .prodotto-nome{font-size:.95rem}
+  .prodotto-testo{padding:.95rem .9rem 1.15rem}
+  .prodotto-nome{font-size:1rem;line-height:1.4}
+  .prodotto-breve{font-size:.9rem;line-height:1.55}
+  .prodotto .badge{font-size:.8125rem;padding:.3rem .55rem .3rem .4rem}
   .finestra[open]{place-items:end center}
   .finestra-pannello,.finestra-pannello.larga{width:100%;max-height:88%;border-radius:12px 12px 0 0}
   .cookie{left:.5rem;right:.5rem;bottom:.5rem}
 }
-@media (prefers-reduced-motion:reduce){.nav,.nav li,.hamburger span,.velo{transition:none!important}html{scroll-behavior:auto}.prodotto-foto img{transition:none}}
+@media (prefers-reduced-motion:reduce){.nav,.nav li,.hamburger span,.velo{transition:none!important}html{scroll-behavior:auto}.riquadro img,.prodotto{transition:none}.invia.carica::before{animation-duration:2.4s}}
+
+/* Schermi molto stretti */
+@media (max-width:359px){
+  .testata .contenitore{gap:.75rem;padding-inline:1rem}
+  .logo img{width:112px}
+  .testata-azioni{gap:.5rem}
+  .testata-cta{padding:.55rem .7rem;font-size:.95rem}
+}

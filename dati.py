@@ -4,7 +4,7 @@ SETTORI = [
     {
         "file": "home-appliance.html", "nome": "Home Appliance",
         "titolo": "Soluzioni per forni, lavatrici, lavastoviglie",
-        "foto": "2017/09/ECP_6261.jpg", "testata": "2017/09/ECP_6261.jpg",
+        "foto": "2017/09/GDX_3235-1.jpg", "testata": "2017/09/ECP_6261.jpg",
         "breve": "Avvolgimenti in rame per il bianco e il bruno: sensori di velocità per lavatrici e lavastoviglie, bobine statoriche per pompe di scarico, bobine per forni e PFC.",
         "dato": ("8 su 10", "lavatrici montano una bobina Bluergo"),
         "intro": [
@@ -201,4 +201,28 @@ IN_BREVE = {
     "leaf": "0,5-12 VA",
     "circuito-stampato": "14-100 VA, EI48-EI75",
     "monofase": "14-450 VA, EI48-EI120",
+}
+
+# Pagine del catalogo PDF 2018 con il datasheet di ogni prodotto (usate da estrai_schede.py).
+PAGINE_CATALOGO = {
+    "pompe-scarico": "12", "motoriduttori": "13", "sensori-velocita": "14", "pfc": "15",
+    "iniezione": "20", "multivalvole": "21", "monofase": "26-27", "circuito-stampato": "28-29",
+    "leaf": "30-31", "ferrite": "32", "gep": "34-35", "din-rail": "36-37",
+}
+
+# Ambito di ogni riga delle schede, nell'ordine in cui compaiono: e = elettriche, m = meccaniche e termiche,
+# c = certificazioni e norme. Vale per tutte le lingue. Se si aggiunge una riga a una scheda, aggiungere qui la sua lettera.
+AMBITI = {
+    "pfc": {"tecniche": "em"},
+    "sensori-velocita": {"tecniche": "emm"},
+    "motoriduttori": {"tecniche": "memmm"},
+    "pompe-scarico": {"tecniche": "memm"},
+    "multivalvole": {"dati": "eeeemmm", "generali": "m"},
+    "iniezione": {"dati": "eeeemmm", "generali": "m"},
+    "din-rail": {"dati": "eeeeememc", "generali": "eeeeee"},
+    "ferrite": {"dati": "eemec", "generali": "mmeee"},
+    "gep": {"dati": "eeeeememc", "generali": "eeeeee"},
+    "leaf": {"dati": "eeemecc", "generali": "emeee"},
+    "circuito-stampato": {"dati": "eeemec", "generali": "emememmc"},
+    "monofase": {"dati": "eeememc", "generali": "emememmc"},
 }

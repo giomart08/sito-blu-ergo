@@ -80,14 +80,6 @@
       '<p class="azioni"><a class="bottone" href="'+url+'" target="_blank" rel="noopener noreferrer">'+T.apri_pdf+'</a></p>',!touch);
   });
 
-  /* ---------- Logo: quello piccolo in alto compare quando il logo grande esce dalla vista ---------- */
-  var marchio=document.querySelector('.marchio');
-  if(marchio&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(v){
-      document.documentElement.classList.toggle('marchio-visibile',v[v.length-1].isIntersecting);
-    },{rootMargin:'-80px 0px 0px 0px'}).observe(marchio);
-  }
-
   /* ---------- Striscia sezioni ---------- */
   var striscia=document.getElementById('sezioni-scorri');
   if(striscia){
@@ -111,7 +103,13 @@
     var filtri=document.querySelectorAll('.filtro');
     function filtra(chiave){
       if(!document.querySelector('.filtro[data-filtro="'+chiave+'"]'))chiave='tutti';
-      filtri.forEach(function(f){f.setAttribute('aria-pressed',f.getAttribute('data-filtro')===chiave);});
+      var barra=document.getElementById('filtri');
+      filtri.forEach(function(f){
+        var attivo=f.getAttribute('data-filtro')===chiave;
+        f.setAttribute('aria-pressed',attivo);
+        /* su telefono la barra scorre: il filtro scelto resta in vista */
+        if(attivo)barra.scrollLeft=f.offsetLeft-(barra.clientWidth-f.offsetWidth)/2;
+      });
       griglia.querySelectorAll('.gruppo').forEach(function(g){g.hidden=chiave!=='tutti'&&g.getAttribute('data-settore')!==chiave;});
     }
     filtri.forEach(function(f){f.addEventListener('click',function(){
@@ -122,12 +120,9 @@
 
     function scheda(id){
       var p=window.PRODOTTI[id];if(!p)return;
-      var h='<div class="scheda-pop"><figure><img src="'+(p.src||window.IMG+p.img)+'" alt="'+p.nome+'" width="800" height="722"></figure><div>'+
+      var h='<div class="scheda-pop"><figure class="riquadro"><img src="'+p.src+'" alt="'+p.nome+'" width="'+p.w+'" height="'+p.h+'"></figure><div>'+
         '<p class="nota">'+p.nomeSettore+'</p><h2 id="finestra-titolo">'+p.nome+'</h2>'+
-        p.desc.map(function(d){return '<p>'+d+'</p>';}).join('')+'</div></div><div class="specifiche">';
-      if(p.dati)h+='<div><h3>'+T.tecniche+'</h3><dl>'+p.dati.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl></div>';
-      if(p.tecniche)h+='<div><h3>'+T.tecniche+'</h3><ul>'+p.tecniche.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
-      if(p.generali)h+='<div><h3>'+T.generali+'</h3><ul>'+p.generali.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+        p.desc.map(function(d){return '<p>'+d+'</p>';}).join('')+'</div></div><div class="specifiche">'+p.specifiche;
       h+='</div><p class="azioni"><a class="bottone" href="index.html?prodotto='+encodeURIComponent(p.nome)+'#contatti">'+T.chiedi+'</a><a class="bottone secondario" href="prodotti/'+id+'.html">'+T.pagina+'</a></p>';
       apri(h,true);
     }
@@ -167,28 +162,119 @@
   }
   var modulo=document.getElementById('modulo');
   if(modulo){
-    var q=new URLSearchParams(location.search).get('prodotto');
-    if(q)modulo.elements.oggetto.value=T.info_su+q;
-    var esito=document.getElementById('esito');
+    var MAX=10*1024*1024,TIPI=/\.(pdf|step|stp|iges|igs|dxf|zip)$/i;
+    var esito=document.getElementById('esito'),conferma=document.getElementById('conferma');
+    var zona=document.getElementById('zona'),scegli=document.getElementById('allegati'),elenco=document.getElementById('elenco-file');
+    var invia=modulo.querySelector('.invia'),etichettaInvia=invia.textContent,file=[],inCorso=false;
+    var campi=[].slice.call(modulo.querySelectorAll('[required],#email'));
+
+    var par=new URLSearchParams(location.search);
+    if(par.get('prodotto'))modulo.elements.oggetto.value=T.info_su+par.get('prodotto');
+    if(par.get('disegno'))modulo.elements.oggetto.value=T.disegno_di+par.get('disegno');
+
+    /* --- controlli: l'errore appare quando si lascia il campo e sparisce appena è corretto --- */
+    function mostraErrore(id,testo){
+      var p=document.getElementById('err-'+id);
+      p.textContent=testo;p.hidden=!testo;
+    }
+    function errore(c){
+      if(c.type==='checkbox')return c.checked?'':T.e_consenso;
+      if(!c.value.trim())return T.e_vuoto;
+      if(c.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim()))return T.e_email;
+      return '';
+    }
+    function controlla(c){
+      var e=errore(c);
+      mostraErrore(c.id,e);
+      c.setAttribute('aria-invalid',e?'true':'false');
+      c.classList.toggle('valido',!e&&c.type!=='checkbox');
+      return !e;
+    }
+    campi.forEach(function(c){
+      c.addEventListener('blur',function(){if(c.value.trim()||c.hasAttribute('aria-invalid'))controlla(c);});
+      c.addEventListener(c.type==='checkbox'?'change':'input',function(){
+        if(c.hasAttribute('aria-invalid')||(c.type==='email'&&!errore(c)))controlla(c);
+      });
+    });
+
+    /* --- allegati --- */
+    function peso(n){
+      var v=n<1048576?[Math.max(1,Math.round(n/1024)),'KB']:[Math.round(n/104857.6)/10,'MB'];
+      return v[0].toLocaleString(document.documentElement.lang)+' '+(document.documentElement.lang==='fr'?v[1].replace('B','o'):v[1]);
+    }
+    function disegnaElenco(){
+      elenco.textContent='';
+      file.forEach(function(f,i){
+        var li=document.createElement('li'),n=document.createElement('span'),s=document.createElement('small'),x=document.createElement('button');
+        n.textContent=f.name;s.textContent=peso(f.size);
+        x.type='button';x.textContent='×';x.setAttribute('aria-label',T.rimuovi.replace('{nome}',f.name));
+        x.addEventListener('click',function(){if(inCorso)return;file.splice(i,1);mostraErrore('allegati','');disegnaElenco();scegli.focus();});
+        li.appendChild(n);li.appendChild(s);li.appendChild(x);elenco.appendChild(li);
+      });
+    }
+    function aggiungi(nuovi){
+      if(inCorso)return;
+      var err=[];
+      [].forEach.call(nuovi,function(f){
+        if(file.some(function(g){return g.name===f.name&&g.size===f.size;}))return;
+        var totale=file.reduce(function(a,g){return a+g.size;},0);
+        if(!TIPI.test(f.name))err.push(T.e_tipo.replace('{nome}',f.name));
+        else if(totale+f.size>MAX)err.push(T.e_peso.replace('{nome}',f.name));
+        else file.push(f);
+      });
+      mostraErrore('allegati',err.join(' '));
+      disegnaElenco();
+    }
+    scegli.addEventListener('change',function(){aggiungi(scegli.files);scegli.value='';});
+    ['dragenter','dragover'].forEach(function(t){zona.addEventListener(t,function(e){e.preventDefault();zona.classList.add('sopra');});});
+    zona.addEventListener('dragleave',function(e){if(!zona.contains(e.relatedTarget))zona.classList.remove('sopra');});
+    zona.addEventListener('drop',function(e){e.preventDefault();zona.classList.remove('sopra');aggiungi(e.dataTransfer.files);});
+    /* un file lasciato per sbaglio fuori dal riquadro non deve far uscire dalla pagina */
+    ['dragover','drop'].forEach(function(t){window.addEventListener(t,function(e){
+      if(e.dataTransfer&&[].indexOf.call(e.dataTransfer.types,'Files')>=0)e.preventDefault();
+    });});
+
+    /* --- invio --- */
+    function testoMessaggio(){
+      var f=modulo.elements;
+      return f.oggetto.value.trim()+'\n\n'+T.m_nome+': '+f.nome.value.trim()+' '+f.cognome.value.trim()+'\n'+T.m_azienda+': '+f.azienda.value.trim()+
+        '\n'+T.m_email+': '+f.email.value.trim()+'\n\n'+f.messaggio.value.trim();
+    }
+    function mostraEsito(testo){
+      esito.textContent=testo;
+      var box=document.createElement('div');box.className='esito-azioni';
+      [[T.copia_msg,testoMessaggio],[T.copia_email,function(){return 'info@bluergo.com';}]].forEach(function(v){
+        var b=document.createElement('button');b.type='button';b.className='bottone secondario piccolo';b.textContent=v[0];
+        b.addEventListener('click',function(){copia(v[1](),b);});box.appendChild(b);
+      });
+      esito.appendChild(box);esito.hidden=false;
+    }
+    function caricamento(si){
+      inCorso=si;invia.disabled=si;invia.classList.toggle('carica',si);
+      invia.textContent=si?T.invio:etichettaInvia;modulo.setAttribute('aria-busy',si);
+    }
     modulo.addEventListener('submit',function(e){
       e.preventDefault();
-      if(!modulo.reportValidity())return;
-      var f=modulo.elements;
-      var corpo=T.m_nome+': '+f.nome.value.trim()+' '+f.cognome.value.trim()+'\n'+T.m_azienda+': '+f.azienda.value.trim()+'\n'+T.m_email+': '+f.email.value.trim()+'\n\n'+f.messaggio.value.trim();
-      var completo=f.oggetto.value.trim()+'\n\n'+corpo;
-      esito.hidden=false;
-      if(!esito.querySelector('.esito-azioni')){
-        var box=document.createElement('div');box.className='esito-azioni';
-        box.innerHTML='<button type="button" class="bottone secondario piccolo" data-copia="email"></button> <button type="button" class="bottone secondario piccolo" data-copia="msg"></button>';
-        box.children[0].textContent=T.copia_email;box.children[1].textContent=T.copia_msg;
-        esito.appendChild(box);
-        box.addEventListener('click',function(ev){
-          var b=ev.target.closest('[data-copia]');if(!b)return;
-          copia(b.getAttribute('data-copia')==='email'?'info@bluergo.com':esito.dataset.messaggio,b);
-        });
-      }
-      esito.dataset.messaggio=completo;
-      location.href='mailto:info@bluergo.com?subject='+encodeURIComponent(f.oggetto.value.trim())+'&body='+encodeURIComponent(corpo);
+      if(inCorso)return;
+      esito.hidden=true;
+      var sbagliati=campi.filter(function(c){return !controlla(c);});
+      if(sbagliati.length){sbagliati[0].focus();return;}
+      if(!window.MODULO_URL){mostraEsito(T.non_attivo);return;}
+      var dati=new FormData(modulo),stop=new AbortController();
+      file.forEach(function(f){dati.append('allegati[]',f,f.name);});
+      var timer=setTimeout(function(){stop.abort();},90000);
+      caricamento(true);
+      fetch(window.MODULO_URL,{method:'POST',body:dati,headers:{Accept:'application/json'},signal:stop.signal}).then(function(r){
+        if(!r.ok)throw new Error('stato '+r.status);
+        var p=conferma.querySelector('p');
+        p.textContent=p.dataset.testo.replace('{email}',modulo.elements.email.value.trim());
+        modulo.reset();file=[];disegnaElenco();
+        campi.forEach(function(c){c.removeAttribute('aria-invalid');c.classList.remove('valido');});
+        modulo.hidden=true;conferma.hidden=false;conferma.focus();
+      }).catch(function(){mostraEsito(T.e_invio);}).then(function(){clearTimeout(timer);caricamento(false);});
+    });
+    document.getElementById('altra').addEventListener('click',function(){
+      conferma.hidden=true;modulo.hidden=false;modulo.elements.nome.focus();
     });
   }
 
