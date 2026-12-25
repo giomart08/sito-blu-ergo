@@ -245,13 +245,23 @@ main{position:relative;z-index:0;isolation:isolate}
 .dato strong{display:block;color:var(--rame);font-size:1.9rem;font-stretch:72%;font-weight:650;line-height:1.1}
 
 /* Filo dei 5 passaggi: lo disegna animazioni.js; senza script resta la linea di rame semplice */
+.passi{margin-bottom:3rem}
+.passi li{counter-increment:passo;padding:1rem .75rem 0 0}
+.passo{display:block;width:100%;padding:0;border:0;background:none;font:inherit;font-weight:600;line-height:1.3;text-align:left;color:inherit;cursor:default;transition:color .35s}
+.passo::before{content:counter(passo);display:block;font-size:1.9rem;font-stretch:72%;font-weight:650;line-height:1.1;color:var(--rame);margin-bottom:.25rem;transition:color .35s}
+.passo-testo{overflow:hidden}
+.passo-testo p{margin:0;padding-top:.5rem;font-size:.95rem;line-height:1.5;color:var(--acciaio)}
 .passi-guscio{position:relative}
-.passi ol.filato{border:0;padding-top:6.4rem}
+.passi ol.filato{border:0}
+.passi .filato li{padding:6.4rem .75rem 0}
+.passi .filato .passo{color:var(--acciaio)}
+.passi .filato .passo::before{color:#6B7583}
+.passi .filato .acceso .passo{color:var(--inchiostro)}
+.passi .filato .acceso .passo::before,.passi .filato li:hover .passo,.passi .filato .aperto .passo{color:var(--rame)}
+/* la descrizione scende da dietro il titoletto e ci torna: lo spazio è già riservato, quindi la pagina non si sposta */
+.passi .filato .passo-testo p{opacity:0;transform:translateY(-100%);transition:transform .38s cubic-bezier(.5,0,.75,.4),opacity .3s ease-in}
+.passi .filato li:hover .passo-testo p,.passi .filato li:focus-within:has(:focus-visible) .passo-testo p,.passi .filato .aperto .passo-testo p{opacity:1;transform:none;transition:transform .5s cubic-bezier(.2,.75,.25,1),opacity .45s ease-out}
 .filo-passi{position:absolute;left:0;top:0;pointer-events:none}
-.passi .filato li{color:var(--acciaio);transition:color .35s;padding-left:.75rem;padding-top:0}
-.passi .filato li::before{color:#6B7583;transition:color .35s}
-.passi .filato li.acceso{color:var(--inchiostro)}
-.passi .filato li.acceso::before{color:var(--rame)}
 
 /* Entrata morbida di titoli e card (classi messe solo dallo script) */
 .entra{opacity:0;transform:translateY(16px)}
@@ -272,11 +282,8 @@ main{position:relative;z-index:0;isolation:isolate}
 .linea .bottone{align-self:flex-start;background:#fff}
 
 /* Dal progetto alla serie: è una sequenza vera, per questo è numerata */
-.passi{margin-bottom:4.5rem}
 .passi h3{margin-bottom:1.25rem}
 .passi ol{list-style:none;counter-reset:passo;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:3px solid var(--rame)}
-.passi li{counter-increment:passo;padding:1rem .75rem 0 0;font-weight:600;line-height:1.3}
-.passi li::before{content:counter(passo);display:block;font-size:1.9rem;font-stretch:72%;font-weight:650;line-height:1.1;color:var(--rame);margin-bottom:.25rem}
 .settori-titolo{font-size:1.4rem;margin-bottom:1.5rem}
 .settore-corpo h4{font-size:1.35rem;font-stretch:112%;margin-bottom:.6rem}
 .cat-istruzioni{margin-bottom:0}
@@ -483,11 +490,6 @@ main{position:relative;z-index:0;isolation:isolate}
   .filtro{flex:none}
   .riquadro img{padding:.75rem}
   .ambito dl div{grid-template-columns:1fr}
-  .passi ol{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--rame)}
-  .passi li{display:flex;align-items:baseline;gap:.75rem;padding:.4rem 0 .4rem 1rem}
-  .passi li::before{font-size:1.4rem;min-width:1ch;margin:0}
-  .passi ol.filato{padding:0 0 0 4rem}
-  .passi .filato li{padding:1.55rem 0 0;min-height:5.6rem}
   .pagina-prodotto .scheda-pop{grid-template-columns:1fr}
   .pagina-prodotto .scheda-pop figure{max-width:none}
   .settore-tessera{grid-template-columns:1fr}
@@ -512,3 +514,16 @@ main{position:relative;z-index:0;isolation:isolate}
   .testata-azioni{gap:.5rem}
   .testata-cta{padding:.55rem .7rem;font-size:.95rem}
 }
+
+/* Cinque passaggi in verticale: senza cursore, ogni descrizione esce quando arriva l'impulso */
+@media (max-width:860px){
+  .passi ol{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--rame)}
+  .passi li{padding:.5rem 0 .5rem 1rem}
+  .passo{display:flex;align-items:baseline;gap:.75rem}
+  .passo::before{font-size:1.4rem;min-width:1ch;margin:0}
+  .passo-testo p{padding-left:1.45rem;max-width:34rem}
+  .passi ol.filato{padding:0 0 0 4rem}
+  .passi .filato li{padding:1.55rem 0 1rem;min-height:5.6rem}
+  .passi .filato .acceso .passo-testo p{opacity:1;transform:none;transition:transform .5s cubic-bezier(.2,.75,.25,1),opacity .45s ease-out}
+}
+@media (prefers-reduced-motion:reduce){.passi .filato .passo-testo p{transform:none!important;transition:none!important}}
