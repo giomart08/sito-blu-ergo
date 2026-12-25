@@ -73,7 +73,7 @@ T = {
     "maps": "Apri in Google Maps",
     "form_h3": "Richiedi informazioni",
     "f_nome": "Nome", "f_cognome": "Cognome", "f_email": "Email", "f_azienda": "Azienda", "facoltativo": "facoltativo",
-    "f_oggetto": "Oggetto", "f_messaggio": "Messaggio",
+    "f_messaggio": "Messaggio",
     "f_consenso": "Ho letto l'{link} e acconsento al trattamento dei dati per ricevere una risposta.",
     "f_privacy_link": "informativa privacy",
     "f_invia": "Prepara l'email",
@@ -90,7 +90,7 @@ T = {
     "js": {
         "copia_email": "Copia indirizzo email", "copia_msg": "Copia il messaggio", "copiato": "Copiato", "non_copiato": "Copia non riuscita: seleziona il testo a mano",
         "tecniche": "Caratteristiche tecniche", "generali": "Caratteristiche generali",
-        "chiedi": "Chiedi informazioni su questo prodotto", "info_su": "Informazioni su: ",
+        "chiedi": "Chiedi informazioni su questo prodotto",
         "pdf_mobile": "Sul telefono il documento si apre meglio a schermo intero.",
         "apri_pdf": "Apri a schermo intero",
         "m_nome": "Nome", "m_azienda": "Azienda", "m_email": "Email",
@@ -166,7 +166,7 @@ T = {
     "maps": "Open in Google Maps",
     "form_h3": "Request information",
     "f_nome": "First name", "f_cognome": "Last name", "f_email": "Email", "f_azienda": "Company", "facoltativo": "optional",
-    "f_oggetto": "Subject", "f_messaggio": "Message",
+    "f_messaggio": "Message",
     "f_consenso": "I have read the {link} and consent to the processing of my data in order to receive a reply.",
     "f_privacy_link": "privacy notice",
     "f_invia": "Prepare the email",
@@ -182,7 +182,7 @@ T = {
     "js": {
         "copia_email": "Copy email address", "copia_msg": "Copy the message", "copiato": "Copied", "non_copiato": "Copy failed: select the text manually",
         "tecniche": "Technical data", "generali": "General features",
-        "chiedi": "Ask about this product", "info_su": "Information about: ",
+        "chiedi": "Ask about this product",
         "pdf_mobile": "On a phone the document is easier to read full screen.",
         "apri_pdf": "Open full screen",
         "m_nome": "Name", "m_azienda": "Company", "m_email": "Email",
@@ -258,7 +258,7 @@ T = {
     "maps": "In Google Maps öffnen",
     "form_h3": "Informationen anfordern",
     "f_nome": "Vorname", "f_cognome": "Nachname", "f_email": "E-Mail", "f_azienda": "Unternehmen", "facoltativo": "optional",
-    "f_oggetto": "Betreff", "f_messaggio": "Nachricht",
+    "f_messaggio": "Nachricht",
     "f_consenso": "Ich habe die {link} gelesen und willige in die Verarbeitung meiner Daten ein, um eine Antwort zu erhalten.",
     "f_privacy_link": "Datenschutzerklärung",
     "f_invia": "E-Mail vorbereiten",
@@ -274,7 +274,7 @@ T = {
     "js": {
         "copia_email": "E-Mail-Adresse kopieren", "copia_msg": "Nachricht kopieren", "copiato": "Kopiert", "non_copiato": "Kopieren fehlgeschlagen: Text bitte manuell markieren",
         "tecniche": "Technische Daten", "generali": "Allgemeine Merkmale",
-        "chiedi": "Anfrage zu diesem Produkt", "info_su": "Anfrage zu: ",
+        "chiedi": "Anfrage zu diesem Produkt",
         "pdf_mobile": "Auf dem Smartphone lässt sich das Dokument im Vollbild besser lesen.",
         "apri_pdf": "Im Vollbild öffnen",
         "m_nome": "Name", "m_azienda": "Unternehmen", "m_email": "E-Mail",
@@ -350,7 +350,7 @@ T = {
     "maps": "Ouvrir dans Google Maps",
     "form_h3": "Demander des informations",
     "f_nome": "Prénom", "f_cognome": "Nom", "f_email": "E-mail", "f_azienda": "Entreprise", "facoltativo": "facultatif",
-    "f_oggetto": "Objet", "f_messaggio": "Message",
+    "f_messaggio": "Message",
     "f_consenso": "J'ai lu la {link} et j'accepte le traitement de mes données afin de recevoir une réponse.",
     "f_privacy_link": "politique de confidentialité",
     "f_invia": "Préparer l'e-mail",
@@ -366,7 +366,7 @@ T = {
     "js": {
         "copia_email": "Copier l'adresse e-mail", "copia_msg": "Copier le message", "copiato": "Copié", "non_copiato": "Copie impossible : sélectionnez le texte à la main",
         "tecniche": "Caractéristiques techniques", "generali": "Caractéristiques générales",
-        "chiedi": "Demander des informations sur ce produit", "info_su": "Informations sur : ",
+        "chiedi": "Demander des informations sur ce produit",
         "pdf_mobile": "Sur téléphone, le document se lit mieux en plein écran.",
         "apri_pdf": "Ouvrir en plein écran",
         "m_nome": "Nom", "m_azienda": "Entreprise", "m_email": "E-mail",
@@ -424,8 +424,7 @@ _REVISIONE = {
                "e_consenso": "Per inviare serve il consenso.", "e_tipo": "Formato non accettato: {nome}. Usa PDF, STEP, IGES, DXF o ZIP.",
                "e_peso": "{nome} non è stato aggiunto: gli allegati supererebbero 10 MB in totale.", "rimuovi": "Rimuovi {nome}",
                "invio": "Invio in corso…", "e_invio": "La richiesta non è partita. Riprova, oppure scrivi a info@bluergo.com: i dati inseriti sono ancora qui.",
-               "non_attivo": "Non è stato inviato nulla: in questa anteprima l'invio non è ancora collegato. Puoi copiare il messaggio e spedirlo a info@bluergo.com.",
-               "disegno_di": "Modello 3D o disegno tecnico: "},
+               "non_attivo": "Non è stato inviato nulla: in questa anteprima l'invio non è ancora collegato. Puoi copiare il messaggio e spedirlo a info@bluergo.com."},
     },
     "en": {
         "sezioni_aria": "Sectors and product lines", "prec": "Previous items", "succ": "Next items",
@@ -447,8 +446,7 @@ _REVISIONE = {
                "e_consenso": "We need your consent to send the request.", "e_tipo": "Format not accepted: {nome}. Use PDF, STEP, IGES, DXF or ZIP.",
                "e_peso": "{nome} was not added: attachments would exceed 10 MB in total.", "rimuovi": "Remove {nome}",
                "invio": "Sending…", "e_invio": "The request was not sent. Try again, or write to info@bluergo.com: what you entered is still here.",
-               "non_attivo": "Nothing was sent: sending is not connected yet in this preview. You can copy the message and send it to info@bluergo.com.",
-               "disegno_di": "3D model or technical drawing: "},
+               "non_attivo": "Nothing was sent: sending is not connected yet in this preview. You can copy the message and send it to info@bluergo.com."},
     },
     "de": {
         "sezioni_aria": "Branchen und Produktlinien", "prec": "Vorherige Einträge", "succ": "Nächste Einträge",
@@ -470,8 +468,7 @@ _REVISIONE = {
                "e_consenso": "Zum Senden benötigen wir Ihre Einwilligung.", "e_tipo": "Format nicht zulässig: {nome}. Bitte PDF, STEP, IGES, DXF oder ZIP verwenden.",
                "e_peso": "{nome} wurde nicht hinzugefügt: Die Anhänge wären insgesamt größer als 10 MB.", "rimuovi": "{nome} entfernen",
                "invio": "Wird gesendet…", "e_invio": "Die Anfrage wurde nicht gesendet. Versuchen Sie es erneut oder schreiben Sie an info@bluergo.com: Ihre Eingaben sind noch vorhanden.",
-               "non_attivo": "Es wurde nichts gesendet: Der Versand ist in dieser Vorschau noch nicht angebunden. Sie können die Nachricht kopieren und an info@bluergo.com senden.",
-               "disegno_di": "3D-Modell oder technische Zeichnung: "},
+               "non_attivo": "Es wurde nichts gesendet: Der Versand ist in dieser Vorschau noch nicht angebunden. Sie können die Nachricht kopieren und an info@bluergo.com senden."},
     },
     "fr": {
         "sezioni_aria": "Secteurs et lignes de produits", "prec": "Éléments précédents", "succ": "Éléments suivants",
@@ -493,11 +490,60 @@ _REVISIONE = {
                "e_consenso": "Votre consentement est nécessaire pour l'envoi.", "e_tipo": "Format non accepté : {nome}. Utilisez PDF, STEP, IGES, DXF ou ZIP.",
                "e_peso": "{nome} n'a pas été ajouté : les pièces jointes dépasseraient 10 Mo au total.", "rimuovi": "Supprimer {nome}",
                "invio": "Envoi en cours…", "e_invio": "La demande n'est pas partie. Réessayez ou écrivez à info@bluergo.com : vos données sont toujours là.",
-               "non_attivo": "Rien n'a été envoyé : l'envoi n'est pas encore connecté dans cet aperçu. Vous pouvez copier le message et l'envoyer à info@bluergo.com.",
-               "disegno_di": "Modèle 3D ou dessin technique : "},
+               "non_attivo": "Rien n'a été envoyé : l'envoi n'est pas encore connecté dans cet aperçu. Vous pouvez copier le message et l'envoyer à info@bluergo.com."},
     },
 }
 for _l in LINGUE:
     _js = _REVISIONE[_l].pop("js")
     T[_l].update(_REVISIONE[_l])
     T[_l]["js"].update(_js)
+
+# ------------------------------------------------------------------ DOMANDE PER IL PREVENTIVO
+# Le voci dei menu seguono lo stesso ordine in tutte le lingue: chi riceve la richiesta legge sempre il valore in italiano.
+_PREVENTIVO = {
+    "it": {
+        "form_h3": "Richiedi un preventivo o informazioni",
+        "f_prodotto": "Prodotto o componente", "f_settore": "Settore", "f_quantita": "Pezzi all'anno", "f_tempi": "Quando servono i primi pezzi",
+        "f_scegli": "Seleziona",
+        "v_settore": "Altro settore", "v_definire": "Da definire",
+        "v_quantita": ["Solo campioni", "Fino a {a}", "Da {a} a {b}", "Da {b} a {c}", "Oltre {c}"],
+        "v_tempi": ["Entro 1 mese", "Entro 3 mesi", "Entro 6 mesi", "Oltre 6 mesi"],
+        "f_messaggio_aiuto": "Se li conosci, indica tensione, potenza, dimensioni e dove verrà usato il componente.",
+        "disegno_msg": "Vorrei ricevere il modello 3D o il disegno tecnico di questo prodotto.",
+    },
+    "en": {
+        "form_h3": "Request a quote or information",
+        "f_prodotto": "Product or component", "f_settore": "Sector", "f_quantita": "Parts per year", "f_tempi": "When you need the first parts",
+        "f_scegli": "Select",
+        "v_settore": "Other sector", "v_definire": "To be defined",
+        "v_quantita": ["Samples only", "Up to {a}", "{a} to {b}", "{b} to {c}", "Over {c}"],
+        "v_tempi": ["Within 1 month", "Within 3 months", "Within 6 months", "After more than 6 months"],
+        "f_messaggio_aiuto": "If you know them, include voltage, power, dimensions and where the component will be used.",
+        "disegno_msg": "I would like to receive the 3D model or technical drawing of this product.",
+    },
+    "de": {
+        "form_h3": "Angebot oder Informationen anfragen",
+        "f_prodotto": "Produkt oder Bauteil", "f_settore": "Branche", "f_quantita": "Stück pro Jahr", "f_tempi": "Wann Sie die ersten Teile benötigen",
+        "f_scegli": "Auswählen",
+        "v_settore": "Andere Branche", "v_definire": "Noch offen",
+        "v_quantita": ["Nur Muster", "Bis {a}", "{a} bis {b}", "{b} bis {c}", "Über {c}"],
+        "v_tempi": ["Innerhalb von 1 Monat", "Innerhalb von 3 Monaten", "Innerhalb von 6 Monaten", "In mehr als 6 Monaten"],
+        "f_messaggio_aiuto": "Falls bekannt: Spannung, Leistung, Abmessungen und Einsatzbereich des Bauteils.",
+        "disegno_msg": "Ich möchte das 3D-Modell oder die technische Zeichnung dieses Produkts erhalten.",
+    },
+    "fr": {
+        "form_h3": "Demander un devis ou des informations",
+        "f_prodotto": "Produit ou composant", "f_settore": "Secteur", "f_quantita": "Pièces par an", "f_tempi": "Quand il vous faut les premières pièces",
+        "f_scegli": "Sélectionner",
+        "v_settore": "Autre secteur", "v_definire": "À définir",
+        "v_quantita": ["Échantillons uniquement", "Jusqu'à {a}", "De {a} à {b}", "De {b} à {c}", "Plus de {c}"],
+        "v_tempi": ["D'ici 1 mois", "D'ici 3 mois", "D'ici 6 mois", "Dans plus de 6 mois"],
+        "f_messaggio_aiuto": "Si vous les connaissez, indiquez la tension, la puissance, les dimensions et l'utilisation du composant.",
+        "disegno_msg": "Je souhaite recevoir le modèle 3D ou le dessin technique de ce produit.",
+    },
+}
+for _l in LINGUE:
+    T[_l].update(_PREVENTIVO[_l])
+    T[_l]["js"]["disegno_msg"] = T[_l].pop("disegno_msg")
+    # etichette usate da "Copia il messaggio"
+    T[_l]["js"].update({"m_" + k: T[_l]["f_" + k] for k in ("prodotto", "settore", "quantita", "tempi")})

@@ -236,8 +236,8 @@
     var campi=[].slice.call(modulo.querySelectorAll('[required],#email'));
 
     var par=new URLSearchParams(location.search);
-    if(par.get('prodotto'))modulo.elements.oggetto.value=T.info_su+par.get('prodotto');
-    if(par.get('disegno'))modulo.elements.oggetto.value=T.disegno_di+par.get('disegno');
+    if(par.get('prodotto'))modulo.elements.prodotto.value=par.get('prodotto');
+    if(par.get('disegno')){modulo.elements.prodotto.value=par.get('disegno');modulo.elements.messaggio.value=T.disegno_msg;}
 
     /* --- controlli: l'errore appare quando si lascia il campo e sparisce appena è corretto --- */
     function mostraErrore(id,testo){
@@ -304,8 +304,13 @@
     /* --- invio --- */
     function testoMessaggio(){
       var f=modulo.elements;
-      return f.oggetto.value.trim()+'\n\n'+T.m_nome+': '+f.nome.value.trim()+' '+f.cognome.value.trim()+'\n'+T.m_azienda+': '+f.azienda.value.trim()+
-        '\n'+T.m_email+': '+f.email.value.trim()+'\n\n'+f.messaggio.value.trim();
+      /* solo le domande a cui si è risposto, con il testo visto nella pagina */
+      var progetto=['prodotto','settore','quantita','tempi'].map(function(k){
+        var c=f[k],v=!c.value.trim()?'':c.options?c.options[c.selectedIndex].text:c.value.trim();
+        return v?'\n'+T['m_'+k]+': '+v:'';
+      }).join('');
+      return T.m_nome+': '+f.nome.value.trim()+' '+f.cognome.value.trim()+'\n'+T.m_azienda+': '+f.azienda.value.trim()+
+        '\n'+T.m_email+': '+f.email.value.trim()+(progetto?'\n'+progetto:'')+'\n\n'+f.messaggio.value.trim();
     }
     function mostraEsito(testo){
       esito.textContent=testo;

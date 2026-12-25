@@ -40,6 +40,5 @@ Il README spiega struttura, configurazione e punti da confermare: leggilo prima 
 1. Home più corta di circa un terzo, con i prodotti prima di "Chi siamo".
 2. Una sola presentazione dei settori in home: striscia o card. Scelta ancora aperta.
 3. Testi più brevi e concreti, senza ripetizioni; "8 lavatrici su 10" in evidenza, se confermato.
-4. Modulo con settore, quantità annua e tempi al posto dell'oggetto obbligatorio.
-5. Sezione stabilimenti che parli degli stabilimenti, non dei prodotti.
-6. Con materiale dell'azienda: casi reali, foto di stabilimento, referente tecnico.
+4. Sezione stabilimenti che parli degli stabilimenti, non dei prodotti.
+5. Con materiale dell'azienda: casi reali, foto di stabilimento, referente tecnico.

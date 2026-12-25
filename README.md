@@ -24,7 +24,7 @@ Proposta di restyling del sito di Bluergo S.r.l. (bluergo.it): stessi contenuti 
 - `COOKIE_NON_TECNICI`: oggi `False`, perché il sito usa solo cookie tecnici e quindi non serve il banner. Se in futuro si aggiungono statistiche, mappe o video di terzi, metterlo a `True` e inserire quegli script come `<script type="text/plain" data-consenso src="...">`: partono solo dopo "Accetta".
 
 ## Collegare il modulo contatti
-Il modulo invia una richiesta `POST` di tipo `multipart/form-data` con i campi `nome`, `cognome`, `email`, `azienda`, `oggetto`, `messaggio`, `privacy` e i file in `allegati[]` (PDF, STEP, IGES, DXF, ZIP, 10 MB in totale). Mostra la conferma solo se riceve uno stato 2xx.
+Il modulo invia una richiesta `POST` di tipo `multipart/form-data` con i campi `nome`, `cognome`, `email`, `azienda`, `prodotto`, `settore`, `quantita`, `tempi`, `messaggio`, `privacy` e i file in `allegati[]` (PDF, STEP, IGES, DXF, ZIP, 10 MB in totale). Mostra la conferma solo se riceve uno stato 2xx. `prodotto`, `settore`, `quantita` e `tempi` sono facoltativi e possono arrivare vuoti; le scelte dei menu arrivano sempre in italiano, qualunque sia la lingua della pagina.
 1. Scegliere chi riceve i dati: un servizio esterno per moduli (verificare che accetti allegati da 10 MB e dove conserva i dati) oppure una pagina sul server aziendale.
 2. Scrivere l'indirizzo in `MODULO_URL`; se il servizio chiede una chiave pubblica, metterla in `MODULO_CAMPI`.
 3. Eseguire `python3 build.py` e fare una prova vera con un allegato.
@@ -34,7 +34,7 @@ Il campo nascosto `_gotcha` serve a riconoscere i bot: chi riceve deve scartare 
 
 ## Schede tecniche e mappa
 - `assets/schede/`: datasheet estratti dal catalogo PDF 2018 con `python3 estrai_schede.py`.
-- Nessun file 3D è pubblicato: il pulsante porta al modulo con l'oggetto già compilato.
+- Nessun file 3D è pubblicato: il pulsante porta al modulo con prodotto e messaggio già compilati.
 - `AMBITI` in `dati.py`: decide se una riga della scheda va tra le specifiche elettriche, meccaniche o tra le certificazioni.
 - `assets/mappa-europa.json`: contorni semplificati Natural Earth (pubblico dominio). Il punto in Slovacchia è al centro del Paese, non sull'indirizzo dello stabilimento.
 

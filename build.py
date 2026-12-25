@@ -386,14 +386,35 @@ def mappa(t):
       </svg>'''
 
 
-def campo(t, nome, tipo="text", completa="", obbligatorio=True, area=False):
+def campo(t, nome, tipo="text", completa="", obbligatorio=True, area=False, aiuto=""):
     """Campo del modulo con etichetta e spazio per il messaggio di errore."""
     extra = f' autocomplete="{completa}"' if completa else ""
     extra += " required" if obbligatorio else ""
     nota = "" if obbligatorio else f' <span>({t["facoltativo"]})</span>'
-    corpo = (f'<textarea id="{nome}" name="{nome}" aria-describedby="err-{nome}"{extra}></textarea>' if area
-             else f'<input id="{nome}" name="{nome}" type="{tipo}" aria-describedby="err-{nome}"{extra}>')
-    return f'<div class="campo"><label for="{nome}">{t["f_" + nome]}{nota}</label>{corpo}<p class="errore" id="err-{nome}" hidden></p></div>'
+    descritto = f"aiuto-{nome} err-{nome}" if aiuto else f"err-{nome}"
+    aiuto = f'<p class="aiuto" id="aiuto-{nome}">{aiuto}</p>' if aiuto else ""
+    corpo = (f'<textarea id="{nome}" name="{nome}" aria-describedby="{descritto}"{extra}></textarea>' if area
+             else f'<input id="{nome}" name="{nome}" type="{tipo}" aria-describedby="{descritto}"{extra}>')
+    return f'<div class="campo"><label for="{nome}">{t["f_" + nome]}{nota}</label>{aiuto}{corpo}<p class="errore" id="err-{nome}" hidden></p></div>'
+
+
+def scelta(t, nome, voci):
+    """Menu a tendina facoltativo. voci: coppie (valore inviato, in italiano; testo mostrato nella lingua della pagina)."""
+    opzioni = "".join(f'<option value="{E(v)}">{E(x)}</option>' for v, x in voci)
+    return (f'<div class="campo"><label for="{nome}">{t["f_" + nome]} <span>({t["facoltativo"]})</span></label>'
+            f'<select id="{nome}" name="{nome}"><option value="">{t["f_scegli"]}</option>{opzioni}</select></div>')
+
+
+def domande_preventivo(lang, t, settori):
+    """Settore, quantità annua e tempi: servono a preparare un preventivo, ma non bloccano chi vuole solo informazioni."""
+    it = TESTI["it"]
+
+    def quantita(l):
+        n = dict(a=migliaia(l, 1000), b=migliaia(l, 10000), c=migliaia(l, 100000))
+        return [x.format(**n) for x in TESTI[l]["v_quantita"]] + [TESTI[l]["v_definire"]]
+    return f'''{campo(t, "prodotto", obbligatorio=False)}
+        <div class="riga">{scelta(t, "settore", [(a["nome"], b["nome"]) for a, b in zip(SETTORI_IT, settori)] + [(it["v_settore"], t["v_settore"])])}{scelta(t, "quantita", zip(quantita("it"), quantita(lang)))}</div>
+        {scelta(t, "tempi", zip(it["v_tempi"] + [it["v_definire"]], t["v_tempi"] + [t["v_definire"]]))}'''
 
 
 # ======================================================================== HOME
@@ -554,8 +575,8 @@ def home(lang):
         <h3>{t["form_h3"]}</h3>
         <div class="riga">{campo(t, "nome", completa="given-name")}{campo(t, "cognome", completa="family-name")}</div>
         <div class="riga">{campo(t, "email", "email", "email")}{campo(t, "azienda", completa="organization", obbligatorio=False)}</div>
-        {campo(t, "oggetto")}
-        {campo(t, "messaggio", area=True)}
+        {domande_preventivo(lang, t, settori)}
+        {campo(t, "messaggio", area=True, aiuto=t["f_messaggio_aiuto"])}
         <div class="campo">
           <p class="etichetta" id="et-allegati">{t["f_allegati"]} <span>({t["facoltativi"]})</span></p>
           <div class="zona" id="zona">
